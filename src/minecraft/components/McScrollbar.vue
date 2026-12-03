@@ -1,0 +1,277 @@
+<script setup lang="ts">
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
+import {MOD_ASSETS} from '../../wiki/catalog'
+
+const props = withDefaults(defineProps<{
+  scrollEl: HTMLElement | null
+  scale?: number
+  controlsId?: string
+  contentKey?: string | number
+}>(), {
+  scale: 3,
+  controlsId: undefined,
+  contentKey: undefined,
+})
+
+const trackRef = ref<HTMLElement>()
+const canScroll = ref(false)
+const progress = ref(0)
+const trackHeight = ref(0)
+const dragging = ref(false)
+
+let resizeObserver: ResizeObserver | undefined
+let observedScrollEl: HTMLElement | null = null
+let observedContentEl: Element | null = null
+
+const unit = computed(() => Math.max(1, Math.round(props.scale)))
+const thumbHeight = computed(() => 15 * unit.value)
+const trackInnerHeight = computed(() => Math.max(thumbHeight.value, trackHeight.value - 2 * unit.value))
+const maxThumbOffset = computed(() => Math.max(0, trackInnerHeight.value - thumbHeight.value))
+const thumbTop = computed(() => Math.round(progress.value * maxThumbOffset.value))
+const ariaNow = computed(() => Math.round(progress.value * 100))
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
+}
+
+function sync() {
+  const track = trackRef.value
+  if (track) {
+    trackHeight.value = track.clientHeight
+  }
+  const el = props.scrollEl
+  if (!el) {
+    canScroll.value = false
+    progress.value = 0
+    return
+  }
+  const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight)
+  canScroll.value = maxScroll > 1
+  progress.value = canScroll.value ? clamp(el.scrollTop / maxScroll, 0, 1) : 0
+}
+
+function applyPointerY(clientY: number) {
+  const el = props.scrollEl
+  const track = trackRef.value
+  if (!el || !track || !canScroll.value) return
+  const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight)
+  if (maxScroll <= 1) return
+
+  const rect = track.getBoundingClientRect()
+  const travel = maxThumbOffset.value
+  if (travel <= 0) return
+
+  const rawOffset = clientY - rect.top - unit.value - thumbHeight.value / 2
+  const nextProgress = clamp(rawOffset / travel, 0, 1)
+  el.scrollTop = nextProgress * maxScroll
+  progress.value = nextProgress
+}
+
+function onPointerDown(event: PointerEvent) {
+  if (event.button !== 0 || !canScroll.value) return
+  dragging.value = true
+  trackRef.value?.setPointerCapture(event.pointerId)
+  applyPointerY(event.clientY)
+}
+
+function onPointerMove(event: PointerEvent) {
+  if (!dragging.value) return
+  applyPointerY(event.clientY)
+}
+
+function onPointerUp(event: PointerEvent) {
+  if (!dragging.value) return
+  dragging.value = false
+  if (trackRef.value?.hasPointerCapture(event.pointerId)) {
+    trackRef.value.releasePointerCapture(event.pointerId)
+  }
+}
+
+function onWheel(event: WheelEvent) {
+  const el = props.scrollEl
+  if (!el || !canScroll.value) return
+  event.preventDefault()
+  el.scrollTop += event.deltaY
+}
+
+function onKeydown(event: KeyboardEvent) {
+  const el = props.scrollEl
+  if (!el || !canScroll.value) return
+  const pageStep = Math.max(54, Math.round(el.clientHeight * 0.85))
+  switch (event.key) {
+    case 'ArrowUp':
+      event.preventDefault()
+      el.scrollTop -= 54
+      break
+    case 'ArrowDown':
+      event.preventDefault()
+      el.scrollTop += 54
+      break
+    case 'PageUp':
+      event.preventDefault()
+      el.scrollTop -= pageStep
+      break
+    case 'PageDown':
+      event.preventDefault()
+      el.scrollTop += pageStep
+      break
+    case 'Home':
+      event.preventDefault()
+      el.scrollTop = 0
+      break
+    case 'End':
+      event.preventDefault()
+      el.scrollTop = el.scrollHeight
+      break
+  }
+}
+
+function detachScrollEl() {
+  if (observedScrollEl) {
+    observedScrollEl.removeEventListener('scroll', sync)
+    resizeObserver?.unobserve(observedScrollEl)
+    observedScrollEl = null
+  }
+  if (observedContentEl) {
+    resizeObserver?.unobserve(observedContentEl)
+    observedContentEl = null
+  }
+}
+
+function attachScrollEl(el: HTMLElement | null) {
+  if (observedScrollEl === el) {
+    const nextContent = el?.firstElementChild ?? null
+    if (nextContent !== observedContentEl) {
+      if (observedContentEl) resizeObserver?.unobserve(observedContentEl)
+      observedContentEl = nextContent
+      if (observedContentEl) resizeObserver?.observe(observedContentEl)
+    }
+    sync()
+    return
+  }
+
+  detachScrollEl()
+  if (el) {
+    observedScrollEl = el
+    el.addEventListener('scroll', sync, {passive: true})
+    resizeObserver?.observe(el)
+    observedContentEl = el.firstElementChild
+    if (observedContentEl) resizeObserver?.observe(observedContentEl)
+  }
+  sync()
+}
+
+watch(() => props.scrollEl, (el) => {
+  attachScrollEl(el)
+})
+
+watch(() => props.contentKey, () => {
+  nextTick(() => {
+    attachScrollEl(props.scrollEl)
+  })
+})
+
+watch(() => props.scale, () => {
+  nextTick(sync)
+})
+
+onMounted(() => {
+  resizeObserver = new ResizeObserver(sync)
+  if (trackRef.value) resizeObserver.observe(trackRef.value)
+  attachScrollEl(props.scrollEl)
+})
+
+onBeforeUnmount(() => {
+  detachScrollEl()
+  resizeObserver?.disconnect()
+})
+</script>
+
+<template>
+  <div
+    ref="trackRef"
+    class="mc-scrollbar"
+    :class="{'mc-scrollbar--disabled': !canScroll, 'mc-scrollbar--dragging': dragging}"
+    :style="{'--sb-unit': unit}"
+    role="scrollbar"
+    aria-orientation="vertical"
+    aria-label="物品栏滚动条"
+    :aria-controls="controlsId"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    :aria-valuenow="ariaNow"
+    :aria-disabled="!canScroll"
+    :tabindex="canScroll ? 0 : -1"
+    @pointerdown="onPointerDown"
+    @pointermove="onPointerMove"
+    @pointerup="onPointerUp"
+    @pointercancel="onPointerUp"
+    @wheel="onWheel"
+    @keydown="onKeydown"
+  >
+    <img
+      class="mc-scrollbar__thumb"
+      :src="canScroll ? MOD_ASSETS.scroller : MOD_ASSETS.scrollerDisabled"
+      :style="{transform: `translateY(${thumbTop}px)`}"
+      alt=""
+      draggable="false"
+    >
+  </div>
+</template>
+
+<style scoped>
+.mc-scrollbar {
+  position: relative;
+  flex: none;
+  width: calc(var(--sb-unit) * 14px);
+  background: #8b8b8b;
+  box-shadow:
+    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #373737,
+    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #fff;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.mc-scrollbar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--sb-unit) * 1px);
+  height: calc(var(--sb-unit) * 1px);
+  background: #8b8b8b;
+  pointer-events: none;
+}
+
+.mc-scrollbar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: calc(var(--sb-unit) * 1px);
+  height: calc(var(--sb-unit) * 1px);
+  background: #8b8b8b;
+  pointer-events: none;
+}
+
+.mc-scrollbar:focus-visible {
+  outline: 2px solid var(--theme-focus, #d88c9e);
+  outline-offset: 1px;
+}
+
+.mc-scrollbar--disabled {
+  cursor: default;
+}
+
+.mc-scrollbar__thumb {
+  position: absolute;
+  left: calc(var(--sb-unit) * 1px);
+  top: calc(var(--sb-unit) * 1px);
+  width: calc(var(--sb-unit) * 12px);
+  height: calc(var(--sb-unit) * 15px);
+  image-rendering: pixelated;
+  pointer-events: none;
+  display: block;
+}
+</style>
