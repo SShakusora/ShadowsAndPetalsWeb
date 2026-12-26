@@ -3,6 +3,8 @@ import {onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {canopyArchOffset, canopyBottomY, computeCanopyDimensions} from '../canopy'
 import {getPetalSpritesForPlank} from '../catalog'
 import type {WikiPlankBg} from '../catalog'
+import {loadPetalSpriteSheet} from '../petalSprites'
+import type {PetalSpriteSheet} from '../petalSprites'
 
 const props = withDefaults(defineProps<{
   plankId: WikiPlankBg['id']
@@ -18,7 +20,7 @@ let frame = 0
 let resizeObserver: ResizeObserver | undefined
 let disposed = false
 let lastTime = 0
-let images: (HTMLImageElement | null)[] = []
+let spriteSheet: PetalSpriteSheet | null = null
 let weightedPool: number[] = [0]
 
 interface Petal {
@@ -106,14 +108,14 @@ function resize() {
   const height = Math.max(1, el.clientHeight)
   el.width = width
   el.height = height
-  if (!petals.length && images.some(Boolean)) {
+  if (!petals.length && spriteSheet) {
     petals = Array.from({length: PETAL_COUNT}, () => spawnPetal(width, height, true))
   }
 }
 
 function tick(now: number) {
   frame = 0
-  if (disposed || document.hidden || !canvas.value || !images.length) return
+  if (disposed || document.hidden || !canvas.value || !spriteSheet) return
   const el = canvas.value
   const ctx = el.getContext('2d')
   if (!ctx) return
@@ -164,8 +166,8 @@ function tick(now: number) {
       }
     }
 
-    const img = images[p.sprite]
-    if (!img) continue
+    const petalFrame = spriteSheet.frames[p.sprite]
+    if (!petalFrame) continue
     const fade = p.state === 'falling'
       ? Math.min(1, Math.max(0.25, (p.y - p.spawnY) / 18))
       : Math.min(1, Math.max(0, (p.settleDuration - p.settleAge) / 0.9))
@@ -173,7 +175,17 @@ function tick(now: number) {
     ctx.globalAlpha = p.alpha * fade
     ctx.translate(Math.round(p.x), Math.round(p.y))
     ctx.rotate(p.angle)
-    ctx.drawImage(img, -p.size / 2, -p.size / 2, p.size, p.size)
+    ctx.drawImage(
+      spriteSheet.image,
+      petalFrame.x,
+      petalFrame.y,
+      petalFrame.w,
+      petalFrame.h,
+      -p.size / 2,
+      -p.size / 2,
+      p.size,
+      p.size,
+    )
     ctx.restore()
   }
 
@@ -181,7 +193,7 @@ function tick(now: number) {
 }
 
 function start() {
-  if (disposed || document.hidden || !images.some(Boolean) || frame) return
+  if (disposed || document.hidden || !spriteSheet || frame) return
   lastTime = 0
   frame = requestAnimationFrame(tick)
 }
@@ -199,18 +211,11 @@ watch(() => props.plankId, (nextPlank) => {
 })
 
 onMounted(async () => {
-  const {urls, weightedIndices} = getPetalSpritesForPlank(props.plankId)
+  const {weightedIndices} = getPetalSpritesForPlank(props.plankId)
   weightedPool = weightedIndices
-  const loaded = await Promise.all(
-    urls.map(src => new Promise<HTMLImageElement | null>(resolve => {
-      const img = new Image()
-      img.onload = () => resolve(img)
-      img.onerror = () => resolve(null)
-      img.src = src
-    })),
-  )
-  if (disposed) return
-  images = loaded
+  const loaded = await loadPetalSpriteSheet()
+  if (disposed || !loaded) return
+  spriteSheet = loaded
   resize()
 
   if (canvas.value) {

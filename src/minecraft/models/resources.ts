@@ -1,4 +1,10 @@
 import type {BlockstateJson, ModelJson, ResolvedModel} from './types'
+import {MODELS_BUNDLE_PATH} from './bundleManifest.generated'
+
+interface ModelsBundle {
+    json: Record<string, unknown>
+    text: Record<string, string>
+}
 
 export function resourceId(value: string): string {
     const id = value.includes(':') ? value : `minecraft:${value}`
@@ -18,6 +24,7 @@ export class ModelResources {
     private models = new Map<string, Promise<ResolvedModel>>()
     private read?: (path: string) => Promise<unknown>
     private readText?: (path: string) => Promise<string>
+    private bundlePromise?: Promise<ModelsBundle | null>
 
     constructor(
         base = `${import.meta.env?.BASE_URL ?? "/"}mc/`,
@@ -29,13 +36,34 @@ export class ModelResources {
         this.readText = readText
     }
 
+    private loadBundle(): Promise<ModelsBundle | null> {
+        if (this.read || this.readText) return Promise.resolve(null)
+        if (!this.bundlePromise) {
+            this.bundlePromise = fetch(this.base + MODELS_BUNDLE_PATH)
+                .then(async response => {
+                    if (!response.ok || !response.headers.get('content-type')?.includes('json')) return null
+                    const data = await response.json() as Partial<ModelsBundle>
+                    if (!data || typeof data.json !== 'object' || typeof data.text !== 'object') return null
+                    return data as ModelsBundle
+                })
+                .catch(() => null)
+        }
+        return this.bundlePromise
+    }
+
     async text(path: string): Promise<string> {
         let pending = this.textCache.get(path)
         if (!pending) {
-            pending = this.readText ? this.readText(path) : fetch(this.base + path).then(async response => {
-                if (!response.ok) throw new Error(`缺少资源：${path}`)
-                return response.text()
-            })
+            pending = this.readText
+                ? this.readText(path)
+                : this.loadBundle().then(async bundle => {
+                    if (bundle && Object.prototype.hasOwnProperty.call(bundle.text, path)) {
+                        return bundle.text[path]!
+                    }
+                    const response = await fetch(this.base + path)
+                    if (!response.ok) throw new Error(`缺少资源：${path}`)
+                    return response.text()
+                })
             this.textCache.set(path, pending)
             pending.catch(() => this.textCache.delete(path))
         }
@@ -45,10 +73,16 @@ export class ModelResources {
     async json<T>(path: string): Promise<T> {
         let pending = this.jsonCache.get(path)
         if (!pending) {
-            pending = this.read ? this.read(path) : fetch(this.base + path).then(async response => {
-                if (!response.ok || !response.headers.get('content-type')?.includes('json')) throw new Error(`缺少资源：${path}`)
-                return response.json()
-            })
+            pending = this.read
+                ? this.read(path)
+                : this.loadBundle().then(async bundle => {
+                    if (bundle && Object.prototype.hasOwnProperty.call(bundle.json, path)) {
+                        return bundle.json[path]!
+                    }
+                    const response = await fetch(this.base + path)
+                    if (!response.ok || !response.headers.get('content-type')?.includes('json')) throw new Error(`缺少资源：${path}`)
+                    return response.json()
+                })
             this.jsonCache.set(path, pending)
             pending.catch(() => this.jsonCache.delete(path))
         }

@@ -1,11 +1,21 @@
 <script setup lang="ts">
-import {computed, ref, watch} from 'vue'
-import McBlockViewer from '../../minecraft/components/McBlockViewer.vue'
+import {computed, defineAsyncComponent, h, ref, watch} from 'vue'
+import type McBlockViewerComponent from '../../minecraft/components/McBlockViewer.vue'
 import McModelIcon from '../../minecraft/components/McModelIcon.vue'
 import McPanel from '../../minecraft/components/McPanel.vue'
 import type {PreviewRequest} from '../../minecraft/models/types'
 import {buildBlockStates, findDefaultStateIndex} from '../catalog'
 import type {WikiEntry, WikiSection} from '../catalog'
+
+const ViewerLoading = {
+  render: () => h('div', {class: 'inspector__viewer-loading', role: 'status'}, '正在加载 3D 预览…'),
+}
+
+const McBlockViewer = defineAsyncComponent({
+  loader: () => import('../../minecraft/components/McBlockViewer.vue'),
+  loadingComponent: ViewerLoading,
+  delay: 120,
+})
 
 const props = withDefaults(defineProps<{
   entry: WikiEntry | undefined
@@ -16,7 +26,7 @@ const props = withDefaults(defineProps<{
   resetTick: 0,
 })
 
-const viewer = ref<InstanceType<typeof McBlockViewer>>()
+const viewer = ref<InstanceType<typeof McBlockViewerComponent>>()
 const copied = ref(false)
 const stateIndex = ref(0)
 let copyTimer = 0
@@ -254,6 +264,18 @@ async function copyId() {
 
 .inspector__viewer-box :deep(.model-viewer) {
   min-height: 220px;
+}
+
+.inspector__viewer-box :deep(.inspector__viewer-loading) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f4ece4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .inspector__state-slider {

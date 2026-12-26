@@ -7,7 +7,7 @@ import McTooltipImport from '../../src/minecraft/components/McTooltipImport.vue'
 import {exampleItems, longTooltip} from '../../src/minecraft/tooltip/examples'
 import {tooltipContext} from '../../src/minecraft/tooltip/useItemTooltip'
 import {tooltipText} from '../../src/minecraft/tooltip/normalize'
-import {disposeIconRenderer} from '../../src/minecraft/rendering/icons'
+import {disposeLoadedIconRenderer} from '../../src/minecraft/rendering/iconLifecycle'
 import type {ItemTooltipData} from '../../src/minecraft/tooltip/types'
 import type {SlotItem} from '../../src/minecraft/types'
 
@@ -15,7 +15,7 @@ const scale = ref(3), imported = ref<SlotItem>()
 const silentFixtures = new URLSearchParams(location.search).has('silent')
 const long = {name: '长说明测试', tooltip: longTooltip(), icon: '/mc/assets/shadowsandpetals/textures/item/aluminum_ingot.png'}
 function load(data: ItemTooltipData) { imported.value = {name: tooltipText(data.elements.slice(0, 1)) || '导入项', tooltip: data, icon: long.icon} }
-onBeforeUnmount(disposeIconRenderer)
+onBeforeUnmount(disposeLoadedIconRenderer)
 </script>
 <template>
   <main class="home"><div class="tooltip-demo">

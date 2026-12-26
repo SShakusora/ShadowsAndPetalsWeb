@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, ref} from 'vue'
 import McTooltipHost from './minecraft/components/McTooltipHost.vue'
-import {disposeIconRenderer} from './minecraft/rendering/icons'
+import {disposeLoadedIconRenderer} from './minecraft/rendering/iconLifecycle'
 import {tooltipContext} from './minecraft/tooltip/useItemTooltip'
 import {
   filterEntries,
@@ -46,7 +46,7 @@ function handleClearSearch() {
   activeSection.value = 'all'
 }
 
-onBeforeUnmount(disposeIconRenderer)
+onBeforeUnmount(disposeLoadedIconRenderer)
 </script>
 
 <template>

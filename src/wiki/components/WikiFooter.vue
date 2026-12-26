@@ -3,6 +3,8 @@ import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {computeCanopyDimensions, footerFillPath, footerStrokePath, generateFooterLeaves} from '../canopy'
 import {getPetalSpritesForPlank} from '../catalog'
 import type {WikiPlankBg} from '../catalog'
+import {loadPetalSpriteSheet} from '../petalSprites'
+import type {PetalSpriteSheet} from '../petalSprites'
 
 const props = defineProps<{
   plankId: WikiPlankBg['id']
@@ -19,7 +21,7 @@ const measuredBaseHeight = ref(80)
 
 let resizeObserver: ResizeObserver | undefined
 let disposed = false
-let images: (HTMLImageElement | null)[] = []
+let spriteSheet: PetalSpriteSheet | null = null
 
 const dims = computed(() => computeCanopyDimensions(measuredWidth.value, measuredBaseHeight.value))
 const svgHeight = computed(() => dims.value.archDrop + dims.value.baseHeight)
@@ -29,7 +31,7 @@ const strokePath = computed(() => footerStrokePath(dims.value))
 
 function drawLeaves() {
   const el = leafCanvas.value
-  if (!el || !images.length) return
+  if (!el || !spriteSheet) return
 
   const d = dims.value
   const cssW = d.width
@@ -52,8 +54,8 @@ function drawLeaves() {
   const stamps = generateFooterLeaves(d, weightedIndices)
 
   for (const stamp of stamps) {
-    const img = images[stamp.spriteIndex]
-    if (!img) continue
+    const frame = spriteSheet.frames[stamp.spriteIndex]
+    if (!frame) continue
     ctx.save()
     ctx.globalAlpha = stamp.alpha
     if (stamp.overhang) {
@@ -64,7 +66,17 @@ function drawLeaves() {
     ctx.translate(stamp.x, stamp.y)
     ctx.rotate(stamp.angle)
     if (stamp.flipX) ctx.scale(-1, 1)
-    ctx.drawImage(img, -stamp.size / 2, -stamp.size / 2, stamp.size, stamp.size)
+    ctx.drawImage(
+      spriteSheet.image,
+      frame.x,
+      frame.y,
+      frame.w,
+      frame.h,
+      -stamp.size / 2,
+      -stamp.size / 2,
+      stamp.size,
+      stamp.size,
+    )
     ctx.restore()
   }
 }
@@ -91,17 +103,9 @@ onMounted(async () => {
   if (footerRef.value) resizeObserver.observe(footerRef.value)
   if (innerRef.value) resizeObserver.observe(innerRef.value)
 
-  const {urls} = getPetalSpritesForPlank(props.plankId)
-  const loaded = await Promise.all(
-    urls.map(src => new Promise<HTMLImageElement | null>(resolve => {
-      const img = new Image()
-      img.onload = () => resolve(img)
-      img.onerror = () => resolve(null)
-      img.src = src
-    })),
-  )
-  if (disposed) return
-  images = loaded
+  const loaded = await loadPetalSpriteSheet()
+  if (disposed || !loaded) return
+  spriteSheet = loaded
   drawLeaves()
 })
 

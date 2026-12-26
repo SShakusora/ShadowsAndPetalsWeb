@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<{
 const canvas = ref<HTMLCanvasElement>()
 const fontReady = ref(false)
 let preparedFont: PreparedFont | undefined
+let loadedTitle = ''
 let spriteImage: HTMLImageElement | undefined
 let loadedSpriteUrl = ''
 let generation = 0
@@ -51,27 +52,22 @@ async function render() {
   const target = canvas.value
   if (!target) return
 
+  const titleChanged = !preparedFont || loadedTitle !== props.title
   const [font, sprite] = await Promise.all([
-    preparedFont ? Promise.resolve(preparedFont) : prepareFont([{text: props.title, style: {}}]).catch(() => undefined),
+    titleChanged ? prepareFont([{text: props.title, style: {}}]).catch(() => undefined) : Promise.resolve(preparedFont),
     props.sprite ? loadSprite(props.sprite) : Promise.resolve(undefined),
   ])
   if (token !== generation) return
 
   if (font) {
     preparedFont = font
+    if (titleChanged) loadedTitle = props.title
     fontReady.value = true
-  } else {
+  } else if (!preparedFont) {
     fontReady.value = false
   }
 
-  // Re-ensure glyphs if title changed after initial prepareFont.
-  let activeFont = preparedFont
-  if (activeFont && props.title) {
-    const refreshed = await prepareFont([{text: props.title, style: {}}]).catch(() => activeFont)
-    if (token !== generation) return
-    activeFont = refreshed
-    preparedFont = refreshed
-  }
+  const activeFont = preparedFont
 
   const dpr = typeof devicePixelRatio === 'number' ? devicePixelRatio || 1 : 1
   const px = Math.max(2, pixelScale.value * dpr)

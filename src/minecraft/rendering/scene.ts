@@ -21,13 +21,22 @@ import {selectBlockModels} from '../models/blockstates'
 import type {PreviewRequest, RenderLayer, ResolvedModel} from '../models/types'
 
 interface ImageResource {
-    image: HTMLCanvasElement;
-    pixels: PixelImage
+    image: HTMLImageElement;
+    pixels?: PixelImage
 }
 
 const images = new Map<string, Promise<ImageResource>>()
 
-async function loadImage(id: string): Promise<ImageResource> {
+function extractPixels(image: HTMLImageElement): PixelImage {
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const ctx = canvas.getContext('2d', {willReadFrequently: true})!
+    ctx.drawImage(image, 0, 0)
+    return ctx.getImageData(0, 0, canvas.width, canvas.height)
+}
+
+async function loadImage(id: string, needPixels = false): Promise<ImageResource> {
     let pending = images.get(id)
     if (!pending) {
         pending = (async () => {
@@ -36,19 +45,21 @@ async function loadImage(id: string): Promise<ImageResource> {
             await image.decode().catch(() => {
                 throw new Error(`贴图加载失败：${id}`)
             })
-            const canvas = document.createElement('canvas')
-            canvas.width = image.width;
-            canvas.height = image.height
-            const ctx = canvas.getContext('2d', {willReadFrequently: true})!
-            ctx.drawImage(image, 0, 0)
-            return {image: canvas, pixels: ctx.getImageData(0, 0, canvas.width, canvas.height)}
+            return {image}
         })()
         images.set(id, pending)
         pending.catch(() => images.delete(id))
         // The imported catalog is small; bound decoded image storage for other callers.
         if (images.size > 512) images.delete(images.keys().next().value!)
+    } else {
+        images.delete(id)
+        images.set(id, pending)
     }
-    return pending
+    const resource = await pending
+    if (needPixels && !resource.pixels) {
+        resource.pixels = extractPixels(resource.image)
+    }
+    return resource
 }
 
 export interface BuiltScene {
@@ -108,10 +119,16 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
             } else if (model.loader === 'neoforge:obj') {
                 quads = await bakeObjModel(model, modelResources)
             } else if (model.generated) {
+                const layerEntries: { index: number; id: string }[] = []
                 for (let i = 0; i < 5; i++) {
                     if (!model.textures[`layer${i}`]) break
-                    const id = resolveTexture(model, `#layer${i}`)
-                    quads.push(...bakeGeneratedLayer(id, (await loadImage(id)).pixels, i))
+                    layerEntries.push({index: i, id: resolveTexture(model, `#layer${i}`)})
+                }
+                const loadedLayers = await Promise.all(
+                    layerEntries.map(async entry => ({...entry, resource: await loadImage(entry.id, true)})),
+                )
+                for (const layer of loadedLayers) {
+                    quads.push(...bakeGeneratedLayer(layer.id, layer.resource.pixels!, layer.index))
                 }
             } else quads = bakeElements(model)
             models = [{model, quads}]
@@ -126,6 +143,14 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
             }))
         }
         if (!models.some(m => m.quads.length)) throw new Error('当前状态没有可绘制的模型面')
+        const requiredTextures = new Set<string>()
+        for (const {quads} of models) {
+            for (const quad of quads) requiredTextures.add(quad.texture)
+        }
+        const loadedImages = new Map<string, ImageResource>()
+        await Promise.all(Array.from(requiredTextures, async texId => {
+            loadedImages.set(texId, await loadImage(texId, false))
+        }))
         for (const {model, quads} of models) {
             const part = new Group()
             const layer: RenderLayer = request.layer ?? (model.render_type?.includes('translucent') ? 'translucent' : model.render_type?.includes('cutout') || model.generated ? 'cutout' : 'solid')
@@ -138,7 +163,7 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                 const first = bucket[0]!
                 let texture = textures.get(first.texture)
                 if (!texture) {
-                    texture = new Texture((await loadImage(first.texture)).image)
+                    texture = new Texture(loadedImages.get(first.texture)!.image)
                     texture.magFilter = NearestFilter;
                     texture.minFilter = NearestFilter;
                     texture.generateMipmaps = false

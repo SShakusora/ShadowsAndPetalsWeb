@@ -1,0 +1,9 @@
+{
+  "fontSubsetWebp": "fonts/default/wiki-subset.webp",
+  "fontSubsetHash": "98a266b1",
+  "modelsBundle": "generated/models-bundle-30180ec8.json",
+  "modelsHash": "30180ec8",
+  "iconsAtlasWebp": "generated/icons-atlas-27d0e57f.webp",
+  "iconsAtlasPng": "generated/icons-atlas-27d0e57f.png",
+  "iconsAtlasHash": "27d0e57f"
+}

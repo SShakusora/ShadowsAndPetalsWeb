@@ -4,6 +4,8 @@ import McSearchInput from '../../minecraft/components/McSearchInput.vue'
 import {canopyFillPath, canopyStrokePath, computeCanopyDimensions, generateCanopyLeaves} from '../canopy'
 import {getPetalSpritesForPlank, MOD_ASSETS} from '../catalog'
 import type {WikiPlankBg} from '../catalog'
+import {loadPetalSpriteSheet} from '../petalSprites'
+import type {PetalSpriteSheet} from '../petalSprites'
 
 const props = defineProps<{
   searchQuery: string
@@ -27,7 +29,7 @@ const lastEmittedHeight = ref(0)
 
 let resizeObserver: ResizeObserver | undefined
 let disposed = false
-let images: (HTMLImageElement | null)[] = []
+let spriteSheet: PetalSpriteSheet | null = null
 
 const dims = computed(() => computeCanopyDimensions(measuredWidth.value, measuredBaseHeight.value))
 const svgHeight = computed(() => dims.value.baseHeight + dims.value.archDrop)
@@ -37,7 +39,7 @@ const strokePath = computed(() => canopyStrokePath(dims.value))
 
 function drawCanopy() {
   const el = canopyCanvas.value
-  if (!el || !images.length) return
+  if (!el || !spriteSheet) return
 
   const d = dims.value
   const cssW = d.width
@@ -60,8 +62,8 @@ function drawCanopy() {
   const stamps = generateCanopyLeaves(d, weightedIndices)
 
   for (const stamp of stamps) {
-    const img = images[stamp.spriteIndex]
-    if (!img) continue
+    const frame = spriteSheet.frames[stamp.spriteIndex]
+    if (!frame) continue
     ctx.save()
     ctx.globalAlpha = stamp.alpha
     if (stamp.overhang) {
@@ -72,7 +74,17 @@ function drawCanopy() {
     ctx.translate(stamp.x, stamp.y)
     ctx.rotate(stamp.angle)
     if (stamp.flipX) ctx.scale(-1, 1)
-    ctx.drawImage(img, -stamp.size / 2, -stamp.size / 2, stamp.size, stamp.size)
+    ctx.drawImage(
+      spriteSheet.image,
+      frame.x,
+      frame.y,
+      frame.w,
+      frame.h,
+      -stamp.size / 2,
+      -stamp.size / 2,
+      stamp.size,
+      stamp.size,
+    )
     ctx.restore()
   }
 }
@@ -122,17 +134,9 @@ onMounted(async () => {
   if (headerRef.value) resizeObserver.observe(headerRef.value)
   if (innerRef.value) resizeObserver.observe(innerRef.value)
 
-  const {urls} = getPetalSpritesForPlank(props.plankId)
-  const loaded = await Promise.all(
-    urls.map(src => new Promise<HTMLImageElement | null>(resolve => {
-      const img = new Image()
-      img.onload = () => resolve(img)
-      img.onerror = () => resolve(null)
-      img.src = src
-    })),
-  )
-  if (disposed) return
-  images = loaded
+  const loaded = await loadPetalSpriteSheet()
+  if (disposed || !loaded) return
+  spriteSheet = loaded
   drawCanopy()
 })
 
@@ -165,7 +169,7 @@ onBeforeUnmount(() => {
 
     <div ref="innerRef" class="wiki-header__inner">
       <a class="wiki-brand" href="#top" aria-label="织影落花 Wiki 首页">
-        <img class="wiki-brand__logo" :src="MOD_ASSETS.logo" alt="" width="46" height="46">
+        <img class="wiki-brand__logo" :src="MOD_ASSETS.logo" alt="" width="46" height="46" fetchpriority="high" decoding="async">
         <span class="wiki-brand__text">
           <strong class="wiki-brand__title">织影落花 <span class="wiki-brand__wiki">WIKI</span></strong>
         </span>
