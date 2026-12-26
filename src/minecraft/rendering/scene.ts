@@ -7,9 +7,12 @@ import {
     MeshBasicMaterial,
     MeshLambertMaterial,
     NearestFilter,
+    NoColorSpace,
+    ShaderMaterial,
     SRGBColorSpace,
     Texture,
 } from 'three'
+import {createMinecraftGuiMaterial} from './lighting'
 import {assetPath, modelResources, resolveTexture} from '../models/resources'
 import type {PixelImage, Quad} from '../models/geometry'
 import {bakeElements, bakeGeneratedLayer} from '../models/geometry'
@@ -58,7 +61,7 @@ export interface BuiltScene {
 export async function buildModelScene(request: PreviewRequest, gui = false): Promise<BuiltScene> {
     const group = new Group()
     const textures = new Map<string, Texture>()
-    const materials: (MeshBasicMaterial | MeshLambertMaterial)[] = []
+    const materials: (MeshBasicMaterial | MeshLambertMaterial | ShaderMaterial)[] = []
     const geometries: BufferGeometry[] = []
     const warnings: string[] = []
     const dispose = () => {
@@ -96,10 +99,11 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                 quads = blockModel.loader === 'neoforge:obj'
                     ? await bakeObjModel(blockModel, modelResources, variant)
                     : bakeElements(blockModel, variant)
-                // Preserve item display transforms from the builtin/entity item model.
+                // Preserve item display transforms and gui_light from the builtin/entity item model.
                 model = {
                     ...blockModel,
                     display: {...blockModel.display, ...model.display},
+                    gui_light: model.gui_light ?? blockModel.gui_light,
                 }
             } else if (model.loader === 'neoforge:obj') {
                 quads = await bakeObjModel(model, modelResources)
@@ -138,7 +142,7 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                     texture.magFilter = NearestFilter;
                     texture.minFilter = NearestFilter;
                     texture.generateMipmaps = false
-                    texture.colorSpace = SRGBColorSpace;
+                    texture.colorSpace = gui ? NoColorSpace : SRGBColorSpace;
                     texture.needsUpdate = true
                     textures.set(first.texture, texture)
                 }
@@ -152,16 +156,27 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                 geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2))
                 geometry.computeVertexNormals();
                 geometries.push(geometry)
-                const color = new Color(first.tintIndex >= 0 ? request.tints?.[first.tintIndex] ?? '#ffffff' : '#ffffff')
-                const settings = {
-                    map: texture,
-                    color,
-                    transparent: layer === 'translucent',
-                    opacity: 1,
-                    depthWrite: layer !== 'translucent',
-                    alphaTest: layer === 'cutout' ? .1 : 0
+                const tint = first.tintIndex >= 0 ? request.tints?.[first.tintIndex] ?? '#ffffff' : '#ffffff'
+                let material: MeshBasicMaterial | MeshLambertMaterial | ShaderMaterial
+                if (gui) {
+                    material = createMinecraftGuiMaterial({
+                        map: texture,
+                        tint,
+                        layer,
+                        guiLight: model.gui_light ?? 'side',
+                    })
+                } else {
+                    const color = new Color(tint)
+                    const settings = {
+                        map: texture,
+                        color,
+                        transparent: layer === 'translucent',
+                        opacity: 1,
+                        depthWrite: layer !== 'translucent',
+                        alphaTest: layer === 'cutout' ? .1 : 0
+                    }
+                    material = !first.shade ? new MeshBasicMaterial(settings) : new MeshLambertMaterial(settings)
                 }
-                const material = (!first.shade || gui && model.gui_light === 'front') ? new MeshBasicMaterial(settings) : new MeshLambertMaterial(settings)
                 materials.push(material)
                 const mesh = new Mesh(geometry, material)
                 mesh.renderOrder = model.generated ? Math.max(0, first.tintIndex) : 0

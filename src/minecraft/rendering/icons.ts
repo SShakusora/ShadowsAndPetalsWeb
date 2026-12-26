@@ -1,6 +1,4 @@
 import {
-    AmbientLight,
-    DirectionalLight,
     NoToneMapping,
     OrthographicCamera,
     Scene,
@@ -32,10 +30,7 @@ export function renderItemIcon(request: PreviewRequest, size = 64): Promise<stri
         const built = await buildModelScene({...request, kind: 'item'}, true)
         try {
             const scene = new Scene()
-            scene.add(built.group, new AmbientLight(0xffffff, 1.4))
-            const light = new DirectionalLight(0xffffff, 2.2);
-            light.position.set(-3, 5, 5);
-            scene.add(light)
+            scene.add(built.group)
             const camera = new OrthographicCamera(-.5, .5, .5, -.5, .01, 100)
             camera.position.set(0, 0, 10);
             camera.lookAt(0, 0, 0)
