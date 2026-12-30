@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
+import {MC_PANEL_DARK_FRAME, MC_PANEL_INVENTORY_FRAME} from '../pixelFrame'
 
 const props = withDefaults(defineProps<{
   variant?: 'inventory' | 'dark' | 'inset'
@@ -11,10 +12,16 @@ const props = withDefaults(defineProps<{
   tag: 'div',
 })
 
-const pixelSize = computed(() => {
-  const s = Number.isFinite(props.scale) ? Math.min(4, Math.max(1, Math.round(props.scale))) : 3
-  return `${Math.max(2, s)}px`
+const frameUnitPx = computed(() => {
+  const s = Number.isFinite(props.scale) ? Math.round(props.scale) : 3
+  return `${Math.max(2, Math.min(3, s - 1))}px`
 })
+
+const panelStyle = computed(() => ({
+  '--mc-frame-px': frameUnitPx.value,
+  '--mc-inventory-frame': MC_PANEL_INVENTORY_FRAME,
+  '--mc-dark-frame': MC_PANEL_DARK_FRAME,
+}))
 </script>
 
 <template>
@@ -22,7 +29,7 @@ const pixelSize = computed(() => {
     :is="tag"
     class="mc-panel"
     :class="`mc-panel--${variant}`"
-    :style="{'--mc-px': pixelSize}"
+    :style="panelStyle"
   >
     <slot />
   </component>
@@ -32,27 +39,33 @@ const pixelSize = computed(() => {
 .mc-panel {
   position: relative;
   border-radius: 0;
-  --mc-px: 3px;
+  --mc-frame-px: 2px;
 }
 
-/* Classic bright-gray Minecraft GUI container (#c6c6c6) */
+/* Classic bright-gray Minecraft GUI container (#c6c6c6) with stepped pixel corners */
 .mc-panel--inventory {
-  background: #c6c6c6;
+  background: transparent;
   color: #3f3f3f;
-  border: 2px solid #000;
-  box-shadow:
-    inset var(--mc-px) var(--mc-px) 0 #fff,
-    inset calc(var(--mc-px) * -1) calc(var(--mc-px) * -1) 0 #555;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--mc-frame-px) * 4);
+  border-image-source: var(--mc-inventory-frame);
+  border-image-slice: 4 fill;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
 }
 
-/* Deep rose-plum panel variant */
+/* Deep rose-plum panel variant with stepped pixel corners */
 .mc-panel--dark {
-  background: linear-gradient(180deg, #3b282d 0%, #2d1e22 100%);
+  background: transparent;
   color: #f6eaed;
-  border: 2px solid #1d1215;
-  box-shadow:
-    inset var(--mc-px) var(--mc-px) 0 #6e4e56,
-    inset calc(var(--mc-px) * -1) calc(var(--mc-px) * -1) 0 #1a1013;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--mc-frame-px) * 4);
+  border-image-source: var(--mc-dark-frame);
+  border-image-slice: 4 fill;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
 }
 
 /* Vanilla Minecraft recessed gray-white preview well on #c6c6c6 inventory panels */

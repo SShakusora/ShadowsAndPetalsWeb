@@ -241,7 +241,7 @@ async function copyId() {
 
 <style scoped>
 .inspector {
-  padding: 14px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 10px;

@@ -23,7 +23,7 @@ if (typeof document !== 'undefined') {
 tooltipContext.advanced = true
 const searchQuery = ref('')
 const activeSection = ref<WikiSectionId | 'all'>('all')
-const selectedId = ref<string>('shadowsandpetals:red_roof_tile_stairs')
+const selectedId = ref<string>(WIKI_ENTRIES[0]?.key ?? '')
 const resetTick = ref(0)
 const canopyBaseHeight = ref(60)
 const footerRef = ref<InstanceType<typeof WikiFooter>>()

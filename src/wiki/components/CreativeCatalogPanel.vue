@@ -7,6 +7,11 @@ import McScrollbar from '../../minecraft/components/McScrollbar.vue'
 import McSearchInput from '../../minecraft/components/McSearchInput.vue'
 import McSectionBanner from '../../minecraft/components/McSectionBanner.vue'
 import McSlot from '../../minecraft/components/McSlot.vue'
+import {
+  MC_TAB_ACTIVE_FRAME,
+  MC_TAB_HOVER_FRAME,
+  MC_TAB_IDLE_FRAME,
+} from '../../minecraft/pixelFrame'
 import {groupEntriesBySection} from '../catalog'
 import type {WikiEntry, WikiSection, WikiSectionId} from '../catalog'
 import ItemInspector from './ItemInspector.vue'
@@ -61,6 +66,12 @@ const columns = computed(() => {
   return Math.max(4, Math.min(9, maxFit))
 })
 const gridCssWidth = computed(() => columns.value * slotPx.value)
+const tabFrameStyle = {
+  '--mc-tab-idle': MC_TAB_IDLE_FRAME,
+  '--mc-tab-hover': MC_TAB_HOVER_FRAME,
+  '--mc-tab-active': MC_TAB_ACTIVE_FRAME,
+}
+
 const scrollContentKey = computed(() => `${props.activeSection}|${props.searchQuery}|${props.entries.length}|${columns.value}`)
 
 watch([() => props.activeSection, () => props.searchQuery], () => {
@@ -105,16 +116,12 @@ onBeforeUnmount(() => {
       <div>
         <h2 id="catalog-heading" class="catalog-section__title">所有物品</h2>
       </div>
-      <div v-if="searchQuery.trim()" class="catalog-filter-pill">
-        <span>筛选：“{{ searchQuery.trim() }}”</span>
-        <button type="button" @click="emit('clearSearch')">清除</button>
-      </div>
     </div>
 
     <div class="catalog-layout">
       <div class="creative-browser">
         <!-- Horizontal Minecraft Creative Mode Tabs spanning the full window width -->
-        <div class="creative-tabs" role="tablist" aria-orientation="horizontal" aria-label="物品栏分区标签">
+        <div class="creative-tabs" :style="tabFrameStyle" role="tablist" aria-orientation="horizontal" aria-label="物品栏分区标签">
           <button
             type="button"
             role="tab"
@@ -252,27 +259,6 @@ onBeforeUnmount(() => {
   color: var(--theme-muted, #75525b);
 }
 
-.catalog-filter-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  background: var(--theme-soft, #f5e4e7);
-  border: 2px solid var(--theme-border, #c59aa3);
-  color: var(--theme-heading, #4a2c34);
-  font-size: 12px;
-}
-
-.catalog-filter-pill button {
-  padding: 1px 6px;
-  border: 1px solid var(--theme-border-strong, #b88792);
-  background: var(--theme-chip-hover, #e9ced4);
-  color: var(--theme-ink, #3a2328);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
 /* Full-width Minecraft Creative Tabs docked flush above the #c6c6c6 panel */
 .creative-browser {
   display: flex;
@@ -287,7 +273,7 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   width: 100%;
-  margin-bottom: -2px;
+  margin-bottom: 0;
   position: relative;
   z-index: 2;
 }
@@ -298,20 +284,25 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 6px;
   min-width: 0;
-  padding: 9px 6px;
+  padding: 4px 2px 7px;
   font: inherit;
   font-size: 16px;
   font-weight: 700;
   color: #f1e6db;
-  background: #6b6b6b;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 #8d8d8d, inset -2px 0 0 #484848;
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 8px 0 8px;
+  border-image-source: var(--mc-tab-idle);
+  border-image-slice: 4 4 0 4 fill;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .creative-tab:hover {
-  background: #848484;
+  border-image-source: var(--mc-tab-hover);
   color: #fff;
 }
 
@@ -321,12 +312,12 @@ onBeforeUnmount(() => {
 }
 
 .creative-tab--active {
-  background: #c6c6c6;
+  border-image-source: var(--mc-tab-active);
   color: #2c2c2c;
-  border-bottom: 0;
-  margin-bottom: -3px;
-  padding-bottom: 12px;
-  box-shadow: inset 2px 2px 0 #fff, inset -2px 0 0 #555;
+  margin-bottom: -6px;
+  padding-bottom: 13px;
+  position: relative;
+  z-index: 3;
 }
 
 .catalog-layout {
@@ -339,7 +330,7 @@ onBeforeUnmount(() => {
 .creative-window {
   flex: 1;
   min-width: 0;
-  padding: 14px;
+  padding: 8px;
 }
 
 .creative-window__titlebar {
@@ -472,7 +463,7 @@ onBeforeUnmount(() => {
   }
 
   .creative-window {
-    padding: 8px;
+    padding: 4px;
   }
 
   .creative-window__toolbar {
@@ -495,13 +486,14 @@ onBeforeUnmount(() => {
   }
 
   .creative-tab {
-    padding: 7px 2px;
+    padding: 2px 0 5px;
     gap: 4px;
     font-size: 14px;
   }
 
   .creative-tab--active {
-    padding-bottom: 10px;
+    margin-bottom: -6px;
+    padding-bottom: 11px;
   }
 }
 </style>
