@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
 
     <div ref="innerRef" class="wiki-footer__inner">
       <div class="wiki-footer__pill">
-        <strong>织影落花 Wiki</strong>
+        <strong>织影落花</strong>
       </div>
       <div class="wiki-footer__pill">
         <p class="wiki-footer__note">

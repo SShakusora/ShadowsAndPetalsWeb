@@ -147,10 +147,10 @@ onBeforeUnmount(() => {
     />
 
     <div ref="innerRef" class="wiki-header__inner">
-      <a class="wiki-brand" href="#top" aria-label="织影落花 Wiki 首页">
+      <a class="wiki-brand" href="#top" aria-label="织影落花 首页">
         <img class="wiki-brand__logo" :src="MOD_ASSETS.logo" alt="" width="46" height="46" fetchpriority="high" decoding="async">
         <span class="wiki-brand__text">
-          <strong class="wiki-brand__title">织影落花 <span class="wiki-brand__wiki">WIKI</span></strong>
+          <strong class="wiki-brand__title">织影落花</strong>
         </span>
       </a>
     </div>
