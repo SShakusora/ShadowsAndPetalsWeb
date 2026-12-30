@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import {computed, defineAsyncComponent, h, ref, watch} from 'vue'
 import type McBlockViewerComponent from '../../minecraft/components/McBlockViewer.vue'
+import McItemDecorators from '../../minecraft/components/McItemDecorators.vue'
 import McModelIcon from '../../minecraft/components/McModelIcon.vue'
 import McPanel from '../../minecraft/components/McPanel.vue'
+import {
+  DEFAULT_WIND_CHIME_COLOR,
+  WIND_CHIME_COLORS,
+} from '../../minecraft/models/windChime'
+import type {WindChimeColor} from '../../minecraft/models/windChime'
 import type {PreviewRequest} from '../../minecraft/models/types'
 import {buildBlockStates, findDefaultStateIndex} from '../catalog'
 import type {WikiEntry, WikiSection} from '../catalog'
@@ -29,10 +35,22 @@ const props = withDefaults(defineProps<{
 const viewer = ref<InstanceType<typeof McBlockViewerComponent>>()
 const copied = ref(false)
 const stateIndex = ref(0)
+const ribbonColor = ref<WindChimeColor>(DEFAULT_WIND_CHIME_COLOR)
+const vaneColor = ref<WindChimeColor>(DEFAULT_WIND_CHIME_COLOR)
 let copyTimer = 0
 
 const states = computed(() => (props.entry ? buildBlockStates(props.entry) : []))
 const currentState = computed(() => states.value[stateIndex.value] ?? states.value[0])
+const rockerySize = computed(() =>
+  props.entry?.item.decorators?.find(d => d.type === 'rockery-size'),
+)
+const isWindChime = computed(() => props.entry?.id === 'shadowsandpetals:wind_chime')
+const ribbonColorLabel = computed(() =>
+  WIND_CHIME_COLORS.find(c => c.id === ribbonColor.value)?.label ?? '粉红色',
+)
+const vaneColorLabel = computed(() =>
+  WIND_CHIME_COLORS.find(c => c.id === vaneColor.value)?.label ?? '粉红色',
+)
 
 watch(() => props.resetTick, () => {
   viewer.value?.resetView()
@@ -42,13 +60,38 @@ watch(
   () => props.entry,
   entry => {
     stateIndex.value = entry ? findDefaultStateIndex(entry, states.value) : 0
+    ribbonColor.value = DEFAULT_WIND_CHIME_COLOR
+    vaneColor.value = DEFAULT_WIND_CHIME_COLOR
     copied.value = false
   },
   {immediate: true},
 )
 
+const iconRequest = computed<PreviewRequest | undefined>(() => {
+  if (!props.entry) return undefined
+  if (
+    isWindChime.value &&
+    (ribbonColor.value !== DEFAULT_WIND_CHIME_COLOR || vaneColor.value !== DEFAULT_WIND_CHIME_COLOR)
+  ) {
+    return {
+      id: props.entry.id,
+      kind: 'item',
+      properties: {ribbon: ribbonColor.value, vane: vaneColor.value},
+    }
+  }
+  return {id: props.entry.id, kind: 'item'}
+})
+
 const request = computed<PreviewRequest | undefined>(() => {
   if (!props.entry) return undefined
+  if (isWindChime.value) {
+    return {
+      id: props.entry.id,
+      kind: 'block',
+      properties: {ribbon: ribbonColor.value, vane: vaneColor.value},
+      seed: 42,
+    }
+  }
   return {
     id: props.entry.id,
     kind: props.entry.kind,
@@ -77,13 +120,19 @@ async function copyId() {
     <template v-if="entry">
       <header class="inspector__head">
         <div class="inspector__icon-box" aria-hidden="true">
-          <McModelIcon :request="{id: entry.id, kind: 'item'}" />
+          <div class="inspector__icon-stack">
+            <McModelIcon v-if="iconRequest" :request="iconRequest" />
+            <McItemDecorators v-if="entry.item.decorators?.length" :decorators="entry.item.decorators" />
+          </div>
         </div>
         <div class="inspector__titles">
           <div class="inspector__name-row">
             <h3 class="inspector__name">{{ entry.name }}</h3>
             <span v-if="section" class="inspector__section" :style="{'--sec-color': section.accent}">
               {{ section.title }}
+            </span>
+            <span v-if="rockerySize" class="inspector__size-badge">
+              <span class="inspector__axis inspector__axis--w">{{ rockerySize.width }}</span>×<span class="inspector__axis inspector__axis--h">{{ rockerySize.height }}</span>×<span class="inspector__axis inspector__axis--d">{{ rockerySize.depth }}</span>
             </span>
           </div>
           <p class="inspector__en">{{ entry.englishName }}</p>
@@ -104,6 +153,49 @@ async function copyId() {
           :show-grid="false"
         />
       </McPanel>
+
+      <div v-if="isWindChime" class="inspector__dye-picker" role="group" aria-label="风铃配色">
+        <div class="dye-picker__row">
+          <div class="dye-picker__head">
+            <span class="dye-picker__label">悬绳颜色</span>
+            <span class="dye-picker__value">{{ ribbonColorLabel }}</span>
+          </div>
+          <div class="dye-picker__swatches">
+            <button
+              v-for="color in WIND_CHIME_COLORS"
+              :key="`ribbon-${color.id}`"
+              type="button"
+              class="dye-swatch"
+              :class="{'dye-swatch--active': ribbonColor === color.id}"
+              :style="{backgroundColor: color.hex}"
+              :title="`悬绳：${color.label}`"
+              :aria-label="`悬绳：${color.label}`"
+              :aria-pressed="ribbonColor === color.id"
+              @click="ribbonColor = color.id"
+            />
+          </div>
+        </div>
+        <div class="dye-picker__row">
+          <div class="dye-picker__head">
+            <span class="dye-picker__label">短册颜色</span>
+            <span class="dye-picker__value">{{ vaneColorLabel }}</span>
+          </div>
+          <div class="dye-picker__swatches">
+            <button
+              v-for="color in WIND_CHIME_COLORS"
+              :key="`vane-${color.id}`"
+              type="button"
+              class="dye-swatch"
+              :class="{'dye-swatch--active': vaneColor === color.id}"
+              :style="{backgroundColor: color.hex}"
+              :title="`短册：${color.label}`"
+              :aria-label="`短册：${color.label}`"
+              :aria-pressed="vaneColor === color.id"
+              @click="vaneColor = color.id"
+            />
+          </div>
+        </div>
+      </div>
 
       <div v-if="states.length > 1" class="inspector__state-slider">
         <div class="state-slider__head">
@@ -172,9 +264,44 @@ async function copyId() {
   box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
 }
 
+.inspector__icon-stack {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  transform: scale(2);
+  transform-origin: center;
+  image-rendering: pixelated;
+}
+
 .inspector__icon-box :deep(.model-icon) {
-  width: 32px;
-  height: 32px;
+  width: 16px;
+  height: 16px;
+}
+
+.inspector__size-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #dcdcdc;
+  background: #2f2f2f;
+  border: 1px solid #161616;
+  box-shadow: inset 1px 1px 0 #555;
+  font-variant-numeric: tabular-nums;
+}
+
+.inspector__axis--w {
+  color: #ff5555;
+}
+
+.inspector__axis--h {
+  color: #55ff55;
+}
+
+.inspector__axis--d {
+  color: #5555ff;
 }
 
 .inspector__titles {
@@ -276,6 +403,69 @@ async function copyId() {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.inspector__dye-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #b1b1b1;
+  box-shadow: inset 2px 2px 0 #707070, inset -2px -2px 0 #efefef;
+}
+
+.dye-picker__row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dye-picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dye-picker__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2c2c2c;
+}
+
+.dye-picker__value {
+  font-size: 11px;
+  font-weight: 700;
+  color: #3f3f3f;
+}
+
+.dye-picker__swatches {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.dye-swatch {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  padding: 0;
+  border: 2px solid #2b2b2b;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.dye-swatch:hover {
+  border-color: #efefef;
+}
+
+.dye-swatch:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.dye-swatch--active {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #1e1e1e, inset 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
 
 .inspector__state-slider {

@@ -1,4 +1,4 @@
-import type {SlotItem} from '../minecraft/types'
+import type {ItemDecorator, SlotItem} from '../minecraft/types'
 import type {ItemTooltipData} from '../minecraft/tooltip/types'
 import {textElement} from '../minecraft/tooltip/normalize'
 import generatedCatalog from './catalog.generated.json' with {type: 'json'}
@@ -29,6 +29,7 @@ export interface WikiPropertyOption {
 }
 
 export interface WikiEntry {
+  key: string
   id: string
   name: string
   englishName: string
@@ -65,8 +66,7 @@ const PETALS_BY_SPECIES: Record<WikiPlankBg['id'], readonly string[]> = {
 export const MOD_ASSETS = {
   logo: `${BASE_URL}mc/assets/shadowsandpetals/textures/gui/logo.png`,
   natureBanner: `${BASE_URL}mc/assets/shadowsandpetals/textures/gui/creative_tab_sections/nature.png`,
-  scroller: `${BASE_URL}mc/assets/minecraft/textures/gui/sprites/container/creative_inventory/scroller.png`,
-  scrollerDisabled: `${BASE_URL}mc/assets/minecraft/textures/gui/sprites/container/creative_inventory/scroller_disabled.png`,
+  rockerySizeDigits: `${BASE_URL}mc/assets/shadowsandpetals/textures/gui/rockery_size_digits.png`,
   planks: [
     {
       id: 'maple',
@@ -205,13 +205,53 @@ function buildTooltip(
   detail: string,
   nameColor: string = 'white',
   extra?: string,
+  decorators?: ItemDecorator[],
 ): ItemTooltipData {
+  const rockerySize = decorators?.find(d => d.type === 'rockery-size')
+  const sizeElement = rockerySize
+    ? [
+        textElement(
+          {
+            translate: 'tooltip.shadowsandpetals.rockery.size',
+            color: 'gray',
+            with: [
+              {text: String(rockerySize.width), color: 'red'},
+              {text: String(rockerySize.height), color: 'green'},
+              {text: String(rockerySize.depth), color: 'blue'},
+            ],
+          },
+          {'tooltip.shadowsandpetals.rockery.size': '尺寸：%s×%s×%s'},
+        ),
+      ]
+    : []
+  const windChimeColorElements = id === 'shadowsandpetals:wind_chime'
+    ? [
+        textElement(
+          {
+            translate: 'tooltip.shadowsandpetals.wind_chime.ribbon_color',
+            color: 'gray',
+            with: [{text: '粉红色', color: 'white'}],
+          },
+          {'tooltip.shadowsandpetals.wind_chime.ribbon_color': '悬绳：%s'},
+        ),
+        textElement(
+          {
+            translate: 'tooltip.shadowsandpetals.wind_chime.vane_color',
+            color: 'gray',
+            with: [{text: '粉红色', color: 'white'}],
+          },
+          {'tooltip.shadowsandpetals.wind_chime.vane_color': '短册：%s'},
+        ),
+      ]
+    : []
   return {
     schemaVersion: 1,
     locale: 'zh_cn',
     source: 'manual',
     elements: [
       textElement({text: name, color: nameColor}),
+      ...sizeElement,
+      ...windChimeColorElements,
       textElement({text: lore, color: 'gray'}),
       ...(extra ? [textElement({text: extra, color: 'dark_aqua'})] : []),
       textElement({text: `分区：${sectionLabel}`, color: 'dark_gray'}),
@@ -228,6 +268,7 @@ function buildTooltip(
 }
 
 interface GeneratedCatalogEntry {
+  key?: string
   id: string
   name: string
   englishName: string
@@ -240,6 +281,7 @@ interface GeneratedCatalogEntry {
   note?: string
   defaultProperties?: Record<string, string>
   propertyOptions?: WikiPropertyOption[]
+  decorators?: ItemDecorator[]
   tooltip: {
     sectionLabel: string
     lore: string
@@ -250,6 +292,7 @@ interface GeneratedCatalogEntry {
 }
 
 export const WIKI_ENTRIES: WikiEntry[] = (generatedCatalog as GeneratedCatalogEntry[]).map(raw => ({
+  key: raw.key ?? raw.id,
   id: raw.id,
   name: raw.name,
   englishName: raw.englishName,
@@ -265,6 +308,7 @@ export const WIKI_ENTRIES: WikiEntry[] = (generatedCatalog as GeneratedCatalogEn
   item: {
     name: raw.name,
     count: 1,
+    ...(raw.decorators?.length ? {decorators: raw.decorators} : {}),
     tooltip: buildTooltip(
       raw.id,
       raw.name,
@@ -274,6 +318,7 @@ export const WIKI_ENTRIES: WikiEntry[] = (generatedCatalog as GeneratedCatalogEn
       raw.tooltip.detail,
       raw.tooltip.nameColor,
       raw.tooltip.extra,
+      raw.decorators,
     ),
   },
 }))

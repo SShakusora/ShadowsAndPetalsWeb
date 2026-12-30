@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
-import {MOD_ASSETS} from '../../wiki/catalog'
 
 const props = withDefaults(defineProps<{
   scrollEl: HTMLElement | null
@@ -209,13 +208,11 @@ onBeforeUnmount(() => {
     @wheel="onWheel"
     @keydown="onKeydown"
   >
-    <img
+    <span
       class="mc-scrollbar__thumb"
-      :src="canScroll ? MOD_ASSETS.scroller : MOD_ASSETS.scrollerDisabled"
       :style="{transform: `translateY(${thumbTop}px)`}"
-      alt=""
-      draggable="false"
-    >
+      aria-hidden="true"
+    />
   </div>
 </template>
 
@@ -270,8 +267,66 @@ onBeforeUnmount(() => {
   top: calc(var(--sb-unit) * 1px);
   width: calc(var(--sb-unit) * 12px);
   height: calc(var(--sb-unit) * 15px);
-  image-rendering: pixelated;
+  background: #c6c6c6;
+  box-shadow:
+    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #fff,
+    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
   pointer-events: none;
   display: block;
+}
+
+.mc-scrollbar__thumb::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--sb-unit) * 1px);
+  height: calc(var(--sb-unit) * 1px);
+  background: #c6c6c6;
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #c6c6c6;
+}
+
+.mc-scrollbar__thumb::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--sb-unit) * 2px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #7f7f7f 0,
+    #7f7f7f calc(var(--sb-unit) * 1px),
+    transparent calc(var(--sb-unit) * 1px),
+    transparent calc(var(--sb-unit) * 2px)
+  );
+}
+
+.mc-scrollbar--dragging .mc-scrollbar__thumb {
+  background: #d0d0d0;
+}
+
+.mc-scrollbar--dragging .mc-scrollbar__thumb::before {
+  background: #d0d0d0;
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #d0d0d0;
+}
+
+.mc-scrollbar--disabled .mc-scrollbar__thumb {
+  background: #8b8b8b;
+  box-shadow:
+    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #a6a6a6,
+    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
+}
+
+.mc-scrollbar--disabled .mc-scrollbar__thumb::before {
+  background: #8b8b8b;
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #8b8b8b;
+}
+
+.mc-scrollbar--disabled .mc-scrollbar__thumb::after {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #636363 0,
+    #636363 calc(var(--sb-unit) * 1px),
+    transparent calc(var(--sb-unit) * 1px),
+    transparent calc(var(--sb-unit) * 2px)
+  );
 }
 </style>

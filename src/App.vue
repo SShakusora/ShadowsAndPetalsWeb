@@ -32,12 +32,8 @@ const scale = 3
 
 const filteredEntries = computed(() => filterEntries(WIKI_ENTRIES, searchQuery.value, activeSection.value))
 
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({behavior: 'smooth', block: 'start'})
-}
-
 function handleSelectEntry(entry: WikiEntry) {
-  selectedId.value = entry.id
+  selectedId.value = entry.key
   resetTick.value++
 }
 
@@ -67,9 +63,7 @@ onBeforeUnmount(disposeLoadedIconRenderer)
     />
 
     <WikiHeader
-      v-model:search-query="searchQuery"
       :plank-id="activePlank.id"
-      @search-submit="scrollToId('catalog')"
       @layout-change="canopyBaseHeight = $event"
     />
 
@@ -78,10 +72,10 @@ onBeforeUnmount(disposeLoadedIconRenderer)
 
       <CreativeCatalogPanel
         v-model:active-section="activeSection"
+        v-model:search-query="searchQuery"
         :sections="WIKI_SECTIONS"
         :entries="filteredEntries"
         :all-entries="WIKI_ENTRIES"
-        :search-query="searchQuery"
         :selected-id="selectedId"
         :scale="scale"
         :reset-tick="resetTick"

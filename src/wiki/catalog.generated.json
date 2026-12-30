@@ -744,34 +744,34 @@
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_sapling",
-    "name": "秋橡树苗",
-    "englishName": "Autumn Oak Sapling",
+    "id": "shadowsandpetals:chestnut_sapling",
+    "name": "栗子树苗",
+    "englishName": "Chestnut Sapling",
     "section": "nature",
     "kind": "block",
-    "summary": "可培育成对应树木的秋橡树苗，为庭院带来四季景致。",
+    "summary": "可培育成对应树木的栗子树苗，为庭院带来四季景致。",
     "obtainHint": "采集对应树叶概率掉落。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树苗",
       "自然"
     ],
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树苗。",
+      "lore": "织影落花（Shadows and Petals）栗子树苗。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaves",
-    "name": "秋橡树叶",
-    "englishName": "Autumn Oak Leaves",
+    "id": "shadowsandpetals:chestnut_leaves",
+    "name": "栗子树叶",
+    "englishName": "Chestnut Leaves",
     "section": "nature",
     "kind": "block",
-    "summary": "模组特色秋橡树叶，部分树种会随风持续飘落对应叶片粒子。",
+    "summary": "模组特色栗子树叶，部分树种会随风持续飘落对应叶片粒子。",
     "obtainHint": "使用剪刀采集对应树木树叶获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "自然"
     ],
@@ -780,40 +780,40 @@
     },
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树叶。",
+      "lore": "织影落花（Shadows and Petals）栗子树叶。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaves_carpet",
-    "name": "秋橡树叶地毯",
-    "englishName": "Autumn Oak Leaves Carpet",
+    "id": "shadowsandpetals:chestnut_leaves_carpet",
+    "name": "栗子树叶地毯",
+    "englishName": "Chestnut Leaves Carpet",
     "section": "nature",
     "kind": "block",
-    "summary": "铺落在地表的秋橡树叶地毯，适合营造林间落叶小径。",
+    "summary": "铺落在地表的栗子树叶地毯，适合营造林间落叶小径。",
     "obtainHint": "由对应树叶合成或切制获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "地毯",
       "装饰"
     ],
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树叶地毯。",
+      "lore": "织影落花（Shadows and Petals）栗子树叶地毯。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaves_slab",
-    "name": "秋橡树叶台阶",
-    "englishName": "Autumn Oak Leaves Slab",
+    "id": "shadowsandpetals:chestnut_leaves_slab",
+    "name": "栗子树叶台阶",
+    "englishName": "Chestnut Leaves Slab",
     "section": "nature",
     "kind": "block",
-    "summary": "轻盈半高的秋橡树叶台阶，可叠加为完整树叶方块。",
+    "summary": "轻盈半高的栗子树叶台阶，可叠加为完整树叶方块。",
     "obtainHint": "由对应树叶加工获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "台阶"
     ],
@@ -842,20 +842,20 @@
     ],
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树叶台阶。",
+      "lore": "织影落花（Shadows and Petals）栗子树叶台阶。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaves_vertical_slab",
-    "name": "竖直秋橡树叶台阶",
-    "englishName": "Autumn Oak Leaves Vertical Slab",
+    "id": "shadowsandpetals:chestnut_leaves_vertical_slab",
+    "name": "竖直栗子树叶台阶",
+    "englishName": "Chestnut Leaves Vertical Slab",
     "section": "nature",
     "kind": "block",
-    "summary": "可竖直摆放的竖直秋橡树叶台阶，适合塑造灌木与庭院绿篱墙体。",
+    "summary": "可竖直摆放的竖直栗子树叶台阶，适合塑造灌木与庭院绿篱墙体。",
     "obtainHint": "由对应树叶加工获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "竖直台阶"
     ],
@@ -880,20 +880,20 @@
     ],
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）竖直秋橡树叶台阶。",
+      "lore": "织影落花（Shadows and Petals）竖直栗子树叶台阶。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaves_stairs",
-    "name": "秋橡树叶楼梯",
-    "englishName": "Autumn Oak Leaves Stairs",
+    "id": "shadowsandpetals:chestnut_leaves_stairs",
+    "name": "栗子树叶楼梯",
+    "englishName": "Chestnut Leaves Stairs",
     "section": "nature",
     "kind": "block",
-    "summary": "阶梯状的秋橡树叶楼梯，用于打造层次丰富的树冠与景观造型。",
+    "summary": "阶梯状的栗子树叶楼梯，用于打造层次丰富的树冠与景观造型。",
     "obtainHint": "由对应树叶加工获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "楼梯"
     ],
@@ -924,20 +924,20 @@
     ],
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树叶楼梯。",
+      "lore": "织影落花（Shadows and Petals）栗子树叶楼梯。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
   {
-    "id": "shadowsandpetals:autumn_oak_leaf_wall",
-    "name": "秋橡树叶墙",
-    "englishName": "Autumn Oak Leaf Wall",
+    "id": "shadowsandpetals:chestnut_leaf_wall",
+    "name": "栗子树叶墙",
+    "englishName": "Chestnut Leaf Wall",
     "section": "nature",
     "kind": "block",
-    "summary": "可随邻居自动连接的秋橡树叶墙，是庭院绿篱围墙的常用材料。",
+    "summary": "可随邻居自动连接的栗子树叶墙，是庭院绿篱围墙的常用材料。",
     "obtainHint": "由对应树叶加工获得。",
     "tags": [
-      "秋橡",
+      "栗子",
       "树叶",
       "墙"
     ],
@@ -949,7 +949,7 @@
     },
     "tooltip": {
       "sectionLabel": "自然",
-      "lore": "织影落花（Shadows and Petals）秋橡树叶墙。",
+      "lore": "织影落花（Shadows and Petals）栗子树叶墙。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。"
     }
   },
@@ -12446,6 +12446,2630 @@
     }
   },
   {
+    "id": "shadowsandpetals:white_curtain",
+    "name": "白色窗帘",
+    "englishName": "White Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的白色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "白色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）白色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:orange_curtain",
+    "name": "橙色窗帘",
+    "englishName": "Orange Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的橙色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "橙色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）橙色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:magenta_curtain",
+    "name": "品红色窗帘",
+    "englishName": "Magenta Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的品红色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "品红色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）品红色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_blue_curtain",
+    "name": "淡蓝色窗帘",
+    "englishName": "Light Blue Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的淡蓝色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡蓝色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡蓝色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:yellow_curtain",
+    "name": "黄色窗帘",
+    "englishName": "Yellow Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的黄色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:lime_curtain",
+    "name": "黄绿色窗帘",
+    "englishName": "Lime Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的黄绿色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄绿色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄绿色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:pink_curtain",
+    "name": "粉红色窗帘",
+    "englishName": "Pink Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的粉红色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "粉红色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）粉红色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:gray_curtain",
+    "name": "灰色窗帘",
+    "englishName": "Gray Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的灰色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "灰色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）灰色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_gray_curtain",
+    "name": "淡灰色窗帘",
+    "englishName": "Light Gray Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的淡灰色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡灰色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡灰色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:cyan_curtain",
+    "name": "青色窗帘",
+    "englishName": "Cyan Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的青色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "青色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）青色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:purple_curtain",
+    "name": "紫色窗帘",
+    "englishName": "Purple Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的紫色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "紫色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）紫色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:blue_curtain",
+    "name": "蓝色窗帘",
+    "englishName": "Blue Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的蓝色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "蓝色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）蓝色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:brown_curtain",
+    "name": "棕色窗帘",
+    "englishName": "Brown Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的棕色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "棕色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）棕色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:green_curtain",
+    "name": "绿色窗帘",
+    "englishName": "Green Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的绿色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "绿色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）绿色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:red_curtain",
+    "name": "红色窗帘",
+    "englishName": "Red Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的红色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "红色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）红色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:black_curtain",
+    "name": "黑色窗帘",
+    "englishName": "Black Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "简约典雅的黑色窗帘，装点窗台与室内空间，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黑色",
+      "窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黑色窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:white_long_curtain",
+    "name": "白色长窗帘",
+    "englishName": "White Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的白色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "白色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）白色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:orange_long_curtain",
+    "name": "橙色长窗帘",
+    "englishName": "Orange Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的橙色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "橙色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）橙色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:magenta_long_curtain",
+    "name": "品红色长窗帘",
+    "englishName": "Magenta Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的品红色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "品红色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）品红色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_blue_long_curtain",
+    "name": "淡蓝色长窗帘",
+    "englishName": "Light Blue Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的淡蓝色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡蓝色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡蓝色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:yellow_long_curtain",
+    "name": "黄色长窗帘",
+    "englishName": "Yellow Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的黄色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:lime_long_curtain",
+    "name": "黄绿色长窗帘",
+    "englishName": "Lime Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的黄绿色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄绿色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄绿色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:pink_long_curtain",
+    "name": "粉红色长窗帘",
+    "englishName": "Pink Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的粉红色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "粉红色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）粉红色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:gray_long_curtain",
+    "name": "灰色长窗帘",
+    "englishName": "Gray Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的灰色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "灰色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）灰色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_gray_long_curtain",
+    "name": "淡灰色长窗帘",
+    "englishName": "Light Gray Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的淡灰色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡灰色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡灰色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:cyan_long_curtain",
+    "name": "青色长窗帘",
+    "englishName": "Cyan Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的青色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "青色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）青色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:purple_long_curtain",
+    "name": "紫色长窗帘",
+    "englishName": "Purple Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的紫色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "紫色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）紫色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:blue_long_curtain",
+    "name": "蓝色长窗帘",
+    "englishName": "Blue Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的蓝色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "蓝色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）蓝色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:brown_long_curtain",
+    "name": "棕色长窗帘",
+    "englishName": "Brown Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的棕色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "棕色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）棕色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:green_long_curtain",
+    "name": "绿色长窗帘",
+    "englishName": "Green Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的绿色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "绿色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）绿色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:red_long_curtain",
+    "name": "红色长窗帘",
+    "englishName": "Red Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的红色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "红色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）红色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:black_long_curtain",
+    "name": "黑色长窗帘",
+    "englishName": "Black Long Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "垂落两格高的黑色长窗帘，适用于落地窗或高挑门廊，支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黑色",
+      "窗帘",
+      "长窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黑色长窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:white_large_curtain",
+    "name": "白色大窗帘",
+    "englishName": "White Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的白色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "白色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）白色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:orange_large_curtain",
+    "name": "橙色大窗帘",
+    "englishName": "Orange Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的橙色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "橙色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）橙色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:magenta_large_curtain",
+    "name": "品红色大窗帘",
+    "englishName": "Magenta Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的品红色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "品红色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）品红色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_blue_large_curtain",
+    "name": "淡蓝色大窗帘",
+    "englishName": "Light Blue Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的淡蓝色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡蓝色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡蓝色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:yellow_large_curtain",
+    "name": "黄色大窗帘",
+    "englishName": "Yellow Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的黄色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:lime_large_curtain",
+    "name": "黄绿色大窗帘",
+    "englishName": "Lime Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的黄绿色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黄绿色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黄绿色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:pink_large_curtain",
+    "name": "粉红色大窗帘",
+    "englishName": "Pink Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的粉红色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "粉红色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）粉红色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:gray_large_curtain",
+    "name": "灰色大窗帘",
+    "englishName": "Gray Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的灰色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "灰色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）灰色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:light_gray_large_curtain",
+    "name": "淡灰色大窗帘",
+    "englishName": "Light Gray Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的淡灰色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "淡灰色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）淡灰色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:cyan_large_curtain",
+    "name": "青色大窗帘",
+    "englishName": "Cyan Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的青色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "青色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）青色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:purple_large_curtain",
+    "name": "紫色大窗帘",
+    "englishName": "Purple Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的紫色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "紫色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）紫色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:blue_large_curtain",
+    "name": "蓝色大窗帘",
+    "englishName": "Blue Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的蓝色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "蓝色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）蓝色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:brown_large_curtain",
+    "name": "棕色大窗帘",
+    "englishName": "Brown Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的棕色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "棕色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）棕色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:green_large_curtain",
+    "name": "绿色大窗帘",
+    "englishName": "Green Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的绿色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "绿色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）绿色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:red_large_curtain",
+    "name": "红色大窗帘",
+    "englishName": "Red Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的红色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "红色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）红色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:black_large_curtain",
+    "name": "黑色大窗帘",
+    "englishName": "Black Large Curtain",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "两格宽、两格高的黑色大窗帘，可左右成对悬挂并支持平滑拉开与闭合。",
+    "obtainHint": "由对应颜色羊毛与木棍等材料合成。",
+    "tags": [
+      "黑色",
+      "窗帘",
+      "大窗帘",
+      "家具",
+      "装饰"
+    ],
+    "defaultProperties": {
+      "open": "false",
+      "side": "right"
+    },
+    "propertyOptions": [
+      {
+        "key": "open",
+        "label": "开合状态",
+        "values": [
+          {
+            "value": "false",
+            "label": "闭合"
+          },
+          {
+            "value": "true",
+            "label": "拉开"
+          }
+        ]
+      },
+      {
+        "key": "side",
+        "label": "拉合方向",
+        "values": [
+          {
+            "value": "right",
+            "label": "右开"
+          },
+          {
+            "value": "left",
+            "label": "左开"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "织影落花（Shadows and Petals）黑色大窗帘。",
+      "detail": "游戏内右键可拉开或闭合，支持左右开合方向切换。"
+    }
+  },
+  {
     "id": "shadowsandpetals:bedroom_lamp",
     "name": "卧室台灯",
     "englishName": "Bedroom Lamp",
@@ -12908,6 +15532,33 @@
     }
   },
   {
+    "id": "shadowsandpetals:irori",
+    "name": "日式围炉",
+    "englishName": "Irori",
+    "section": "furnishing",
+    "kind": "block",
+    "summary": "日式传统地炉，可相邻拼接为多格围炉，支持添柴生火并搭配烤架烹煮食物或置放铜茶壶。",
+    "obtainHint": "使用原木、石砖与沙砾在工作台合成。",
+    "tags": [
+      "围炉",
+      "炉灶",
+      "家具",
+      "庭院",
+      "烹饪"
+    ],
+    "defaultProperties": {
+      "east": "false",
+      "north": "false",
+      "south": "false",
+      "west": "false"
+    },
+    "tooltip": {
+      "sectionLabel": "家具",
+      "lore": "沉入地面、温暖静谧的传统日式围炉。",
+      "detail": "多格并排放置可自动拼接扩展，点火后可搭配烤架烹饪或温茶。"
+    }
+  },
+  {
     "id": "shadowsandpetals:hammer",
     "name": "锤子",
     "englishName": "Hammer",
@@ -12951,23 +15602,238 @@
     }
   },
   {
-    "id": "shadowsandpetals:rockery",
-    "name": "石山",
-    "englishName": "Rockery",
+    "id": "shadowsandpetals:harrow",
+    "name": "耙子",
+    "englishName": "Harrow",
+    "section": "tradition",
+    "kind": "item",
+    "summary": "枯山水与海滩采集用竹制长耙，可在水边沙滩翻掘贝类，亦可配合砂纹营造枯山水意境。",
+    "obtainHint": "使用 5 根竹子在工作台合成。",
+    "tags": [
+      "工具",
+      "传统",
+      "枯山水",
+      "耙子"
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "轻巧实用的竹制长耙。",
+      "detail": "可用于海滩近水沙地翻掘蛤蜊，亦可用于整理砂纹景观。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "id": "shadowsandpetals:samon",
+    "name": "砂纹",
+    "englishName": "Samon",
     "section": "tradition",
     "kind": "block",
-    "summary": "可雕刻的假山石景方块，使用锤子与凿子可塑造多种尺寸的山石造型。",
+    "summary": "枯山水庭院中耙理出的细密砂纹，支持直纹与转角多种排布形态。",
+    "obtainHint": "使用耙子整理沙地或砂纹方块塑形获得。",
+    "tags": [
+      "枯山水",
+      "传统",
+      "砂纹",
+      "庭院"
+    ],
+    "defaultProperties": {
+      "shape": "straight_x"
+    },
+    "propertyOptions": [
+      {
+        "key": "shape",
+        "label": "纹样",
+        "values": [
+          {
+            "value": "straight_x",
+            "label": "直纹"
+          },
+          {
+            "value": "corner_north",
+            "label": "转角"
+          }
+        ]
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "如水波般绵延起伏的枯山水砂纹。",
+      "detail": "支持直线与转角拼接，用于勾勒宁静的枯山水庭院轮廓。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "key": "shadowsandpetals:rockery@1_1_1",
+    "id": "shadowsandpetals:rockery",
+    "name": "石山",
+    "englishName": "Rockery (1×1×1)",
+    "section": "tradition",
+    "kind": "block",
+    "summary": "尺寸为 1×1×1 的可雕刻假山石景方块，使用锤子与凿子可按对应体量雕琢出层次丰富的山石造型。",
     "obtainHint": "由石材合成并通过锤子与凿子雕琢。",
     "tags": [
       "石山",
       "假山",
       "传统",
-      "雕刻"
+      "雕刻",
+      "1×1×1",
+      "1_1_1"
+    ],
+    "defaultProperties": {
+      "size": "1_1_1"
+    },
+    "decorators": [
+      {
+        "type": "rockery-size",
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      }
     ],
     "tooltip": {
       "sectionLabel": "传统",
-      "lore": "织影落花（Shadows and Petals）石山。",
-      "detail": "可通过创造栏分区浏览或使用搜索快速定位。",
+      "lore": "织影落花（Shadows and Petals）1×1×1 石山。",
+      "detail": "在物品栏左上角以红绿蓝数字标注宽、高、深尺寸；可通过创造栏分区浏览或使用搜索快速定位。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "key": "shadowsandpetals:rockery@1_1_2",
+    "id": "shadowsandpetals:rockery",
+    "name": "石山",
+    "englishName": "Rockery (1×1×2)",
+    "section": "tradition",
+    "kind": "block",
+    "summary": "尺寸为 1×1×2 的可雕刻假山石景方块，使用锤子与凿子可按对应体量雕琢出层次丰富的山石造型。",
+    "obtainHint": "由石材合成并通过锤子与凿子雕琢。",
+    "tags": [
+      "石山",
+      "假山",
+      "传统",
+      "雕刻",
+      "1×1×2",
+      "1_1_2"
+    ],
+    "defaultProperties": {
+      "size": "1_1_2"
+    },
+    "decorators": [
+      {
+        "type": "rockery-size",
+        "width": 1,
+        "height": 1,
+        "depth": 2
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "织影落花（Shadows and Petals）1×1×2 石山。",
+      "detail": "在物品栏左上角以红绿蓝数字标注宽、高、深尺寸；可通过创造栏分区浏览或使用搜索快速定位。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "key": "shadowsandpetals:rockery@1_2_1",
+    "id": "shadowsandpetals:rockery",
+    "name": "石山",
+    "englishName": "Rockery (1×2×1)",
+    "section": "tradition",
+    "kind": "block",
+    "summary": "尺寸为 1×2×1 的可雕刻假山石景方块，使用锤子与凿子可按对应体量雕琢出层次丰富的山石造型。",
+    "obtainHint": "由石材合成并通过锤子与凿子雕琢。",
+    "tags": [
+      "石山",
+      "假山",
+      "传统",
+      "雕刻",
+      "1×2×1",
+      "1_2_1"
+    ],
+    "defaultProperties": {
+      "size": "1_2_1"
+    },
+    "decorators": [
+      {
+        "type": "rockery-size",
+        "width": 1,
+        "height": 2,
+        "depth": 1
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "织影落花（Shadows and Petals）1×2×1 石山。",
+      "detail": "在物品栏左上角以红绿蓝数字标注宽、高、深尺寸；可通过创造栏分区浏览或使用搜索快速定位。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "key": "shadowsandpetals:rockery@1_2_2",
+    "id": "shadowsandpetals:rockery",
+    "name": "石山",
+    "englishName": "Rockery (1×2×2)",
+    "section": "tradition",
+    "kind": "block",
+    "summary": "尺寸为 1×2×2 的可雕刻假山石景方块，使用锤子与凿子可按对应体量雕琢出层次丰富的山石造型。",
+    "obtainHint": "由石材合成并通过锤子与凿子雕琢。",
+    "tags": [
+      "石山",
+      "假山",
+      "传统",
+      "雕刻",
+      "1×2×2",
+      "1_2_2"
+    ],
+    "defaultProperties": {
+      "size": "1_2_2"
+    },
+    "decorators": [
+      {
+        "type": "rockery-size",
+        "width": 1,
+        "height": 2,
+        "depth": 2
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "织影落花（Shadows and Petals）1×2×2 石山。",
+      "detail": "在物品栏左上角以红绿蓝数字标注宽、高、深尺寸；可通过创造栏分区浏览或使用搜索快速定位。",
+      "nameColor": "aqua"
+    }
+  },
+  {
+    "key": "shadowsandpetals:rockery@1_3_1",
+    "id": "shadowsandpetals:rockery",
+    "name": "石山",
+    "englishName": "Rockery (1×3×1)",
+    "section": "tradition",
+    "kind": "block",
+    "summary": "尺寸为 1×3×1 的可雕刻假山石景方块，使用锤子与凿子可按对应体量雕琢出层次丰富的山石造型。",
+    "obtainHint": "由石材合成并通过锤子与凿子雕琢。",
+    "tags": [
+      "石山",
+      "假山",
+      "传统",
+      "雕刻",
+      "1×3×1",
+      "1_3_1"
+    ],
+    "defaultProperties": {
+      "size": "1_3_1"
+    },
+    "decorators": [
+      {
+        "type": "rockery-size",
+        "width": 1,
+        "height": 3,
+        "depth": 1
+      }
+    ],
+    "tooltip": {
+      "sectionLabel": "传统",
+      "lore": "织影落花（Shadows and Petals）1×3×1 石山。",
+      "detail": "在物品栏左上角以红绿蓝数字标注宽、高、深尺寸；可通过创造栏分区浏览或使用搜索快速定位。",
       "nameColor": "aqua"
     }
   },
@@ -13091,6 +15957,53 @@
       "lore": "织影落花（Shadows and Petals）风铃。",
       "detail": "可通过创造栏分区浏览或使用搜索快速定位。",
       "nameColor": "aqua"
+    }
+  },
+  {
+    "id": "shadowsandpetals:copper_teapot",
+    "name": "铜茶壶",
+    "englishName": "Copper Teapot",
+    "section": "cuisine",
+    "kind": "block",
+    "summary": "典雅的铜制茶壶，可装水冲泡茶饮，亦可置于日式围炉烤架上加热冲煮。",
+    "obtainHint": "使用 5 个铜锭在工作台合成。",
+    "tags": [
+      "料理",
+      "茶具",
+      "容器",
+      "铜"
+    ],
+    "defaultProperties": {
+      "facing": "north"
+    },
+    "tooltip": {
+      "sectionLabel": "料理",
+      "lore": "温润古朴的手工铜制茶壶。",
+      "detail": "支持注入清水冲泡茶饮，与日式围炉搭配使用风味更佳。"
+    }
+  },
+  {
+    "id": "shadowsandpetals:wooden_barrel",
+    "name": "木桶",
+    "englishName": "Wooden Barrel",
+    "section": "cuisine",
+    "kind": "block",
+    "summary": "传统木质提水储液桶，可盛装水、牛奶或茶水等流体，并可随身携带或摆放展示。",
+    "obtainHint": "使用 5 块木台阶在工作台合成。",
+    "tags": [
+      "料理",
+      "容器",
+      "流体",
+      "木桶"
+    ],
+    "defaultProperties": {
+      "axis": "z",
+      "waterlogged": "false"
+    },
+    "tooltip": {
+      "sectionLabel": "料理",
+      "lore": "素朴结实的木箍储液桶。",
+      "detail": "可直接盛装流体并在物品栏中查看当前流体含量。"
     }
   },
   {

@@ -79,8 +79,9 @@ async function main() {
       const {WIKI_ENTRIES} = await import('/src/wiki/catalog.ts')
       const {renderItemIcon, disposeIconRenderer} = await import('/src/minecraft/rendering/icons.ts')
 
-      if (WIKI_ENTRIES.length > cols * rows) {
-        throw new Error(`Catalog has ${WIKI_ENTRIES.length} entries, exceeding atlas capacity ${cols * rows}`)
+      const uniqueEntries = [...new Map(WIKI_ENTRIES.map(entry => [entry.id, entry])).values()]
+      if (uniqueEntries.length > cols * rows) {
+        throw new Error(`Catalog has ${uniqueEntries.length} unique item IDs, exceeding atlas capacity ${cols * rows}`)
       }
 
       const atlasW = cols * cellSize
@@ -103,8 +104,8 @@ async function main() {
       const blank = []
       const batchSize = 24
 
-      for (let start = 0; start < WIKI_ENTRIES.length; start += batchSize) {
-        const batch = WIKI_ENTRIES.slice(start, start + batchSize)
+      for (let start = 0; start < uniqueEntries.length; start += batchSize) {
+        const batch = uniqueEntries.slice(start, start + batchSize)
         const rendered = await Promise.all(
           batch.map(async (entry, offset) => {
             const index = start + offset
@@ -147,7 +148,7 @@ async function main() {
 
       const dataUrl = canvas.toDataURL('image/png')
       disposeIconRenderer()
-      return {dataUrl, count: WIKI_ENTRIES.length, entries, failed, blank}
+      return {dataUrl, count: uniqueEntries.length, entries, failed, blank}
     }, {cellSize: CELL_SIZE, cols: COLS, rows: ROWS})
 
     if (pageErrors.length) {

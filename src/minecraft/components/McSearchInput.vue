@@ -86,22 +86,26 @@ defineExpose({focus, blur})
   min-width: 0;
   height: 32px;
   padding: 0 8px;
-  background: var(--theme-surface, #fbf3f5);
-  border: 2px solid var(--theme-border, #c5a3aa);
-  box-shadow: inset 1px 1px 0 var(--theme-bevel-in, #dfc7cc), inset -1px -1px 0 #fff;
-  color: var(--theme-muted, #825d66);
+  background: #000;
+  border: 2px solid #373737;
+  border-right-color: #fff;
+  border-bottom-color: #fff;
+  box-shadow: inset 1px 1px 0 #1c1c1c, inset -1px -1px 0 #2b2b2b;
+  color: #a0a0a0;
   cursor: text;
 }
 
 .mc-search--focused {
-  background: var(--theme-surface-focus, #fff9fa);
-  border-color: var(--theme-border-strong, #9e6a76);
-  color: var(--theme-heading, #4a2a31);
+  background: #000;
+  border-color: #fff;
+  outline: 2px solid #1e1e1e;
+  outline-offset: 0;
+  color: #fff;
 }
 
 .mc-search__icon {
   flex: none;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .mc-search__input {
@@ -112,14 +116,16 @@ defineExpose({focus, blur})
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--theme-ink, #3a2328);
-  caret-color: var(--theme-accent-text, #8f4a59);
+  color: #fff;
+  caret-color: #fff;
+  text-shadow: 1px 1px 0 #3f3f3f;
   font: inherit;
   font-size: 13px;
 }
 
 .mc-search__input::placeholder {
-  color: var(--theme-subtle, #9a7981);
+  color: #808080;
+  text-shadow: none;
 }
 
 .mc-search__input::-webkit-search-cancel-button {
@@ -131,18 +137,18 @@ defineExpose({focus, blur})
   width: 20px;
   height: 20px;
   padding: 0;
-  border: 1px solid var(--theme-border-mid, #cfa5ae);
-  background: var(--theme-chip, #f2dfe3);
-  color: var(--theme-heading, #4a2a31);
+  border: 1px solid #1e1e1e;
+  background: #8b8b8b;
+  box-shadow: inset 1px 1px 0 #dcdcdc, inset -1px -1px 0 #4f4f4f;
+  color: #fff;
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
 }
 
 .mc-search__clear:hover {
-  border-color: var(--theme-border-strong, #9e6a76);
-  background: var(--theme-chip-hover, #e8cdd3);
-  color: var(--theme-ink, #2d171c);
+  background: #a4a4a4;
+  color: #fff;
 }
 
 .mc-search__kbd {
@@ -154,8 +160,9 @@ defineExpose({focus, blur})
   place-items: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
-  color: var(--theme-muted, #7c5861);
-  background: var(--theme-chip, #f2dfe3);
-  border: 1px solid var(--theme-border-soft, #cfaeb5);
+  color: #b8b8b8;
+  background: #242424;
+  border: 1px solid #555;
+  box-shadow: inset 1px 1px 0 #3d3d3d;
 }
 </style>

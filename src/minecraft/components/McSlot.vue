@@ -2,6 +2,7 @@
 import {computed, onBeforeUnmount, ref, watch} from 'vue'
 import type {SlotItem} from '../types'
 import minecraftDigits from '../fonts/digits.json'
+import McItemDecorators from './McItemDecorators.vue'
 import {nameTooltip} from '../tooltip/normalize'
 import {activeTooltip, blurTooltip, focusTooltip, hoverTooltip, leaveTooltip, moveTooltip, pinTooltip, removeTooltip, tooltipId} from '../tooltip/useItemTooltip'
 
@@ -124,6 +125,7 @@ watch(() => props.item?.icon, src => {
               :style="{ width: `${barWidth}px`, backgroundColor: item!.bar.color }"></span></span>
           <span v-if="cooldown > 0" class="mc-slot__cooldown"
                 :style="{ top: `${Math.floor(16 * (1 - cooldown))}px`, height: `${Math.ceil(16 * cooldown)}px` }"></span>
+          <McItemDecorators v-if="item!.decorators?.length" :decorators="item!.decorators" />
         </template>
         <slot v-else name="empty"/>
         <span class="mc-slot__highlight"></span>

@@ -42,6 +42,10 @@ test('bakeObjModel loads and bakes representative neoforge:obj models with valid
     'shadowsandpetals:block/bedroom_lamp/on',
     'shadowsandpetals:item/vanity/oak',
     'shadowsandpetals:block/rockery/1_1_1',
+    'shadowsandpetals:block/rockery/1_1_2',
+    'shadowsandpetals:block/rockery/1_2_1',
+    'shadowsandpetals:block/rockery/1_2_2',
+    'shadowsandpetals:block/rockery/1_3_1',
   ]
 
   for (const modelId of samples) {

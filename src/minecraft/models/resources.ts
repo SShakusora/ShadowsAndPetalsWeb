@@ -129,7 +129,7 @@ export class ModelResources {
         }
         if (id.startsWith('minecraft:builtin/')) throw new Error(`暂不支持内置特殊模型：${id}`)
         const own = await this.json<ModelJson>(assetPath(id, 'models'))
-        if (own.loader && own.loader !== 'neoforge:obj') {
+        if (own.loader && own.loader !== 'neoforge:obj' && own.loader !== 'shadowsandpetals:curtain') {
             throw new Error(`需要专用适配器的模型 loader：${own.loader}（${id}）`)
         }
         const parent = own.parent ? await this.model(own.parent, [...chain, id]) : undefined
@@ -143,6 +143,9 @@ export class ModelResources {
             emissive_ambient: own.emissive_ambient ?? parent?.emissive_ambient,
             shade_quads: own.shade_quads ?? parent?.shade_quads,
             transform: own.transform ?? parent?.transform,
+            size: own.size ?? parent?.size,
+            color: own.color ?? parent?.color,
+            item: own.item ?? parent?.item,
             textures: {...parent?.textures, ...own.textures},
             elements: own.elements?.length ? own.elements : parent?.elements ?? [],
             display: {...parent?.display, ...own.display},

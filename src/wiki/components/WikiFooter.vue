@@ -141,7 +141,10 @@ onBeforeUnmount(() => {
       </div>
       <div class="wiki-footer__pill">
         <p class="wiki-footer__note">
-          Minecraft 相关资产权利归 Mojang Studios / Microsoft 所有。
+          非官方 Minecraft 站点，未经 Mojang 或 Microsoft 批准或与其关联。Minecraft 相关资产权利归 Mojang Studios / Microsoft 所有。
+        </p>
+        <p class="wiki-footer__note wiki-footer__note--en" lang="en">
+          NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
         </p>
       </div>
     </div>
@@ -218,7 +221,14 @@ onBeforeUnmount(() => {
   font-size: 12px;
   color: var(--theme-muted, #77555d);
   line-height: 1.5;
-  max-width: 540px;
+  max-width: 640px;
+}
+
+.wiki-footer__note--en {
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
 }
 
 @media (max-width: 600px) {

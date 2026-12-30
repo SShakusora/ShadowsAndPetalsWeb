@@ -9,20 +9,25 @@ import petalFrames from '../src/wiki/generated/petals-sheet.json' with {type: 'j
 
 const PUBLIC_MC = path.resolve(process.cwd(), 'public', 'mc')
 
-test('pre-rendered icon atlas covers all 371 catalog entries with non-empty image assets', () => {
+test('pre-rendered icon atlas covers all 428 catalog entries (424 unique IDs) with non-empty image assets', () => {
   assert.equal(ICON_ATLAS.cols, 21)
   assert.equal(ICON_ATLAS.rows, 21)
   assert.equal(ICON_ATLAS.cellSize, 64)
   assert.equal(ICON_ATLAS.width, 1344)
   assert.equal(ICON_ATLAS.height, 1344)
 
+  const uniqueIds = new Set(WIKI_ENTRIES.map(entry => entry.id))
+  assert.equal(uniqueIds.size, 424)
   const seenIndices = new Set<number>()
-  for (const entry of WIKI_ENTRIES) {
-    const idx = ICON_ATLAS.entries[entry.id]
-    assert.equal(typeof idx, 'number', `Missing icon atlas index for ${entry.id}`)
+  for (const id of uniqueIds) {
+    const idx = ICON_ATLAS.entries[id]
+    assert.equal(typeof idx, 'number', `Missing icon atlas index for ${id}`)
     assert.ok(idx! >= 0 && idx! < ICON_ATLAS.cols * ICON_ATLAS.rows)
-    assert.ok(!seenIndices.has(idx!), `Duplicate icon atlas index ${idx} for ${entry.id}`)
+    assert.ok(!seenIndices.has(idx!), `Duplicate icon atlas index ${idx} for ${id}`)
     seenIndices.add(idx!)
+  }
+  for (const entry of WIKI_ENTRIES) {
+    assert.equal(typeof ICON_ATLAS.entries[entry.id], 'number', `Missing icon atlas index for ${entry.key}`)
   }
 
   for (const rel of [ICON_ATLAS.webp, ICON_ATLAS.png]) {
@@ -58,6 +63,17 @@ test('font subset covers section titles and catalog tooltips', () => {
       }
     }
   }
+  for (const entry of WIKI_ENTRIES) {
+    for (const el of entry.item.tooltip?.elements ?? []) {
+      if (el.kind !== 'text') continue
+      for (const run of el.runs) {
+        for (const ch of run.text) {
+          if (ch === '\n' || ch === '\r') continue
+          assert.ok(subsetSet.has(ch), `Missing rendered tooltip char "${ch}" (${entry.key}) in font subset`)
+        }
+      }
+    }
+  }
 
   for (const ext of ['json', 'webp', 'png']) {
     const full = path.join(fontsDir, `${manifest.subset.name}.${ext}`)
@@ -75,6 +91,8 @@ test('models bundle includes representative blockstates, models, and OBJ/MTL fil
   }
   assert.ok('assets/shadowsandpetals/blockstates/red_roof_tile_stairs.json' in bundle.json)
   assert.ok('assets/shadowsandpetals/models/item/vanity/oak.json' in bundle.json)
+  assert.ok('assets/shadowsandpetals/models/block/curtain/item_display.json' in bundle.json)
+  assert.ok('assets/shadowsandpetals/blockstates/irori.json' in bundle.json)
   assert.ok(Object.keys(bundle.text).some(k => k.endsWith('.obj')))
   assert.ok(Object.keys(bundle.text).some(k => k.endsWith('.mtl')))
 })

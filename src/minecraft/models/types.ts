@@ -47,6 +47,9 @@ export interface ModelJson {
     emissive_ambient?: boolean
     shade_quads?: boolean
     transform?: ModelTransform
+    size?: 'curtain' | 'long_curtain' | 'large_curtain'
+    color?: string
+    item?: boolean
     overrides?: { predicate: Record<string, number>; model: string }[]
 }
 

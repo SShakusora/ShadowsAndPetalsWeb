@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
-import McSearchInput from '../../minecraft/components/McSearchInput.vue'
 import {canopyFillPath, canopyStrokePath, computeCanopyDimensions, generateCanopyLeaves} from '../canopy'
 import {getPetalSpritesForPlank, MOD_ASSETS} from '../catalog'
 import type {WikiPlankBg} from '../catalog'
@@ -8,20 +7,16 @@ import {loadPetalSpriteSheet} from '../petalSprites'
 import type {PetalSpriteSheet} from '../petalSprites'
 
 const props = defineProps<{
-  searchQuery: string
   plankId: WikiPlankBg['id']
 }>()
 
 const emit = defineEmits<{
-  'update:searchQuery': [value: string]
-  searchSubmit: []
   layoutChange: [baseHeight: number]
 }>()
 
 const headerRef = ref<HTMLElement>()
 const innerRef = ref<HTMLElement>()
 const canopyCanvas = ref<HTMLCanvasElement>()
-const searchRef = ref<InstanceType<typeof McSearchInput>>()
 
 const measuredWidth = ref(1280)
 const measuredBaseHeight = ref(60)
@@ -108,26 +103,11 @@ function measureLayout() {
   drawCanopy()
 }
 
-function onGlobalKeydown(event: KeyboardEvent) {
-  const target = event.target as HTMLElement | null
-  const inField = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    searchRef.value?.focus()
-  } else if (event.key === '/' && !inField && !event.ctrlKey && !event.metaKey && !event.altKey) {
-    event.preventDefault()
-    searchRef.value?.focus()
-  } else if (event.key === 'Escape' && inField && target?.classList.contains('mc-search__input')) {
-    searchRef.value?.blur()
-  }
-}
-
 watch(() => props.plankId, () => {
   drawCanopy()
 })
 
 onMounted(async () => {
-  window.addEventListener('keydown', onGlobalKeydown)
   measureLayout()
 
   resizeObserver = new ResizeObserver(measureLayout)
@@ -143,7 +123,6 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   disposed = true
   resizeObserver?.disconnect()
-  window.removeEventListener('keydown', onGlobalKeydown)
 })
 </script>
 
@@ -174,15 +153,6 @@ onBeforeUnmount(() => {
           <strong class="wiki-brand__title">织影落花 <span class="wiki-brand__wiki">WIKI</span></strong>
         </span>
       </a>
-
-      <div class="wiki-header__search">
-        <McSearchInput
-          ref="searchRef"
-          :model-value="searchQuery"
-          @update:model-value="emit('update:searchQuery', $event)"
-          @submit="emit('searchSubmit')"
-        />
-      </div>
     </div>
   </header>
 </template>
@@ -232,10 +202,9 @@ onBeforeUnmount(() => {
   max-width: 1320px;
   margin: 0 auto;
   padding: 10px 20px;
-  display: grid;
-  grid-template-columns: auto minmax(200px, 1fr);
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 16px;
 }
 
 .wiki-brand {
@@ -297,13 +266,6 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
-.wiki-header__search {
-  max-width: 440px;
-  width: 100%;
-  justify-self: end;
-  filter: drop-shadow(0 2px 8px var(--theme-header-shadow, rgba(74, 46, 52, 0.16)));
-}
-
 @media (max-width: 980px) {
   .wiki-brand__badge {
     display: none;
@@ -313,13 +275,6 @@ onBeforeUnmount(() => {
 @media (max-width: 780px) {
   .wiki-header__inner {
     padding: 10px 14px;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .wiki-header__search {
-    max-width: none;
-    justify-self: stretch;
   }
 }
 

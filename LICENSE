@@ -39,6 +39,4 @@ Microsoft (and their respective rights holders, such as GNU Unifont):
 
   public/mc/assets/minecraft/
   public/mc/fonts/
-  src/minecraft/fonts/ascii.png
-  src/minecraft/fonts/ascii-provider.json
   src/minecraft/fonts/digits.json

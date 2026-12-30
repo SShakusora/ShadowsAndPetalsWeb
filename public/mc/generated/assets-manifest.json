@@ -1,9 +1,9 @@
 {
   "fontSubsetWebp": "fonts/default/wiki-subset.webp",
-  "fontSubsetHash": "98a266b1",
-  "modelsBundle": "generated/models-bundle-30180ec8.json",
-  "modelsHash": "30180ec8",
-  "iconsAtlasWebp": "generated/icons-atlas-27d0e57f.webp",
-  "iconsAtlasPng": "generated/icons-atlas-27d0e57f.png",
-  "iconsAtlasHash": "27d0e57f"
+  "fontSubsetHash": "ec103d96",
+  "modelsBundle": "generated/models-bundle-da714e3d.json",
+  "modelsHash": "da714e3d",
+  "iconsAtlasWebp": "generated/icons-atlas-740ca327.webp",
+  "iconsAtlasPng": "generated/icons-atlas-740ca327.png",
+  "iconsAtlasHash": "740ca327"
 }

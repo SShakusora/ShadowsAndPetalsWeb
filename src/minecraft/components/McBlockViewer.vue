@@ -28,29 +28,36 @@ let renderer: WebGLRenderer | undefined, controls: OrbitControls | undefined, ca
     scene: Scene | undefined
 let grid: GridHelper | undefined, current: BuiltScene | undefined, resize: ResizeObserver | undefined,
     visibility: IntersectionObserver | undefined
-let token = 0, frame = 0, visible = true, disposed = false, dragging = false, distanceScale = 1
-let loadedId = '', loadedKind = ''
+let token = 0, frame = 0, visible = true, disposed = false, dragging = false, distanceScale = 1, animStart = 0
+let loadedId = '', loadedKind = '', loadedSize = ''
 const draw = () => {
   if (renderer && scene && camera) renderer.render(scene, camera)
 }
 
-function animate() {
+function needsLoop() {
+  return visible && !disposed && ((props.autoRotate && !dragging) || !!current?.update)
+}
+
+function animate(now: number) {
   frame = 0;
-  if (disposed || !visible || !props.autoRotate || dragging) return;
-  controls?.update();
+  if (!needsLoop()) return;
+  if (props.autoRotate && !dragging) controls?.update();
+  if (current?.update) current.update((now - animStart) / 1000);
   draw();
   frame = requestAnimationFrame(animate)
 }
 
 function schedule() {
-  if (!frame && visible && props.autoRotate && !dragging) frame = requestAnimationFrame(animate)
+  if (!frame && needsLoop()) frame = requestAnimationFrame(animate)
 }
 
 function onDragStart() {
   dragging = true
   if (controls) controls.autoRotate = false
-  cancelAnimationFrame(frame)
-  frame = 0
+  if (!current?.update) {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
 }
 
 function onDragEnd() {
@@ -73,7 +80,8 @@ async function load() {
   const generation = ++token;
   const targetId = props.request.id;
   const targetKind = props.request.kind;
-  const sameModel = loadedId === targetId && loadedKind === targetKind;
+  const targetSize = props.request.properties?.size ?? '';
+  const sameModel = loadedId === targetId && loadedKind === targetKind && loadedSize === targetSize;
   status.value = '';
   failure.value = ''
   if (!sameModel && current) {
@@ -95,6 +103,8 @@ async function load() {
     current = built;
     loadedId = targetId;
     loadedKind = targetKind;
+    loadedSize = targetSize;
+    if (!sameModel || !animStart) animStart = performance.now();
     scene.add(built.group)
     const bounds = new Box3().setFromObject(built.group), center = bounds.getCenter(new Vector3()),
         size = bounds.getSize(new Vector3())
@@ -102,6 +112,7 @@ async function load() {
     if (grid) grid.position.y = -size.y / 2 - .003
     distanceScale = Math.max(1, Math.max(...size.toArray()) / 1.4)
     if (!sameModel) resetView();
+    if (built.update) built.update((performance.now() - animStart) / 1000);
     status.value = built.warnings.join(' ');
     emit('loaded', built.group.userData.vertexCount as number);
     draw();
@@ -110,6 +121,7 @@ async function load() {
     if (disposed || generation !== token) return;
     loadedId = '';
     loadedKind = '';
+    loadedSize = '';
     failure.value = reason instanceof Error ? reason.message : String(reason);
     status.value = '';
     emit('error', failure.value)
@@ -123,7 +135,7 @@ watch(() => props.showGrid, value => {
 })
 watch(() => props.autoRotate, value => {
   if (controls) controls.autoRotate = value && !dragging;
-  if (value && !dragging) schedule(); else {
+  if (needsLoop()) schedule(); else {
     cancelAnimationFrame(frame);
     frame = 0
   }
@@ -144,7 +156,7 @@ function onKey(event: KeyboardEvent) {
     event.preventDefault();
     resetView()
   } else return
-  camera.position.clampLength(1.2, 8);
+  camera.position.clampLength(1.2, 12);
   controls.update();
   draw()
 }
@@ -174,7 +186,7 @@ onMounted(() => {
     controls = new OrbitControls(camera, renderer.domElement)
     controls.enablePan = false;
     controls.minDistance = 1.2;
-    controls.maxDistance = 8;
+    controls.maxDistance = 12;
     controls.autoRotate = props.autoRotate;
     controls.autoRotateSpeed = 1.4;
     controls.addEventListener('change', draw)

@@ -16,7 +16,14 @@ import {createMinecraftGuiMaterial} from './lighting'
 import {assetPath, modelResources, resolveTexture} from '../models/resources'
 import type {PixelImage, Quad} from '../models/geometry'
 import {bakeElements, bakeGeneratedLayer} from '../models/geometry'
+import {bakeCurtainModel} from '../models/curtain'
 import {bakeObjModel} from '../models/obj'
+import {
+    bakeWindChimeBlockParts,
+    bakeWindChimeItem,
+    computeWindChimeVaneAnchor,
+    sampleWindChimePose,
+} from '../models/windChime'
 import {selectBlockModels} from '../models/blockstates'
 import type {PreviewRequest, RenderLayer, ResolvedModel} from '../models/types'
 
@@ -66,6 +73,7 @@ export interface BuiltScene {
     group: Group;
     guiLight: 'front' | 'side';
     warnings: string[];
+    update?: (elapsedSeconds: number) => void;
     dispose: () => void
 }
 
@@ -82,6 +90,8 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
     }
     try {
         let models: { model: ResolvedModel; quads: Quad[] }[] = []
+        let isWindChimeBlock = false
+        let windChimeBlockParts: Awaited<ReturnType<typeof bakeWindChimeBlockParts>> | undefined
         if (request.kind === 'item') {
             const [ns, path] = request.id.split(':')
             let model = await modelResources.model(`${ns}:item/${path}`)
@@ -91,7 +101,11 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
             if (override) model = await modelResources.model(override.model)
             if (model.overrides?.length && !request.predicates) warnings.push('物品 overrides 使用默认谓词值 0。')
             let quads: Quad[] = []
-            if (model.builtinEntity) {
+            if (request.id === 'shadowsandpetals:wind_chime') {
+                const baked = await bakeWindChimeItem(modelResources, request.properties)
+                quads = baked.quads
+                model = {...model, render_type: baked.renderType}
+            } else if (model.builtinEntity) {
                 const state = await modelResources.blockstate(request.id)
                 const fallbackProps = state.variants?.[''] ? {} : (() => {
                     const firstKey = Object.keys(state.variants ?? {})[0] ?? ''
@@ -116,6 +130,14 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                     display: {...blockModel.display, ...model.display},
                     gui_light: model.gui_light ?? blockModel.gui_light,
                 }
+            } else if (model.loader === 'shadowsandpetals:curtain') {
+                const baked = await bakeCurtainModel(model, modelResources)
+                quads = baked.quads
+                model = {
+                    ...model,
+                    display: baked.display,
+                    gui_light: baked.guiLight,
+                }
             } else if (model.loader === 'neoforge:obj') {
                 quads = await bakeObjModel(model, modelResources)
             } else if (model.generated) {
@@ -132,13 +154,37 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                 }
             } else quads = bakeElements(model)
             models = [{model, quads}]
+        } else if (request.id === 'shadowsandpetals:wind_chime') {
+            isWindChimeBlock = true
+            windChimeBlockParts = await bakeWindChimeBlockParts(modelResources, request.properties)
+            models = [
+                {model: windChimeBlockParts.bodyModel, quads: windChimeBlockParts.bodyQuads},
+                {model: windChimeBlockParts.hangingModel, quads: windChimeBlockParts.hangingQuads},
+            ]
+        } else if (
+            request.id === 'shadowsandpetals:rockery' &&
+            request.properties?.size &&
+            /^\d+_\d+_\d+$/.test(request.properties.size)
+        ) {
+            const model = await modelResources.model(`shadowsandpetals:block/rockery/${request.properties.size}`)
+            const quads = await bakeObjModel(model, modelResources)
+            models = [{model, quads}]
         } else {
             const state = await modelResources.blockstate(request.id)
             models = await Promise.all(selectBlockModels(state, request.properties ?? {}, request.seed).map(async variant => {
                 const model = await modelResources.model(variant.model)
-                const quads = model.loader === 'neoforge:obj'
-                    ? await bakeObjModel(model, modelResources, variant)
-                    : bakeElements(model, variant)
+                let quads: Quad[]
+                if (model.loader === 'shadowsandpetals:curtain') {
+                    quads = (await bakeCurtainModel(model, modelResources, request.properties, variant)).quads
+                } else if (model.loader === 'neoforge:obj') {
+                    quads = await bakeObjModel(model, modelResources, variant)
+                } else {
+                    quads = bakeElements(model, variant)
+                }
+                if (model.id === 'shadowsandpetals:block/teapot/copper/main') {
+                    const lidModel = await modelResources.model('shadowsandpetals:block/teapot/copper/lid')
+                    quads = [...quads, ...bakeElements(lidModel, variant)]
+                }
                 return {model, quads}
             }))
         }
@@ -151,7 +197,7 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
         await Promise.all(Array.from(requiredTextures, async texId => {
             loadedImages.set(texId, await loadImage(texId, false))
         }))
-        for (const {model, quads} of models) {
+        const buildPartGroup = (model: ResolvedModel, quads: Quad[]): Group => {
             const part = new Group()
             const layer: RenderLayer = request.layer ?? (model.render_type?.includes('translucent') ? 'translucent' : model.render_type?.includes('cutout') || model.generated ? 'cutout' : 'solid')
             const buckets = new Map<string, Quad[]>()
@@ -216,11 +262,38 @@ export async function buildModelScene(request: PreviewRequest, gui = false): Pro
                     part.position.fromArray(transform.translation ?? [0, 0, 0]).divideScalar(16)
                 }
             }
-            group.add(part)
+            return part
+        }
+        let update: ((elapsedSeconds: number) => void) | undefined
+        if (isWindChimeBlock && windChimeBlockParts) {
+            const bodyPivot = new Group()
+            bodyPivot.position.set(0, 0.5, 0)
+            const bodyMeshGroup = buildPartGroup(windChimeBlockParts.bodyModel, windChimeBlockParts.bodyQuads)
+            bodyMeshGroup.position.set(0, -0.5, 0)
+            bodyPivot.add(bodyMeshGroup)
+
+            const vanePivot = new Group()
+            vanePivot.position.set(...computeWindChimeVaneAnchor(0, 0))
+            const hangingMeshGroup = buildPartGroup(windChimeBlockParts.hangingModel, windChimeBlockParts.hangingQuads)
+            hangingMeshGroup.position.set(0, -0.5, 0)
+            vanePivot.add(hangingMeshGroup)
+
+            group.add(bodyPivot, vanePivot)
+            const degToRad = Math.PI / 180
+            update = (elapsedSeconds: number) => {
+                const pose = sampleWindChimePose(elapsedSeconds)
+                bodyPivot.rotation.set(pose.bodyX * degToRad, pose.bodyTwist * degToRad, pose.bodyZ * degToRad, 'XZY')
+                vanePivot.position.set(...computeWindChimeVaneAnchor(pose.bodyX, pose.bodyZ))
+                vanePivot.rotation.set(pose.vaneX * degToRad, pose.vaneTwist * degToRad, pose.vaneZ * degToRad, 'XZY')
+            }
+        } else {
+            for (const {model, quads} of models) {
+                group.add(buildPartGroup(model, quads))
+            }
         }
         // Bounds are intentionally not fitted in GUI mode: display.gui determines item scale.
         group.userData.vertexCount = geometries.reduce((n, g) => n + g.getAttribute('position').count, 0)
-        return {group, guiLight: models[0]?.model.gui_light ?? 'side', warnings, dispose}
+        return {group, guiLight: models[0]?.model.gui_light ?? 'side', warnings, update, dispose}
     } catch (error) {
         dispose();
         throw error

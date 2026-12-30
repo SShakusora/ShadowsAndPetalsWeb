@@ -4,6 +4,7 @@ import McButton from '../../minecraft/components/McButton.vue'
 import McModelIcon from '../../minecraft/components/McModelIcon.vue'
 import McPanel from '../../minecraft/components/McPanel.vue'
 import McScrollbar from '../../minecraft/components/McScrollbar.vue'
+import McSearchInput from '../../minecraft/components/McSearchInput.vue'
 import McSectionBanner from '../../minecraft/components/McSectionBanner.vue'
 import McSlot from '../../minecraft/components/McSlot.vue'
 import {groupEntriesBySection} from '../catalog'
@@ -23,13 +24,35 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:activeSection': [section: WikiSectionId | 'all']
+  'update:searchQuery': [value: string]
   selectEntry: [entry: WikiEntry]
   clearSearch: []
 }>()
 
 const gridWrap = ref<HTMLDivElement>()
+const searchRef = ref<InstanceType<typeof McSearchInput>>()
 const availableWidth = ref(600)
 let observer: ResizeObserver | undefined
+
+const activeTabLabel = computed(() => {
+  if (props.searchQuery.trim()) return '搜索物品'
+  if (props.activeSection === 'all') return '全部物品'
+  return props.sections.find(section => section.id === props.activeSection)?.title ?? '全部物品'
+})
+
+function onGlobalKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const inField = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    searchRef.value?.focus()
+  } else if (event.key === '/' && !inField && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault()
+    searchRef.value?.focus()
+  } else if (event.key === 'Escape' && inField && target?.classList.contains('mc-search__input')) {
+    searchRef.value?.blur()
+  }
+}
 
 const slotPx = computed(() => 18 * Math.min(8, Math.max(1, Math.round(props.scale))))
 const scrollbarScale = computed(() => (availableWidth.value < 380 ? 2 : props.scale))
@@ -47,7 +70,7 @@ watch([() => props.activeSection, () => props.searchQuery], () => {
 const groups = computed(() => groupEntriesBySection(props.entries, props.sections))
 
 const selectedEntry = computed(() =>
-  props.allEntries.find(entry => entry.id === props.selectedId) ?? props.entries[0] ?? props.allEntries[0],
+  props.allEntries.find(entry => entry.key === props.selectedId) ?? props.entries[0] ?? props.allEntries[0],
 )
 
 const selectedSection = computed(() =>
@@ -60,6 +83,7 @@ function fillerCount(count: number): number {
 }
 
 onMounted(() => {
+  window.addEventListener('keydown', onGlobalKeydown)
   if (!gridWrap.value) return
   availableWidth.value = gridWrap.value.clientWidth || 600
   observer = new ResizeObserver(entries => {
@@ -70,6 +94,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onGlobalKeydown)
   observer?.disconnect()
 })
 </script>
@@ -115,6 +140,19 @@ onBeforeUnmount(() => {
         </div>
 
         <McPanel variant="inventory" :scale="scale" class="creative-window">
+        <div class="creative-window__toolbar">
+          <div class="creative-window__title-group">
+            <span class="creative-window__title">{{ activeTabLabel }}</span>
+            <span class="creative-window__count">{{ entries.length }}</span>
+          </div>
+          <div class="creative-window__search">
+            <McSearchInput
+              ref="searchRef"
+              :model-value="searchQuery"
+              @update:model-value="emit('update:searchQuery', $event)"
+            />
+          </div>
+        </div>
         <div class="creative-window__body">
           <div id="creative-inventory-scroll" ref="gridWrap" class="creative-window__scroll">
             <div v-if="groups.length" class="creative-grid-stack" :style="{width: `${gridCssWidth}px`}">
@@ -137,11 +175,11 @@ onBeforeUnmount(() => {
                 >
                   <McSlot
                     v-for="entry in group.entries"
-                    :key="entry.id"
+                    :key="entry.key"
                     :item="entry.item"
                     :scale="scale"
                     :pin-on-click="false"
-                    :selected="selectedEntry?.id === entry.id"
+                    :selected="selectedEntry?.key === entry.key"
                     @activate="emit('selectEntry', entry)"
                   >
                     <template #item>
@@ -312,6 +350,27 @@ onBeforeUnmount(() => {
   margin-bottom: 10px;
 }
 
+.creative-window__toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.creative-window__title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.creative-window__search {
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+}
+
 .creative-window__title {
   font-size: 14px;
   font-weight: 700;
@@ -414,6 +473,17 @@ onBeforeUnmount(() => {
 
   .creative-window {
     padding: 8px;
+  }
+
+  .creative-window__toolbar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .creative-window__search {
+    max-width: none;
+    justify-self: stretch;
   }
 
   .creative-window__body {
