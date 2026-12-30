@@ -26,17 +26,35 @@ The above MIT license applies to the source code, build scripts, and
 configuration files in this project.
 
 Art assets — including but not limited to textures, models, sprites, sounds,
-music, and all files under the following directory — are All Rights Reserved:
+music, and generated mod-art derivatives under the following paths (including
+shadowsandpetals models, blockstates, and OBJ/MTL assets bundled in
+public/mc/generated/models-bundle-*.json) — are All Rights Reserved:
 
   public/mc/assets/shadowsandpetals/
+  src/wiki/generated/petals-sheet.png
+  src/wiki/generated/petals-sheet.json
+  public/mc/generated/icons-atlas-*.png
+  public/mc/generated/icons-atlas-*.webp
 
 These assets may not be reproduced, distributed, transmitted, cached, or
 otherwise used without prior written permission.
 
-Third-party Minecraft assets and font data under the following paths are not
-covered by the above MIT license and remain the property of Mojang Studios /
-Microsoft (and their respective rights holders, such as GNU Unifont):
+Open-source pixel font assets under the following paths are derived from
+Fusion Pixel Font (@fontsource/fusion-pixel-12px-proportional-sc and
+@fontsource/fusion-pixel-8px-monospaced-sc v6.0.1, Copyright (c) 2022 TakWolf)
+and are licensed under the SIL Open Font License, Version 1.1 (not the MIT
+license above):
+
+  public/mc/fonts/default/
+  src/minecraft/fonts/digits.json
+
+See LICENSES/OFL-1.1-fusion-pixel-font.txt and
+public/mc/fonts/default/LICENSE-OFL.txt for the full SIL OFL 1.1 text.
+
+Third-party Minecraft assets under the following path — as well as Minecraft
+parent models bundled in public/mc/generated/models-bundle-*.json and vanilla
+Minecraft textures rendered in public/mc/generated/icons-atlas-*.{png,webp} —
+are not covered by the above MIT license and remain the property of Mojang
+Studios / Microsoft:
 
   public/mc/assets/minecraft/
-  public/mc/fonts/
-  src/minecraft/fonts/digits.json

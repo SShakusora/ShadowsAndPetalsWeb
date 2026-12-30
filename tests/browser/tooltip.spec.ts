@@ -84,9 +84,11 @@ test('pixel font loads real Chinese glyphs, metrics and tint without system font
         return {ascii: font.advance('A', {}), chinese: font.advance('枫', {}),
             bold: font.advance('枫', {bold: true}), pixels: Array.from(pixels).filter((_, i) => i%4 === 3 && pixels[i]! > 0).length}
     })
-    expect(result.ascii).toBe(6)
-    expect(result.chinese).toBe(9)
-    expect(result.bold).toBe(9.5)
+    expect(result.ascii).toBeCloseTo(5.333333, 4)
+    expect(result.chinese).toBe(8)
+    expect(result.bold).toBeCloseTo(8.666667, 4)
+    expect(result.chinese).toBeGreaterThan(result.ascii)
+    expect(result.bold).toBeGreaterThan(result.chinese)
     expect(result.pixels).toBeGreaterThan(50)
 })
 

@@ -64,7 +64,7 @@ const cooldown = computed(() => {
   const value = props.item?.cooldown ?? 0
   return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0
 })
-// Glyph pixels and advances extracted from Minecraft's ASCII bitmap font.
+// Glyph pixels and advances extracted from Fusion Pixel 8px (SIL OFL 1.1).
 const digits: Record<string, { advance: number; pixels: number[][] }> = minecraftDigits.glyphs
 const countText = computed(() => String(count.value))
 const countLayout = computed(() => {

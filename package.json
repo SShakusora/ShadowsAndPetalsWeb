@@ -14,7 +14,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
     "generate:assets": "node scripts/generate-assets.mjs",
-    "generate:icons": "node scripts/generate-icon-atlas.mjs"
+    "generate:icons": "node scripts/generate-icon-atlas.mjs",
+    "import:font": "node scripts/import-fusion-pixel-font.mjs"
   },
   "dependencies": {
     "three": "^0.187.0",
