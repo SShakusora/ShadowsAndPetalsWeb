@@ -8,6 +8,7 @@ interface Trigger {
     x: number
     y: number
 }
+
 export const tooltipId = 'minecraft-item-tooltip'
 const pointer = shallowRef<Trigger>()
 const focus = shallowRef<Trigger>()
@@ -19,31 +20,45 @@ export const tooltipPinned = computed(() => !!pinned.value)
 export function hoverTooltip(owner: HTMLElement, data: Trigger['data'], scale: Trigger['scale'], x: number, y: number): void {
     if (!pinned.value) pointer.value = {owner, data, scale, x, y}
 }
+
 export function moveTooltip(owner: HTMLElement, x: number, y: number): void {
     if (pointer.value?.owner === owner && !pinned.value) pointer.value = {...pointer.value, x, y}
 }
+
 export function leaveTooltip(owner: HTMLElement): void {
     if (pointer.value?.owner === owner) pointer.value = undefined
 }
+
 export function focusTooltip(owner: HTMLElement, data: Trigger['data'], scale: Trigger['scale']): void {
     const rect = owner.getBoundingClientRect()
     focus.value = {owner, data, scale, x: rect.right, y: rect.bottom}
 }
+
 export function blurTooltip(owner: HTMLElement): void {
     if (focus.value?.owner === owner) focus.value = undefined
 }
+
 export function pinTooltip(owner: HTMLElement, data: Trigger['data'], scale: Trigger['scale']): void {
-    if (pinned.value?.owner === owner) { dismissTooltip(); return }
+    if (pinned.value?.owner === owner) {
+        dismissTooltip();
+        return
+    }
     const rect = owner.getBoundingClientRect()
     pinned.value = {owner, data, scale, x: rect.right, y: rect.bottom}
 }
+
 export function removeTooltip(owner: HTMLElement): void {
-    leaveTooltip(owner); blurTooltip(owner)
+    leaveTooltip(owner);
+    blurTooltip(owner)
     if (pinned.value?.owner === owner) pinned.value = undefined
 }
+
 export function dismissTooltip(): void {
-    pointer.value = undefined; focus.value = undefined; pinned.value = undefined
+    pointer.value = undefined;
+    focus.value = undefined;
+    pinned.value = undefined
 }
+
 export function repositionTooltip(): void {
     if (pinned.value) {
         const rect = pinned.value.owner.getBoundingClientRect()

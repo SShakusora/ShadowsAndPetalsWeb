@@ -1,245 +1,318 @@
 :root,
 [data-plank="sakura"] {
-  --theme-bg: #f4e6e9;
-  --theme-glow-a: rgba(216, 154, 167, 0.16);
-  --theme-glow-b: rgba(232, 186, 196, 0.18);
-  --theme-header-bg: rgba(242, 224, 227, 0.94);
-  --theme-header-bevel: #f9eff1;
-  --theme-header-shadow: rgba(74, 46, 52, 0.14);
-  --theme-footer-bg: #efe0e3;
-  --theme-footer-bevel: #faf0f2;
-  --theme-surface: #fbf3f5;
-  --theme-surface-focus: #fff9fa;
-  --theme-soft: #f6e7ea;
-  --theme-chip: #f2dfe3;
-  --theme-chip-hover: #e8cdd3;
-  --theme-badge-bg: #f8ecef;
-  --theme-wiki-bg: #faeef0;
-  --theme-border: #c5a3aa;
-  --theme-border-soft: #cfaeb5;
-  --theme-border-mid: #cfa5ae;
-  --theme-border-strong: #9e6a76;
-  --theme-logo-border: #b88f98;
-  --theme-logo-outline: #7c5660;
-  --theme-bevel-in: #dfc7cc;
-  --theme-ink: #3a2328;
-  --theme-heading: #4a2c34;
-  --theme-muted: #77555d;
-  --theme-subtle: #9a7981;
-  --theme-accent: #c98696;
-  --theme-accent-hover: #d695a4;
-  --theme-accent-active: #b37282;
-  --theme-accent-border: #6e404c;
-  --theme-accent-hi: #e6b8c3;
-  --theme-accent-lo: #9e606f;
-  --theme-accent-shadow: #7a4754;
-  --theme-accent-text: #9c4d60;
-  --theme-focus: #d88c9e;
-  --theme-focus-soft: #f3b6c3;
-  --theme-note-bg: #f7e6ea;
-  --theme-note-border: #cfa1ac;
-  --theme-note-text: #5c3540;
-  --theme-slot-bg: #c79ea7;
-  --theme-slot-hi: #fce8ec;
-  --theme-slot-lo: #a6727f;
-  --theme-slot-outline: #523139;
-  --theme-shadow: rgba(74, 44, 52, 0.18);
-  --theme-ghost-active-bg: #e8c7cf;
-  --theme-ghost-active-ink: #4a232d;
-  --theme-ghost-active-border: #a86f7d;
-  --theme-ghost-active-hi: #c99aa5;
+    --theme-bg: #f4e6e9;
+    --theme-glow-a: rgba(216, 154, 167, 0.16);
+    --theme-glow-b: rgba(232, 186, 196, 0.18);
+    --theme-header-bg: rgba(242, 224, 227, 0.94);
+    --theme-header-bevel: #f9eff1;
+    --theme-header-shadow: rgba(74, 46, 52, 0.14);
+    --theme-footer-bg: #efe0e3;
+    --theme-footer-bevel: #faf0f2;
+    --theme-surface: #fbf3f5;
+    --theme-surface-focus: #fff9fa;
+    --theme-soft: #f6e7ea;
+    --theme-chip: #f2dfe3;
+    --theme-chip-hover: #e8cdd3;
+    --theme-badge-bg: #f8ecef;
+    --theme-wiki-bg: #faeef0;
+    --theme-border: #c5a3aa;
+    --theme-border-soft: #cfaeb5;
+    --theme-border-mid: #cfa5ae;
+    --theme-border-strong: #9e6a76;
+    --theme-logo-border: #b88f98;
+    --theme-logo-outline: #7c5660;
+    --theme-bevel-in: #dfc7cc;
+    --theme-ink: #3a2328;
+    --theme-heading: #4a2c34;
+    --theme-muted: #77555d;
+    --theme-subtle: #9a7981;
+    --theme-accent: #c98696;
+    --theme-accent-hover: #d695a4;
+    --theme-accent-active: #b37282;
+    --theme-accent-border: #6e404c;
+    --theme-accent-hi: #e6b8c3;
+    --theme-accent-lo: #9e606f;
+    --theme-accent-shadow: #7a4754;
+    --theme-accent-text: #9c4d60;
+    --theme-focus: #d88c9e;
+    --theme-focus-soft: #f3b6c3;
+    --theme-note-bg: #f7e6ea;
+    --theme-note-border: #cfa1ac;
+    --theme-note-text: #5c3540;
+    --theme-slot-bg: #c79ea7;
+    --theme-slot-hi: #fce8ec;
+    --theme-slot-lo: #a6727f;
+    --theme-slot-outline: #523139;
+    --theme-shadow: rgba(74, 44, 52, 0.18);
+    --theme-ghost-active-bg: #e8c7cf;
+    --theme-ghost-active-ink: #4a232d;
+    --theme-ghost-active-border: #a86f7d;
+    --theme-ghost-active-hi: #c99aa5;
 }
 
 [data-plank="maple"] {
-  --theme-bg: #f5ebe3;
-  --theme-glow-a: rgba(212, 152, 118, 0.16);
-  --theme-glow-b: rgba(232, 192, 162, 0.18);
-  --theme-header-bg: rgba(244, 230, 219, 0.94);
-  --theme-header-bevel: #fbf2eb;
-  --theme-header-shadow: rgba(77, 49, 34, 0.14);
-  --theme-footer-bg: #f1e2d6;
-  --theme-footer-bevel: #fbf3ec;
-  --theme-surface: #fcf6f1;
-  --theme-surface-focus: #fffbf7;
-  --theme-soft: #f7ebe2;
-  --theme-chip: #f2dfd1;
-  --theme-chip-hover: #e7cbb6;
-  --theme-badge-bg: #f9efe7;
-  --theme-wiki-bg: #fbf2ea;
-  --theme-border: #c9aa96;
-  --theme-border-soft: #d4b8a5;
-  --theme-border-mid: #cfa98f;
-  --theme-border-strong: #a3765c;
-  --theme-logo-border: #be957c;
-  --theme-logo-outline: #7d5942;
-  --theme-bevel-in: #e3ccbc;
-  --theme-ink: #3c271c;
-  --theme-heading: #4d3122;
-  --theme-muted: #785846;
-  --theme-subtle: #9c7d6b;
-  --theme-accent: #cc8d70;
-  --theme-accent-hover: #d89b7f;
-  --theme-accent-active: #b6795c;
-  --theme-accent-border: #734632;
-  --theme-accent-hi: #e8bda9;
-  --theme-accent-lo: #a16549;
-  --theme-accent-shadow: #784730;
-  --theme-accent-text: #9e5334;
-  --theme-focus: #d48e6c;
-  --theme-focus-soft: #f0bfaa;
-  --theme-note-bg: #f7ebe2;
-  --theme-note-border: #d2ad94;
-  --theme-note-text: #5c3a26;
-  --theme-slot-bg: #caa38c;
-  --theme-slot-hi: #fceee4;
-  --theme-slot-lo: #a87a60;
-  --theme-slot-outline: #543525;
-  --theme-shadow: rgba(77, 49, 34, 0.18);
-  --theme-ghost-active-bg: #e9d0be;
-  --theme-ghost-active-ink: #4d2f1e;
-  --theme-ghost-active-border: #a87759;
-  --theme-ghost-active-hi: #cba389;
+    --theme-bg: #f5ebe3;
+    --theme-glow-a: rgba(212, 152, 118, 0.16);
+    --theme-glow-b: rgba(232, 192, 162, 0.18);
+    --theme-header-bg: rgba(244, 230, 219, 0.94);
+    --theme-header-bevel: #fbf2eb;
+    --theme-header-shadow: rgba(77, 49, 34, 0.14);
+    --theme-footer-bg: #f1e2d6;
+    --theme-footer-bevel: #fbf3ec;
+    --theme-surface: #fcf6f1;
+    --theme-surface-focus: #fffbf7;
+    --theme-soft: #f7ebe2;
+    --theme-chip: #f2dfd1;
+    --theme-chip-hover: #e7cbb6;
+    --theme-badge-bg: #f9efe7;
+    --theme-wiki-bg: #fbf2ea;
+    --theme-border: #c9aa96;
+    --theme-border-soft: #d4b8a5;
+    --theme-border-mid: #cfa98f;
+    --theme-border-strong: #a3765c;
+    --theme-logo-border: #be957c;
+    --theme-logo-outline: #7d5942;
+    --theme-bevel-in: #e3ccbc;
+    --theme-ink: #3c271c;
+    --theme-heading: #4d3122;
+    --theme-muted: #785846;
+    --theme-subtle: #9c7d6b;
+    --theme-accent: #cc8d70;
+    --theme-accent-hover: #d89b7f;
+    --theme-accent-active: #b6795c;
+    --theme-accent-border: #734632;
+    --theme-accent-hi: #e8bda9;
+    --theme-accent-lo: #a16549;
+    --theme-accent-shadow: #784730;
+    --theme-accent-text: #9e5334;
+    --theme-focus: #d48e6c;
+    --theme-focus-soft: #f0bfaa;
+    --theme-note-bg: #f7ebe2;
+    --theme-note-border: #d2ad94;
+    --theme-note-text: #5c3a26;
+    --theme-slot-bg: #caa38c;
+    --theme-slot-hi: #fceee4;
+    --theme-slot-lo: #a87a60;
+    --theme-slot-outline: #543525;
+    --theme-shadow: rgba(77, 49, 34, 0.18);
+    --theme-ghost-active-bg: #e9d0be;
+    --theme-ghost-active-ink: #4d2f1e;
+    --theme-ghost-active-border: #a87759;
+    --theme-ghost-active-hi: #cba389;
 }
 
 [data-plank="ginkgo"] {
-  --theme-bg: #f2f0de;
-  --theme-glow-a: rgba(196, 186, 118, 0.16);
-  --theme-glow-b: rgba(224, 218, 166, 0.18);
-  --theme-header-bg: rgba(241, 238, 217, 0.94);
-  --theme-header-bevel: #f9f7e9;
-  --theme-header-shadow: rgba(68, 64, 35, 0.14);
-  --theme-footer-bg: #ede9d1;
-  --theme-footer-bevel: #f9f7e8;
-  --theme-surface: #faf9f0;
-  --theme-surface-focus: #fefdf6;
-  --theme-soft: #f5f2e1;
-  --theme-chip: #ede8cc;
-  --theme-chip-hover: #e1dab4;
-  --theme-badge-bg: #f7f4e4;
-  --theme-wiki-bg: #faf7e6;
-  --theme-border: #c0b88f;
-  --theme-border-soft: #ccc49f;
-  --theme-border-mid: #c5bc8e;
-  --theme-border-strong: #948a57;
-  --theme-logo-border: #b0a672;
-  --theme-logo-outline: #70683c;
-  --theme-bevel-in: #ddd8b6;
-  --theme-ink: #35321c;
-  --theme-heading: #444023;
-  --theme-muted: #6d6844;
-  --theme-subtle: #918c6a;
-  --theme-accent: #9e934f;
-  --theme-accent-hover: #afa35b;
-  --theme-accent-active: #897f40;
-  --theme-accent-border: #5a5328;
-  --theme-accent-hi: #ccc284;
-  --theme-accent-lo: #756c35;
-  --theme-accent-shadow: #544d21;
-  --theme-accent-text: #7f712a;
-  --theme-focus: #b0a45c;
-  --theme-focus-soft: #e0d9a3;
-  --theme-note-bg: #f5f2e1;
-  --theme-note-border: #c9c08e;
-  --theme-note-text: #4c4620;
-  --theme-slot-bg: #bfb888;
-  --theme-slot-hi: #faf6dd;
-  --theme-slot-lo: #99915d;
-  --theme-slot-outline: #4a4524;
-  --theme-shadow: rgba(68, 64, 35, 0.18);
-  --theme-ghost-active-bg: #e3ddb7;
-  --theme-ghost-active-ink: #403c1b;
-  --theme-ghost-active-border: #968c53;
-  --theme-ghost-active-hi: #bfb783;
+    --theme-bg: #f2f0de;
+    --theme-glow-a: rgba(196, 186, 118, 0.16);
+    --theme-glow-b: rgba(224, 218, 166, 0.18);
+    --theme-header-bg: rgba(241, 238, 217, 0.94);
+    --theme-header-bevel: #f9f7e9;
+    --theme-header-shadow: rgba(68, 64, 35, 0.14);
+    --theme-footer-bg: #ede9d1;
+    --theme-footer-bevel: #f9f7e8;
+    --theme-surface: #faf9f0;
+    --theme-surface-focus: #fefdf6;
+    --theme-soft: #f5f2e1;
+    --theme-chip: #ede8cc;
+    --theme-chip-hover: #e1dab4;
+    --theme-badge-bg: #f7f4e4;
+    --theme-wiki-bg: #faf7e6;
+    --theme-border: #c0b88f;
+    --theme-border-soft: #ccc49f;
+    --theme-border-mid: #c5bc8e;
+    --theme-border-strong: #948a57;
+    --theme-logo-border: #b0a672;
+    --theme-logo-outline: #70683c;
+    --theme-bevel-in: #ddd8b6;
+    --theme-ink: #35321c;
+    --theme-heading: #444023;
+    --theme-muted: #6d6844;
+    --theme-subtle: #918c6a;
+    --theme-accent: #9e934f;
+    --theme-accent-hover: #afa35b;
+    --theme-accent-active: #897f40;
+    --theme-accent-border: #5a5328;
+    --theme-accent-hi: #ccc284;
+    --theme-accent-lo: #756c35;
+    --theme-accent-shadow: #544d21;
+    --theme-accent-text: #7f712a;
+    --theme-focus: #b0a45c;
+    --theme-focus-soft: #e0d9a3;
+    --theme-note-bg: #f5f2e1;
+    --theme-note-border: #c9c08e;
+    --theme-note-text: #4c4620;
+    --theme-slot-bg: #bfb888;
+    --theme-slot-hi: #faf6dd;
+    --theme-slot-lo: #99915d;
+    --theme-slot-outline: #4a4524;
+    --theme-shadow: rgba(68, 64, 35, 0.18);
+    --theme-ghost-active-bg: #e3ddb7;
+    --theme-ghost-active-ink: #403c1b;
+    --theme-ghost-active-border: #968c53;
+    --theme-ghost-active-hi: #bfb783;
 }
 
 :root {
-  color-scheme: light;
-  background: var(--theme-bg);
-  color: var(--theme-ink);
-  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+    background: var(--theme-bg);
+    color: var(--theme-ink);
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  background:
-    radial-gradient(circle at 12% 48%, var(--theme-glow-a), transparent 40%),
+    margin: 0;
+    background: radial-gradient(circle at 12% 48%, var(--theme-glow-a), transparent 40%),
     radial-gradient(circle at 88% 72%, var(--theme-glow-b), transparent 42%),
     var(--theme-bg);
-  color: var(--theme-ink);
-  overflow-x: clip;
+    color: var(--theme-ink);
+    overflow-x: clip;
 }
 
 .wiki-shell {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .wiki-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .wiki-backdrop__planks {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: var(--wiki-plank-bg);
-  background-repeat: repeat;
-  background-size: 64px 64px;
-  image-rendering: pixelated;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--wiki-plank-bg);
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    image-rendering: pixelated;
 }
 
 .wiki-backdrop__mask {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.48);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.48);
 }
 
 .wiki-shell > main {
-  position: relative;
-  z-index: 3;
-  flex: 1;
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.wiki-loading {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--theme-heading, #4a2c34);
 }
 
 .wiki-shell > footer {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 
 /* Preserved fixture styles for tests/fixtures/tooltip.html */
 .home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #211a26;
-  color: #eee;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #211a26;
+    color: #eee;
 }
 
-.tooltip-demo { width: min(680px, 100%); padding: 32px; }
-.tooltip-demo h1 { font-size: 28px; font-weight: 500; margin: 12px 0; }
-.tooltip-demo p { color: #aaa0ad; font-size: 14px; line-height: 1.7; }
-.tooltip-demo .tooltip-demo__label { color: #b09bb7; font-size: 11px; letter-spacing: 3px; }
-.tooltip-demo__slots { display: flex; gap: 18px; align-items: center; margin: 36px 0; }
-.tooltip-demo__slots { flex-wrap: wrap; }
-.tooltip-demo__import { max-width: 100%; }
-.tooltip-demo__import input { max-width: 180px; font-size: 12px; }
-.tooltip-demo__controls { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
-.tooltip-demo__controls label { display: flex; gap: 8px; align-items: center; }
-.tooltip-demo__controls select { color: #eee; background: #211a26; border: 1px solid #574460; padding: 3px 6px; }
-.tooltip-demo .tooltip-demo__note { color: #756b7b; font-size: 12px; margin-top: 24px; }
-.mc-slot:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 2px; z-index: 3; }
+.tooltip-demo {
+    width: min(680px, 100%);
+    padding: 32px;
+}
+
+.tooltip-demo h1 {
+    font-size: 28px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.tooltip-demo p {
+    color: #aaa0ad;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tooltip-demo .tooltip-demo__label {
+    color: #b09bb7;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.tooltip-demo__slots {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin: 36px 0;
+}
+
+.tooltip-demo__slots {
+    flex-wrap: wrap;
+}
+
+.tooltip-demo__import {
+    max-width: 100%;
+}
+
+.tooltip-demo__import input {
+    max-width: 180px;
+    font-size: 12px;
+}
+
+.tooltip-demo__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 14px;
+}
+
+.tooltip-demo__controls label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.tooltip-demo__controls select {
+    color: #eee;
+    background: #211a26;
+    border: 1px solid #574460;
+    padding: 3px 6px;
+}
+
+.tooltip-demo .tooltip-demo__note {
+    color: #756b7b;
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+.mc-slot:focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 2px;
+    z-index: 3;
+}

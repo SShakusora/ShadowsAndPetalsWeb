@@ -26,12 +26,12 @@ const panelStyle = computed(() => ({
 
 <template>
   <component
-    :is="tag"
-    class="mc-panel"
-    :class="`mc-panel--${variant}`"
-    :style="panelStyle"
+      :is="tag"
+      class="mc-panel"
+      :class="`mc-panel--${variant}`"
+      :style="panelStyle"
   >
-    <slot />
+    <slot/>
   </component>
 </template>
 
@@ -73,8 +73,7 @@ const panelStyle = computed(() => ({
   background: #8b8b8b;
   color: #fff;
   border: 0;
-  box-shadow:
-    inset 2px 2px 0 #373737,
-    inset -2px -2px 0 #fff;
+  box-shadow: inset 2px 2px 0 #373737,
+  inset -2px -2px 0 #fff;
 }
 </style>

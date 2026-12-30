@@ -40,37 +40,38 @@ defineExpose({focus, blur})
 
 <template>
   <label class="mc-search" :class="{'mc-search--focused': focused}">
-    <svg class="mc-search__icon" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="3" y="1" width="5" height="1" fill="currentColor" />
-      <rect x="2" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="8" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="1" y="3" width="1" height="5" fill="currentColor" />
-      <rect x="9" y="3" width="1" height="5" fill="currentColor" />
-      <rect x="2" y="8" width="1" height="1" fill="currentColor" />
-      <rect x="8" y="8" width="1" height="1" fill="currentColor" />
-      <rect x="3" y="9" width="5" height="1" fill="currentColor" />
-      <rect x="9" y="9" width="2" height="2" fill="currentColor" />
-      <rect x="11" y="11" width="2" height="2" fill="currentColor" />
+    <svg class="mc-search__icon" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"
+         aria-hidden="true">
+      <rect x="3" y="1" width="5" height="1" fill="currentColor"/>
+      <rect x="2" y="2" width="1" height="1" fill="currentColor"/>
+      <rect x="8" y="2" width="1" height="1" fill="currentColor"/>
+      <rect x="1" y="3" width="1" height="5" fill="currentColor"/>
+      <rect x="9" y="3" width="1" height="5" fill="currentColor"/>
+      <rect x="2" y="8" width="1" height="1" fill="currentColor"/>
+      <rect x="8" y="8" width="1" height="1" fill="currentColor"/>
+      <rect x="3" y="9" width="5" height="1" fill="currentColor"/>
+      <rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+      <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
     </svg>
     <input
-      ref="input"
-      class="mc-search__input"
-      type="search"
-      :value="modelValue"
-      :placeholder="placeholder"
-      autocomplete="off"
-      spellcheck="false"
-      @input="onInput"
-      @focus="focused = true"
-      @blur="focused = false"
-      @keydown.enter="emit('submit')"
+        ref="input"
+        class="mc-search__input"
+        type="search"
+        :value="modelValue"
+        :placeholder="placeholder"
+        autocomplete="off"
+        spellcheck="false"
+        @input="onInput"
+        @focus="focused = true"
+        @blur="focused = false"
+        @keydown.enter="emit('submit')"
     >
     <button
-      v-if="modelValue"
-      class="mc-search__clear"
-      type="button"
-      aria-label="清空搜索"
-      @click="clear"
+        v-if="modelValue"
+        class="mc-search__clear"
+        type="button"
+        aria-label="清空搜索"
+        @click="clear"
     >
       ×
     </button>

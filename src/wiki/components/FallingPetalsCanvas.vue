@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {canopyArchOffset, canopyBottomY, computeCanopyDimensions} from '../canopy'
-import {getPetalSpritesForPlank} from '../catalog'
-import type {WikiPlankBg} from '../catalog'
+import {getPetalSpritesForPlank} from '../theme'
+import type {WikiPlankBg} from '../theme'
 import {loadPetalSpriteSheet} from '../petalSprites'
 import type {PetalSpriteSheet} from '../petalSprites'
 
@@ -70,8 +70,8 @@ function spawnPetal(width: number, height: number, initial: boolean): Petal {
   }
 
   const y = initial
-    ? edgeY - 4 + Math.random() * Math.max(120, maxY - edgeY)
-    : spawnY
+      ? edgeY - 4 + Math.random() * Math.max(120, maxY - edgeY)
+      : spawnY
 
   return {
     x,
@@ -169,22 +169,22 @@ function tick(now: number) {
     const petalFrame = spriteSheet.frames[p.sprite]
     if (!petalFrame) continue
     const fade = p.state === 'falling'
-      ? Math.min(1, Math.max(0.25, (p.y - p.spawnY) / 18))
-      : Math.min(1, Math.max(0, (p.settleDuration - p.settleAge) / 0.9))
+        ? Math.min(1, Math.max(0.25, (p.y - p.spawnY) / 18))
+        : Math.min(1, Math.max(0, (p.settleDuration - p.settleAge) / 0.9))
     ctx.save()
     ctx.globalAlpha = p.alpha * fade
     ctx.translate(Math.round(p.x), Math.round(p.y))
     ctx.rotate(p.angle)
     ctx.drawImage(
-      spriteSheet.image,
-      petalFrame.x,
-      petalFrame.y,
-      petalFrame.w,
-      petalFrame.h,
-      -p.size / 2,
-      -p.size / 2,
-      p.size,
-      p.size,
+        spriteSheet.image,
+        petalFrame.x,
+        petalFrame.y,
+        petalFrame.w,
+        petalFrame.h,
+        -p.size / 2,
+        -p.size / 2,
+        p.size,
+        p.size,
     )
     ctx.restore()
   }
@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" class="falling-petals" aria-hidden="true" />
+  <canvas ref="canvas" class="falling-petals" aria-hidden="true"/>
 </template>
 
 <style scoped>

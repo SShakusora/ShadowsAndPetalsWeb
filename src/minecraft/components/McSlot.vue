@@ -4,7 +4,17 @@ import type {SlotItem} from '../types'
 import minecraftDigits from '../fonts/digits.json'
 import McItemDecorators from './McItemDecorators.vue'
 import {nameTooltip} from '../tooltip/normalize'
-import {activeTooltip, blurTooltip, focusTooltip, hoverTooltip, leaveTooltip, moveTooltip, pinTooltip, removeTooltip, tooltipId} from '../tooltip/useItemTooltip'
+import {
+  activeTooltip,
+  blurTooltip,
+  focusTooltip,
+  hoverTooltip,
+  leaveTooltip,
+  moveTooltip,
+  pinTooltip,
+  removeTooltip,
+  tooltipId
+} from '../tooltip/useItemTooltip'
 
 const props = withDefaults(defineProps<{
   item?: SlotItem
@@ -20,21 +30,29 @@ const tooltip = computed(() => props.item?.tooltip ?? nameTooltip(props.item?.na
 const tooltipAvailable = computed(() => occupied.value && !props.disabled && !!tooltip.value.elements.length)
 const describedBy = computed(() => tooltipAvailable.value && activeTooltip.value?.owner === button.value ? tooltipId : undefined)
 let pointerFocus = false
+
 function pointerDown() {
   pointerFocus = true
   if (button.value) blurTooltip(button.value)
 }
+
 function clearPointerFocus() {
   pointerFocus = false
 }
+
 function hover(event: PointerEvent) {
   if (tooltipAvailable.value && button.value && event.pointerType !== 'touch') hoverTooltip(button.value, () => tooltip.value, () => pixelScale.value, event.clientX, event.clientY)
 }
-function move(event: PointerEvent) { if (button.value) moveTooltip(button.value, event.clientX, event.clientY) }
+
+function move(event: PointerEvent) {
+  if (button.value) moveTooltip(button.value, event.clientX, event.clientY)
+}
+
 function leave() {
   pointerFocus = false
   if (button.value) leaveTooltip(button.value)
 }
+
 function focus() {
   if (pointerFocus) {
     pointerFocus = false
@@ -42,19 +60,28 @@ function focus() {
   }
   if (tooltipAvailable.value && button.value) focusTooltip(button.value, () => tooltip.value, () => pixelScale.value)
 }
-function blur() { if (button.value) blurTooltip(button.value) }
+
+function blur() {
+  if (button.value) blurTooltip(button.value)
+}
+
 function activate(event: MouseEvent) {
   if (props.pinOnClick && tooltipAvailable.value && button.value) pinTooltip(button.value, () => tooltip.value, () => pixelScale.value)
   emit('activate', event)
 }
-onBeforeUnmount(() => { if (button.value) removeTooltip(button.value) })
+
+onBeforeUnmount(() => {
+  if (button.value) removeTooltip(button.value)
+})
 const pixelScale = computed(() => Number.isFinite(props.scale) ? Math.min(8, Math.max(1, Math.round(props.scale))) : 3)
 const count = computed(() => {
   const value = props.item?.count ?? 1
   return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 1
 })
 const occupied = computed(() => !!props.item && count.value > 0)
-watch(tooltipAvailable, available => { if (!available && button.value) removeTooltip(button.value) })
+watch(tooltipAvailable, available => {
+  if (!available && button.value) removeTooltip(button.value)
+})
 const accessibleLabel = computed(() => occupied.value ? `${props.item!.name}` : props.label)
 const barWidth = computed(() => {
   const value = props.item?.bar?.width ?? 0
@@ -98,7 +125,8 @@ watch(() => props.item?.icon, src => {
 <template>
   <button ref="button" class="mc-slot" :class="{'mc-slot--selected': selected}" type="button"
           :style="{ width: `${18 * pixelScale}px`, height: `${18 * pixelScale}px`, '--slot-scale': pixelScale }"
-          :aria-label="accessibleLabel" :aria-describedby="describedBy" :aria-pressed="selected || undefined" :disabled="disabled"
+          :aria-label="accessibleLabel" :aria-describedby="describedBy" :aria-pressed="selected || undefined"
+          :disabled="disabled"
           @pointerdown="pointerDown" @pointerup="clearPointerFocus" @pointercancel="clearPointerFocus"
           @pointerenter="hover" @pointermove="move" @pointerleave="leave" @focus="focus" @blur="blur"
           @click="activate">
@@ -125,7 +153,7 @@ watch(() => props.item?.icon, src => {
               :style="{ width: `${barWidth}px`, backgroundColor: item!.bar.color }"></span></span>
           <span v-if="cooldown > 0" class="mc-slot__cooldown"
                 :style="{ top: `${Math.floor(16 * (1 - cooldown))}px`, height: `${Math.ceil(16 * cooldown)}px` }"></span>
-          <McItemDecorators v-if="item!.decorators?.length" :decorators="item!.decorators" />
+          <McItemDecorators v-if="item!.decorators?.length" :decorators="item!.decorators"/>
         </template>
         <slot v-else name="empty"/>
         <span class="mc-slot__highlight"></span>

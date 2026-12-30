@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {canopyFillPath, canopyStrokePath, computeCanopyDimensions, generateCanopyLeaves} from '../canopy'
-import {getPetalSpritesForPlank, MOD_ASSETS} from '../catalog'
-import type {WikiPlankBg} from '../catalog'
+import {PAGE_HASH} from '../routes'
+import type {WikiPage} from '../routes'
+import {getPetalSpritesForPlank} from '../theme'
+import type {WikiPlankBg} from '../theme'
 import {loadPetalSpriteSheet} from '../petalSprites'
 import type {PetalSpriteSheet} from '../petalSprites'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   plankId: WikiPlankBg['id']
-}>()
+  activePage?: WikiPage
+}>(), {
+  activePage: 'home',
+})
 
 const emit = defineEmits<{
   layoutChange: [baseHeight: number]
@@ -70,15 +75,15 @@ function drawCanopy() {
     ctx.rotate(stamp.angle)
     if (stamp.flipX) ctx.scale(-1, 1)
     ctx.drawImage(
-      spriteSheet.image,
-      frame.x,
-      frame.y,
-      frame.w,
-      frame.h,
-      -stamp.size / 2,
-      -stamp.size / 2,
-      stamp.size,
-      stamp.size,
+        spriteSheet.image,
+        frame.x,
+        frame.y,
+        frame.w,
+        frame.h,
+        -stamp.size / 2,
+        -stamp.size / 2,
+        stamp.size,
+        stamp.size,
     )
     ctx.restore()
   }
@@ -129,28 +134,28 @@ onBeforeUnmount(() => {
 <template>
   <header ref="headerRef" class="wiki-header">
     <svg
-      class="wiki-header__shape"
-      :viewBox="`0 0 ${dims.width} ${svgHeight}`"
-      :style="{height: `${svgHeight}px`}"
-      preserveAspectRatio="none"
-      aria-hidden="true"
+        class="wiki-header__shape"
+        :viewBox="`0 0 ${dims.width} ${svgHeight}`"
+        :style="{height: `${svgHeight}px`}"
+        preserveAspectRatio="none"
+        aria-hidden="true"
     >
-      <path class="wiki-header__fill" :d="fillPath" />
-      <path class="wiki-header__stroke" :d="strokePath" />
+      <path class="wiki-header__fill" :d="fillPath"/>
+      <path class="wiki-header__stroke" :d="strokePath"/>
     </svg>
 
     <canvas
-      ref="canopyCanvas"
-      class="wiki-header__leaves"
-      :style="{height: `${canvasHeight}px`}"
-      aria-hidden="true"
+        ref="canopyCanvas"
+        class="wiki-header__leaves"
+        :style="{height: `${canvasHeight}px`}"
+        aria-hidden="true"
     />
 
     <div ref="innerRef" class="wiki-header__inner">
-      <a class="wiki-brand" href="#top" aria-label="织影落花 首页">
-        <img class="wiki-brand__logo" :src="MOD_ASSETS.logo" alt="" width="46" height="46" fetchpriority="high" decoding="async">
+      <a class="wiki-brand" :href="PAGE_HASH.home" aria-label="织影落花 主页">
+        <!--        <img class="wiki-brand__logo" :src="MOD_ASSETS.logo" alt="" width="46" height="46" fetchpriority="high" decoding="async">-->
         <span class="wiki-brand__text">
-          <strong class="wiki-brand__title">织影落花</strong>
+          <h1 class="wiki-brand__title">织影落花</h1>
         </span>
       </a>
     </div>
@@ -201,7 +206,7 @@ onBeforeUnmount(() => {
   z-index: 2;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 12px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -210,20 +215,21 @@ onBeforeUnmount(() => {
 .wiki-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   text-decoration: none;
   color: inherit;
   min-width: 0;
   background: color-mix(in srgb, var(--theme-surface, #fbf3f5) 86%, transparent);
   backdrop-filter: blur(4px);
   border: 1px solid var(--theme-border-soft, #cfaeb5);
-  padding: 5px 14px 5px 7px;
+  padding: 8px 22px;
   box-shadow: 0 2px 8px var(--theme-header-shadow, rgba(74, 46, 52, 0.14));
 }
 
 .wiki-brand__logo {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   flex: none;
   border: 2px solid var(--theme-logo-border, #b88f98);
   box-shadow: 0 0 0 1px var(--theme-logo-outline, #7c5660);
@@ -233,16 +239,20 @@ onBeforeUnmount(() => {
 .wiki-brand__text {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   line-height: 1.15;
 }
 
 .wiki-brand__title {
-  font-size: 22px;
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 30px);
   font-weight: 800;
   color: var(--theme-ink, #3a2328);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -280,12 +290,12 @@ onBeforeUnmount(() => {
 
 @media (max-width: 440px) {
   .wiki-brand__logo {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
   .wiki-brand__title {
-    font-size: 19px;
+    font-size: 22px;
   }
 
   .wiki-brand__wiki {

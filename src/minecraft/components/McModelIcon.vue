@@ -12,12 +12,12 @@ const atlasUrl = getIconAtlasUrl()
 const atlasIndex = computed<number | undefined>(() => {
   const req = props.request
   if (
-    req.kind !== 'item' ||
-    req.predicates ||
-    req.tints ||
-    req.layer ||
-    req.properties ||
-    req.seed !== undefined
+      req.kind !== 'item' ||
+      req.predicates ||
+      req.tints ||
+      req.layer ||
+      req.properties ||
+      req.seed !== undefined
   ) {
     return undefined
   }
@@ -56,19 +56,19 @@ async function loadIcon(request: PreviewRequest) {
 }
 
 watch(
-  () => [props.request, visible.value, atlasIndex.value] as const,
-  ([request, isVisible, index]) => {
-    if (index !== undefined) {
-      generation++
-      url.value = ''
-      error.value = ''
-      observer?.disconnect()
-      observer = undefined
-      return
-    }
-    if (isVisible) void loadIcon(request)
-  },
-  {immediate: true, deep: true},
+    () => [props.request, visible.value, atlasIndex.value] as const,
+    ([request, isVisible, index]) => {
+      if (index !== undefined) {
+        generation++
+        url.value = ''
+        error.value = ''
+        observer?.disconnect()
+        observer = undefined
+        return
+      }
+      if (isVisible) void loadIcon(request)
+    },
+    {immediate: true, deep: true},
 )
 
 onMounted(() => {
@@ -80,14 +80,14 @@ onMounted(() => {
   }
   const scrollRoot = el.closest('.creative-window__scroll')
   observer = new IntersectionObserver(
-    entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        visible.value = true
-        observer?.disconnect()
-        observer = undefined
-      }
-    },
-    {root: scrollRoot, rootMargin: '240px'},
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          visible.value = true
+          observer?.disconnect()
+          observer = undefined
+        }
+      },
+      {root: scrollRoot, rootMargin: '240px'},
   )
   observer.observe(el)
 })
@@ -97,7 +97,8 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <span v-if="atlasStyle" ref="rootEl" class="model-icon model-icon--atlas" :style="atlasStyle" aria-hidden="true"></span>
+  <span v-if="atlasStyle" ref="rootEl" class="model-icon model-icon--atlas" :style="atlasStyle"
+        aria-hidden="true"></span>
   <img v-else-if="url" ref="rootEl" class="model-icon" :src="url" alt="" draggable="false">
   <span v-else-if="error" ref="rootEl" class="model-icon fallback" role="img" :aria-label="error">?</span>
   <span v-else ref="rootEl" class="model-icon" aria-hidden="true"></span>

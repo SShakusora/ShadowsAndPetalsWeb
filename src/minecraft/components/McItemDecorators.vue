@@ -14,8 +14,8 @@ const props = defineProps<{
 }>()
 
 const defaultBaseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL)
-  ? import.meta.env.BASE_URL
-  : '/'
+    ? import.meta.env.BASE_URL
+    : '/'
 
 const digitsUrl = computed(() => props.rockeryDigitsUrl ?? `${defaultBaseUrl}${ROCKERY_DIGITS_TEXTURE_REL}`)
 
@@ -42,10 +42,10 @@ const rockerySprites = computed(() => {
 <template>
   <span v-if="rockerySprites.length" class="mc-item-decorators" aria-hidden="true">
     <span
-      v-for="sprite in rockerySprites"
-      :key="sprite.key"
-      class="mc-item-decorator__digit"
-      :style="sprite.style"
+        v-for="sprite in rockerySprites"
+        :key="sprite.key"
+        class="mc-item-decorator__digit"
+        :style="sprite.style"
     />
   </span>
 </template>

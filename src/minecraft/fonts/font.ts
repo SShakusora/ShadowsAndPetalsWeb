@@ -2,11 +2,32 @@ import type {TooltipRun, TooltipStyle} from '../tooltip/types'
 
 // Atlas metrics: x,y,pixel width,height,oversample inverse,advance,top,bold,shadow.
 type Metrics = [number, number, number, number, number, number, number, number, number]
-interface FontSubset { name: string; format?: 'webp' | 'png'; chars: string }
-interface Manifest { hash: string; pages: string[]; subset?: FontSubset }
-interface Page { metrics: Record<string, Metrics>; image: HTMLImageElement }
-interface Glyph { metrics: Metrics; image?: HTMLImageElement }
-export interface MeasuringFont { advance(char: string, style: TooltipStyle): number }
+
+interface FontSubset {
+    name: string;
+    format?: 'webp' | 'png';
+    chars: string
+}
+
+interface Manifest {
+    hash: string;
+    pages: string[];
+    subset?: FontSubset
+}
+
+interface Page {
+    metrics: Record<string, Metrics>;
+    image: HTMLImageElement
+}
+
+interface Glyph {
+    metrics: Metrics;
+    image?: HTMLImageElement
+}
+
+export interface MeasuringFont {
+    advance(char: string, style: TooltipStyle): number
+}
 
 const fontRoots = new Map([['minecraft:default', `${import.meta.env.BASE_URL}mc/fonts/default/`]])
 const manifests = new Map<string, Promise<Manifest>>()
@@ -88,6 +109,7 @@ const glyphKey = (char: string, style: TooltipStyle) => `${style.font ?? 'minecr
 export class PreparedFont implements MeasuringFont {
     private readonly glyphs: Map<string, Glyph>
     private readonly alternatives = new Map<number, Glyph[]>()
+
     constructor(glyphs: Map<string, Glyph>) {
         this.glyphs = glyphs
         for (const glyph of glyphs.values()) if (glyph.image && glyph.metrics[2]) {
@@ -109,8 +131,10 @@ export class PreparedFont implements MeasuringFont {
     measure(runs: TooltipRun[]): number {
         let width = 0, max = 0
         for (const run of runs) for (const char of run.text.replace(/\r\n?/g, '\n')) {
-            if (char === '\n') { max = Math.max(max, width); width = 0 }
-            else width += this.advance(char, run.style)
+            if (char === '\n') {
+                max = Math.max(max, width);
+                width = 0
+            } else width += this.advance(char, run.style)
         }
         return Math.ceil(Math.max(max, width))
     }
@@ -133,7 +157,7 @@ export class PreparedFont implements MeasuringFont {
                 const source = /^#[\da-f]{6}$/i.test(style.color ?? '') ? style.color! : '#ffffff'
                 const rgb = Number.parseInt(source.slice(1), 16)
                 const color = shadow
-                    ? shadowColor ?? `rgb(${((rgb >> 16)&255)/4} ${((rgb >> 8)&255)/4} ${(rgb&255)/4})`
+                    ? shadowColor ?? `rgb(${((rgb >> 16) & 255) / 4} ${((rgb >> 8) & 255) / 4} ${(rgb & 255) / 4})`
                     : source
                 ctx.save()
                 ctx.translate(cursor + offset, y + offset)
@@ -144,18 +168,21 @@ export class PreparedFont implements MeasuringFont {
                         let tile = tinted.get(key)
                         if (!tile) {
                             tile = document.createElement('canvas')
-                            tile.width = pw; tile.height = ph
+                            tile.width = pw;
+                            tile.height = ph
                             const t = tile.getContext('2d')!
                             t.drawImage(glyph.image, sx, sy, pw, ph, 0, 0, pw, ph)
                             t.globalCompositeOperation = 'source-in'
-                            t.fillStyle = color; t.fillRect(0, 0, pw, ph)
+                            t.fillStyle = color;
+                            t.fillRect(0, 0, pw, ph)
                             tinted.set(key, tile)
                             if (tinted.size > 1024) tinted.delete(tinted.keys().next().value!)
                         }
-                        ctx.drawImage(tile, 0, top, pw*scale, ph*scale)
-                        if (style.bold) ctx.drawImage(tile, boldOffset, top, pw*scale, ph*scale)
+                        ctx.drawImage(tile, 0, top, pw * scale, ph * scale)
+                        if (style.bold) ctx.drawImage(tile, boldOffset, top, pw * scale, ph * scale)
                     } else {
-                        ctx.strokeStyle = color; ctx.lineWidth = 1
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 1
                         ctx.strokeRect(.5, .5, 4, 7)
                     }
                 }
@@ -165,7 +192,8 @@ export class PreparedFont implements MeasuringFont {
                 const decorationOffset = shadow ? 1 : 0
                 if (style.strikethrough) ctx.fillRect(cursor + decorationOffset - 1, y + decorationOffset + 3.5, advance + 1, 1)
                 if (style.underlined) ctx.fillRect(cursor + decorationOffset - 1, y + decorationOffset + 8, advance + 1, 1)
-                cursor += advance; index++
+                cursor += advance;
+                index++
             }
         }
     }
@@ -173,7 +201,10 @@ export class PreparedFont implements MeasuringFont {
 
 export async function prepareFont(runs: TooltipRun[]): Promise<PreparedFont> {
     const glyphs = new Map<string, Glyph>()
-    const samples = runs.filter(r => r.style.obfuscated).map(r => ({text: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', style: r.style}))
+    const samples = runs.filter(r => r.style.obfuscated).map(r => ({
+        text: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+        style: r.style
+    }))
     const allRuns = [...runs, ...samples]
     const fontIds = new Set<string>()
     for (const run of allRuns) {
@@ -188,7 +219,7 @@ export async function prepareFont(runs: TooltipRun[]): Promise<PreparedFont> {
         loadedManifests.set(id, await manifest(id))
     }))
 
-    const groups = new Map<string, {id: string; pageName: string; format: 'webp' | 'png'; chars: Set<string>}>()
+    const groups = new Map<string, { id: string; pageName: string; format: 'webp' | 'png'; chars: Set<string> }>()
     for (const run of allRuns) for (const char of run.text) {
         if (char === '\n' || char === '\r') continue
         const id = run.style.font ?? 'minecraft:default'

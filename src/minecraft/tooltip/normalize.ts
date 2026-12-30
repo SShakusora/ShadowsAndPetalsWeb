@@ -34,7 +34,7 @@ export function componentRuns(value: TextComponent, language: Record<string, str
             if (match.index! > offset) result.push({text: template.slice(offset, match.index), style})
             if (match[2] === '%') result.push({text: '%', style})
             else {
-                const index = match[1] ? Number(match[1])-1 : sequential++
+                const index = match[1] ? Number(match[1]) - 1 : sequential++
                 const arg = value.with?.[index]
                 result.push(...(arg === undefined ? [{text: match[0], style}] : componentRuns(arg, language, style)))
             }

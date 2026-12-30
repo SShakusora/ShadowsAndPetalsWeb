@@ -188,30 +188,30 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    ref="trackRef"
-    class="mc-scrollbar"
-    :class="{'mc-scrollbar--disabled': !canScroll, 'mc-scrollbar--dragging': dragging}"
-    :style="{'--sb-unit': unit}"
-    role="scrollbar"
-    aria-orientation="vertical"
-    aria-label="物品栏滚动条"
-    :aria-controls="controlsId"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    :aria-valuenow="ariaNow"
-    :aria-disabled="!canScroll"
-    :tabindex="canScroll ? 0 : -1"
-    @pointerdown="onPointerDown"
-    @pointermove="onPointerMove"
-    @pointerup="onPointerUp"
-    @pointercancel="onPointerUp"
-    @wheel="onWheel"
-    @keydown="onKeydown"
+      ref="trackRef"
+      class="mc-scrollbar"
+      :class="{'mc-scrollbar--disabled': !canScroll, 'mc-scrollbar--dragging': dragging}"
+      :style="{'--sb-unit': unit}"
+      role="scrollbar"
+      aria-orientation="vertical"
+      aria-label="物品栏滚动条"
+      :aria-controls="controlsId"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-valuenow="ariaNow"
+      :aria-disabled="!canScroll"
+      :tabindex="canScroll ? 0 : -1"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
+      @wheel="onWheel"
+      @keydown="onKeydown"
   >
     <span
-      class="mc-scrollbar__thumb"
-      :style="{transform: `translateY(${thumbTop}px)`}"
-      aria-hidden="true"
+        class="mc-scrollbar__thumb"
+        :style="{transform: `translateY(${thumbTop}px)`}"
+        aria-hidden="true"
     />
   </div>
 </template>
@@ -222,9 +222,8 @@ onBeforeUnmount(() => {
   flex: none;
   width: calc(var(--sb-unit) * 14px);
   background: #8b8b8b;
-  box-shadow:
-    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #373737,
-    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #fff;
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #373737,
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #fff;
   touch-action: none;
   user-select: none;
   cursor: pointer;
@@ -268,9 +267,8 @@ onBeforeUnmount(() => {
   width: calc(var(--sb-unit) * 12px);
   height: calc(var(--sb-unit) * 15px);
   background: #c6c6c6;
-  box-shadow:
-    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #fff,
-    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #fff,
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
   pointer-events: none;
   display: block;
 }
@@ -291,11 +289,11 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: calc(var(--sb-unit) * 2px);
   background-image: repeating-linear-gradient(
-    to bottom,
-    #7f7f7f 0,
-    #7f7f7f calc(var(--sb-unit) * 1px),
-    transparent calc(var(--sb-unit) * 1px),
-    transparent calc(var(--sb-unit) * 2px)
+      to bottom,
+      #7f7f7f 0,
+      #7f7f7f calc(var(--sb-unit) * 1px),
+      transparent calc(var(--sb-unit) * 1px),
+      transparent calc(var(--sb-unit) * 2px)
   );
 }
 
@@ -310,9 +308,8 @@ onBeforeUnmount(() => {
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb {
   background: #8b8b8b;
-  box-shadow:
-    inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #a6a6a6,
-    inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #a6a6a6,
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
 }
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb::before {
@@ -322,11 +319,11 @@ onBeforeUnmount(() => {
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb::after {
   background-image: repeating-linear-gradient(
-    to bottom,
-    #636363 0,
-    #636363 calc(var(--sb-unit) * 1px),
-    transparent calc(var(--sb-unit) * 1px),
-    transparent calc(var(--sb-unit) * 2px)
+      to bottom,
+      #636363 0,
+      #636363 calc(var(--sb-unit) * 1px),
+      transparent calc(var(--sb-unit) * 1px),
+      transparent calc(var(--sb-unit) * 2px)
   );
 }
 </style>

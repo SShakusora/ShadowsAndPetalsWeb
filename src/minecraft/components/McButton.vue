@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import {computed} from 'vue'
+
 const props = withDefaults(defineProps<{
   variant?: 'stone' | 'primary' | 'ghost'
   active?: boolean
   disabled?: boolean
   href?: string
+  target?: string
+  rel?: string
   type?: 'button' | 'submit'
 }>(), {
   variant: 'stone',
@@ -13,6 +17,12 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
+
+const resolvedRel = computed(() => {
+  if (props.rel) return props.rel
+  if (props.target === '_blank') return 'noopener noreferrer'
+  return undefined
+})
 
 function onClick(event: MouseEvent) {
   if (props.disabled) {
@@ -25,25 +35,27 @@ function onClick(event: MouseEvent) {
 
 <template>
   <a
-    v-if="href"
-    class="mc-btn"
-    :class="[`mc-btn--${variant}`, {'mc-btn--active': active, 'mc-btn--disabled': disabled}]"
-    :href="disabled ? undefined : href"
-    :aria-disabled="disabled || undefined"
-    @click="onClick"
+      v-if="href"
+      class="mc-btn"
+      :class="[`mc-btn--${variant}`, {'mc-btn--active': active, 'mc-btn--disabled': disabled}]"
+      :href="disabled ? undefined : href"
+      :target="target"
+      :rel="resolvedRel"
+      :aria-disabled="disabled || undefined"
+      @click="onClick"
   >
-    <slot />
+    <slot/>
   </a>
   <button
-    v-else
-    class="mc-btn"
-    :class="[`mc-btn--${variant}`, {'mc-btn--active': active}]"
-    :type="type"
-    :disabled="disabled"
-    :aria-pressed="active || undefined"
-    @click="onClick"
+      v-else
+      class="mc-btn"
+      :class="[`mc-btn--${variant}`, {'mc-btn--active': active}]"
+      :type="type"
+      :disabled="disabled"
+      :aria-pressed="active || undefined"
+      @click="onClick"
   >
-    <slot />
+    <slot/>
   </button>
 </template>
 
@@ -78,25 +90,22 @@ function onClick(event: MouseEvent) {
   color: #fff;
   text-shadow: 1px 1px 0 #3a3a3a;
   border: 2px solid #1e1e1e;
-  box-shadow:
-    inset 2px 2px 0 #c6c6c6,
-    inset -2px -2px 0 #555;
+  box-shadow: inset 2px 2px 0 #c6c6c6,
+  inset -2px -2px 0 #555;
 }
 
 .mc-btn--stone:hover:not(:disabled):not(.mc-btn--disabled) {
   background: #7888b2;
   border-color: #fff;
-  box-shadow:
-    inset 2px 2px 0 #a3b3dc,
-    inset -2px -2px 0 #4d5a7c;
+  box-shadow: inset 2px 2px 0 #a3b3dc,
+  inset -2px -2px 0 #4d5a7c;
 }
 
 .mc-btn--stone.mc-btn--active,
 .mc-btn--stone:active:not(:disabled) {
   background: #6c6c6c;
-  box-shadow:
-    inset 2px 2px 0 #4a4a4a,
-    inset -2px -2px 0 #a5a5a5;
+  box-shadow: inset 2px 2px 0 #4a4a4a,
+  inset -2px -2px 0 #a5a5a5;
 }
 
 /* Adaptive pastel primary button matching the active plank theme */
@@ -105,25 +114,22 @@ function onClick(event: MouseEvent) {
   color: #fff9fa;
   text-shadow: 1px 1px 0 var(--theme-accent-shadow, #7a4754);
   border: 2px solid var(--theme-accent-border, #6e404c);
-  box-shadow:
-    inset 2px 2px 0 var(--theme-accent-hi, #e6b8c3),
-    inset -2px -2px 0 var(--theme-accent-lo, #9e606f);
+  box-shadow: inset 2px 2px 0 var(--theme-accent-hi, #e6b8c3),
+  inset -2px -2px 0 var(--theme-accent-lo, #9e606f);
 }
 
 .mc-btn--primary:hover:not(:disabled):not(.mc-btn--disabled) {
   background: var(--theme-accent-hover, #d695a4);
   border-color: var(--theme-heading, #4f2b34);
-  box-shadow:
-    inset 2px 2px 0 var(--theme-slot-hi, #f2ccd5),
-    inset -2px -2px 0 var(--theme-accent-lo, #ab6b7b);
+  box-shadow: inset 2px 2px 0 var(--theme-slot-hi, #f2ccd5),
+  inset -2px -2px 0 var(--theme-accent-lo, #ab6b7b);
 }
 
 .mc-btn--primary:active:not(:disabled),
 .mc-btn--primary.mc-btn--active {
   background: var(--theme-accent-active, #b37282);
-  box-shadow:
-    inset 2px 2px 0 var(--theme-accent-shadow, #8a4f5e),
-    inset -2px -2px 0 var(--theme-accent-hi, #dea8b5);
+  box-shadow: inset 2px 2px 0 var(--theme-accent-shadow, #8a4f5e),
+  inset -2px -2px 0 var(--theme-accent-hi, #dea8b5);
 }
 
 /* Compact adaptive HUD toggle button */
@@ -134,9 +140,8 @@ function onClick(event: MouseEvent) {
   background: var(--theme-surface, rgba(251, 243, 245, 0.92));
   color: var(--theme-muted, #5c3a43);
   border: 2px solid var(--theme-border, #c5a3aa);
-  box-shadow:
-    inset 1px 1px 0 #fff,
-    inset -1px -1px 0 var(--theme-bevel-in, #dfc7cc);
+  box-shadow: inset 1px 1px 0 #fff,
+  inset -1px -1px 0 var(--theme-bevel-in, #dfc7cc);
 }
 
 .mc-btn--ghost:hover:not(:disabled):not(.mc-btn--disabled) {
@@ -149,9 +154,8 @@ function onClick(event: MouseEvent) {
   background: var(--theme-ghost-active-bg, #e8c7cf);
   color: var(--theme-ghost-active-ink, #4a232d);
   border-color: var(--theme-ghost-active-border, #a86f7d);
-  box-shadow:
-    inset 1px 1px 0 var(--theme-ghost-active-hi, #c99aa5),
-    inset -1px -1px 0 var(--theme-header-bevel, #faeef1);
+  box-shadow: inset 1px 1px 0 var(--theme-ghost-active-hi, #c99aa5),
+  inset -1px -1px 0 var(--theme-header-bevel, #faeef1);
 }
 
 .mc-btn:disabled,

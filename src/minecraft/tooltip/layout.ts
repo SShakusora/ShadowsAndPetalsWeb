@@ -9,17 +9,38 @@ export function wrapRuns(runs: TooltipRun[], font: MeasuringFont, maxWidth: numb
     let line: typeof chars = [], width = 0
     const measure = (parts: typeof chars) => parts.reduce((sum, p) => sum + font.advance(p.char, p.style), 0)
     for (const part of chars) {
-        if (part.char === '\n') { lines.push(line); line = []; width = 0; continue }
+        if (part.char === '\n') {
+            lines.push(line);
+            line = [];
+            width = 0;
+            continue
+        }
         const advance = font.advance(part.char, part.style)
         if (width + advance > limit && line.length) {
             const space = line.map(p => p.char).lastIndexOf(' ')
-            if (part.char === ' ') { lines.push(line); line = []; width = 0; continue }
+            if (part.char === ' ') {
+                lines.push(line);
+                line = [];
+                width = 0;
+                continue
+            }
             if (space >= 0) {
-                lines.push(line.slice(0, space)); line = line.slice(space + 1); width = measure(line)
-            } else { lines.push(line); line = []; width = 0 }
-            if (line.length && width + advance > limit) { lines.push(line); line = []; width = 0 }
+                lines.push(line.slice(0, space));
+                line = line.slice(space + 1);
+                width = measure(line)
+            } else {
+                lines.push(line);
+                line = [];
+                width = 0
+            }
+            if (line.length && width + advance > limit) {
+                lines.push(line);
+                line = [];
+                width = 0
+            }
         }
-        line.push(part); width += advance
+        line.push(part);
+        width += advance
     }
     lines.push(line)
     return lines.map(parts => {
@@ -38,7 +59,8 @@ export function textComponent(runs: TooltipRun[], font: PreparedFont): TooltipCo
         width: font.measure(runs), height: 10, alt: runs.map(r => r.text).join(''),
         animated: runs.some(r => r.style.obfuscated),
         renderText: (ctx, x, y, time) => font.draw(ctx, runs, x, y, time),
-        renderImage: () => {},
+        renderImage: () => {
+        },
     }
 }
 

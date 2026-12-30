@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {computeCanopyDimensions, footerFillPath, footerStrokePath, generateFooterLeaves} from '../canopy'
-import {getPetalSpritesForPlank} from '../catalog'
-import type {WikiPlankBg} from '../catalog'
+import {getPetalSpritesForPlank} from '../theme'
+import type {WikiPlankBg} from '../theme'
 import {loadPetalSpriteSheet} from '../petalSprites'
 import type {PetalSpriteSheet} from '../petalSprites'
 
@@ -67,15 +67,15 @@ function drawLeaves() {
     ctx.rotate(stamp.angle)
     if (stamp.flipX) ctx.scale(-1, 1)
     ctx.drawImage(
-      spriteSheet.image,
-      frame.x,
-      frame.y,
-      frame.w,
-      frame.h,
-      -stamp.size / 2,
-      -stamp.size / 2,
-      stamp.size,
-      stamp.size,
+        spriteSheet.image,
+        frame.x,
+        frame.y,
+        frame.w,
+        frame.h,
+        -stamp.size / 2,
+        -stamp.size / 2,
+        stamp.size,
+        stamp.size,
     )
     ctx.restore()
   }
@@ -118,21 +118,21 @@ onBeforeUnmount(() => {
 <template>
   <footer ref="footerRef" class="wiki-footer">
     <svg
-      class="wiki-footer__shape"
-      :viewBox="`0 0 ${dims.width} ${svgHeight}`"
-      :style="{height: `${svgHeight}px`}"
-      preserveAspectRatio="none"
-      aria-hidden="true"
+        class="wiki-footer__shape"
+        :viewBox="`0 0 ${dims.width} ${svgHeight}`"
+        :style="{height: `${svgHeight}px`}"
+        preserveAspectRatio="none"
+        aria-hidden="true"
     >
-      <path class="wiki-footer__fill" :d="fillPath" />
-      <path class="wiki-footer__stroke" :d="strokePath" />
+      <path class="wiki-footer__fill" :d="fillPath"/>
+      <path class="wiki-footer__stroke" :d="strokePath"/>
     </svg>
 
     <canvas
-      ref="leafCanvas"
-      class="wiki-footer__leaves"
-      :style="{height: `${canvasHeight}px`}"
-      aria-hidden="true"
+        ref="leafCanvas"
+        class="wiki-footer__leaves"
+        :style="{height: `${canvasHeight}px`}"
+        aria-hidden="true"
     />
 
     <div ref="innerRef" class="wiki-footer__inner">
@@ -141,7 +141,8 @@ onBeforeUnmount(() => {
       </div>
       <div class="wiki-footer__pill">
         <p class="wiki-footer__note">
-          非官方 Minecraft 站点，未经 Mojang 或 Microsoft 批准或与其关联。Minecraft 相关资产权利归 Mojang Studios / Microsoft 所有。
+          非官方 Minecraft 站点，未经 Mojang 或 Microsoft 批准或与其关联。Minecraft 相关资产权利归 Mojang Studios /
+          Microsoft 所有。
         </p>
         <p class="wiki-footer__note wiki-footer__note--en" lang="en">
           NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

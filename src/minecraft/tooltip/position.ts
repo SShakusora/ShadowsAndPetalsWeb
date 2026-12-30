@@ -1,10 +1,13 @@
-export interface TooltipPosition { x: number; y: number }
+export interface TooltipPosition {
+    x: number;
+    y: number
+}
 
 /** NeoForge ClientHooks' text-only width estimate, before the final positioner. */
 export function wrapWidth(mouseX: number, screenWidth: number, textWidth: number, maxWidth = 320): number {
     let width = textWidth
     if (mouseX + 12 + width + 4 > screenWidth && mouseX - 16 - width < 4) {
-        width = mouseX > screenWidth/2 ? mouseX - 20 : screenWidth - 16 - mouseX
+        width = mouseX > screenWidth / 2 ? mouseX - 20 : screenWidth - 16 - mouseX
     }
     return Math.max(1, Math.min(width || maxWidth, maxWidth, screenWidth - 8))
 }

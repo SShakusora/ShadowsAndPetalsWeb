@@ -122,13 +122,13 @@ async function render() {
   const textY = 5
   if (props.shadowColor !== 'transparent') {
     activeFont.draw(
-      ctx,
-      [{text: props.title, style: {color: props.secondaryColor}}],
-      textX,
-      textY,
-      0,
-      'only',
-      props.shadowColor,
+        ctx,
+        [{text: props.title, style: {color: props.secondaryColor}}],
+        textX,
+        textY,
+        0,
+        'only',
+        props.shadowColor,
     )
   }
   activeFont.draw(ctx, [{text: props.title, style: {color: props.secondaryColor}}], textX, textY, 0, 'none')
@@ -146,28 +146,30 @@ onMounted(() => {
 })
 
 watch(
-  () => [props.title, props.scale, props.width, props.height, props.fill, props.sprite, props.color, props.secondaryColor, props.background, props.shadowColor],
-  () => { void render() },
+    () => [props.title, props.scale, props.width, props.height, props.fill, props.sprite, props.color, props.secondaryColor, props.background, props.shadowColor],
+    () => {
+      void render()
+    },
 )
 </script>
 
 <template>
   <div
-    class="mc-banner"
-    :style="{width: `${cssWidth}px`, height: `${cssHeight}px`}"
+      class="mc-banner"
+      :style="{width: `${cssWidth}px`, height: `${cssHeight}px`}"
   >
     <canvas
-      ref="canvas"
-      class="mc-banner__canvas"
-      :style="{width: `${cssWidth}px`, height: `${cssHeight}px`}"
-      aria-hidden="true"
+        ref="canvas"
+        class="mc-banner__canvas"
+        :style="{width: `${cssWidth}px`, height: `${cssHeight}px`}"
+        aria-hidden="true"
     />
     <span class="mc-banner__sr">{{ title }}</span>
     <span
-      v-if="!fontReady"
-      class="mc-banner__fallback"
-      :style="{background: fill || 'transparent', color}"
-      aria-hidden="true"
+        v-if="!fontReady"
+        class="mc-banner__fallback"
+        :style="{background: fill || 'transparent', color}"
+        aria-hidden="true"
     >{{ title }}</span>
   </div>
 </template>

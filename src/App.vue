@@ -1,91 +1,94 @@
 <script setup lang="ts">
-import {computed, onBeforeUnmount, ref} from 'vue'
-import McTooltipHost from './minecraft/components/McTooltipHost.vue'
-import {disposeLoadedIconRenderer} from './minecraft/rendering/iconLifecycle'
-import {tooltipContext} from './minecraft/tooltip/useItemTooltip'
-import {
-  filterEntries,
-  pickRandomPlank,
-  WIKI_ENTRIES,
-  WIKI_SECTIONS,
-} from './wiki/catalog'
-import type {WikiEntry, WikiSectionId} from './wiki/catalog'
-import CreativeCatalogPanel from './wiki/components/CreativeCatalogPanel.vue'
+import {computed, defineAsyncComponent, h, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import FallingPetalsCanvas from './wiki/components/FallingPetalsCanvas.vue'
-import HeroShowcase from './wiki/components/HeroShowcase.vue'
+import HomeLanding from './wiki/components/HomeLanding.vue'
 import WikiFooter from './wiki/components/WikiFooter.vue'
 import WikiHeader from './wiki/components/WikiHeader.vue'
+import {pageTitleFor, parsePageFromHash} from './wiki/routes'
+import type {WikiPage} from './wiki/routes'
+import {pickRandomPlank} from './wiki/theme'
+
+const WikiLoading = {
+  render: () => h('div', {class: 'wiki-loading', role: 'status'}, '正在加载物品 Wiki…'),
+}
+
+const WikiCatalogView = defineAsyncComponent({
+  loader: () => import('./wiki/components/WikiCatalogView.vue'),
+  loadingComponent: WikiLoading,
+  delay: 120,
+})
 
 const activePlank = pickRandomPlank()
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.plank = activePlank.id
 }
-tooltipContext.advanced = true
-const searchQuery = ref('')
-const activeSection = ref<WikiSectionId | 'all'>('all')
-const selectedId = ref<string>(WIKI_ENTRIES[0]?.key ?? '')
-const resetTick = ref(0)
+
+const activePage = ref<WikiPage>(
+    typeof window !== 'undefined' ? parsePageFromHash(window.location.hash) : 'home',
+)
 const canopyBaseHeight = ref(60)
 const footerRef = ref<InstanceType<typeof WikiFooter>>()
 const footerEl = computed(() => footerRef.value?.rootEl ?? null)
 const scale = 3
 
-const filteredEntries = computed(() => filterEntries(WIKI_ENTRIES, searchQuery.value, activeSection.value))
+let initializedTitle = false
 
-function handleSelectEntry(entry: WikiEntry) {
-  selectedId.value = entry.key
-  resetTick.value++
+function syncPageFromHash() {
+  if (typeof window === 'undefined') return
+  activePage.value = parsePageFromHash(window.location.hash)
 }
 
-function handleClearSearch() {
-  searchQuery.value = ''
-  activeSection.value = 'all'
-}
+watch(
+    activePage,
+    page => {
+      if (typeof document !== 'undefined') {
+        document.title = pageTitleFor(page)
+      }
+      if (initializedTitle && typeof window !== 'undefined') {
+        window.scrollTo({top: 0})
+      }
+      initializedTitle = true
+    },
+    {immediate: true},
+)
 
-onBeforeUnmount(disposeLoadedIconRenderer)
+onMounted(() => {
+  window.addEventListener('hashchange', syncPageFromHash)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', syncPageFromHash)
+})
 </script>
 
 <template>
   <div
-    class="wiki-shell"
-    :data-plank="activePlank.id"
-    :style="{'--wiki-plank-bg': `url('${activePlank.src}')`}"
+      class="wiki-shell"
+      :data-plank="activePlank.id"
+      :style="{'--wiki-plank-bg': `url('${activePlank.src}')`}"
   >
     <div class="wiki-backdrop" aria-hidden="true">
-      <div class="wiki-backdrop__planks" />
-      <div class="wiki-backdrop__mask" />
+      <div class="wiki-backdrop__planks"/>
+      <div class="wiki-backdrop__mask"/>
     </div>
 
     <FallingPetalsCanvas
-      :plank-id="activePlank.id"
-      :base-height="canopyBaseHeight"
-      :footer-el="footerEl"
+        :plank-id="activePlank.id"
+        :base-height="canopyBaseHeight"
+        :footer-el="footerEl"
     />
 
     <WikiHeader
-      :plank-id="activePlank.id"
-      @layout-change="canopyBaseHeight = $event"
+        :plank-id="activePlank.id"
+        :active-page="activePage"
+        @layout-change="canopyBaseHeight = $event"
     />
 
     <main>
-      <HeroShowcase />
-
-      <CreativeCatalogPanel
-        v-model:active-section="activeSection"
-        v-model:search-query="searchQuery"
-        :sections="WIKI_SECTIONS"
-        :entries="filteredEntries"
-        :all-entries="WIKI_ENTRIES"
-        :selected-id="selectedId"
-        :scale="scale"
-        :reset-tick="resetTick"
-        @select-entry="handleSelectEntry"
-        @clear-search="handleClearSearch"
-      />
+      <HomeLanding v-if="activePage === 'home'" :scale="scale"/>
+      <WikiCatalogView v-else :scale="scale"/>
     </main>
 
-    <WikiFooter ref="footerRef" :plank-id="activePlank.id" />
-
-    <McTooltipHost />
+    <WikiFooter ref="footerRef" :plank-id="activePlank.id"/>
   </div>
 </template>

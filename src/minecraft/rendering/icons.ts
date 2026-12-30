@@ -86,7 +86,8 @@ function drawSceneToIcon(built: BuiltScene, size: number, key: string): Promise<
             built.dispose()
         }
     })
-    renderQueue = job.catch(() => {})
+    renderQueue = job.catch(() => {
+    })
     return job
 }
 

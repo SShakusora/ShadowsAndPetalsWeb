@@ -81,11 +81,11 @@ watch([() => props.activeSection, () => props.searchQuery], () => {
 const groups = computed(() => groupEntriesBySection(props.entries, props.sections))
 
 const selectedEntry = computed(() =>
-  props.allEntries.find(entry => entry.key === props.selectedId) ?? props.entries[0] ?? props.allEntries[0],
+    props.allEntries.find(entry => entry.key === props.selectedId) ?? props.entries[0] ?? props.allEntries[0],
 )
 
 const selectedSection = computed(() =>
-  props.sections.find(section => section.id === selectedEntry.value?.section),
+    props.sections.find(section => section.id === selectedEntry.value?.section),
 )
 
 function fillerCount(count: number): number {
@@ -121,110 +121,111 @@ onBeforeUnmount(() => {
     <div class="catalog-layout">
       <div class="creative-browser">
         <!-- Horizontal Minecraft Creative Mode Tabs spanning the full window width -->
-        <div class="creative-tabs" :style="tabFrameStyle" role="tablist" aria-orientation="horizontal" aria-label="物品栏分区标签">
+        <div class="creative-tabs" :style="tabFrameStyle" role="tablist" aria-orientation="horizontal"
+             aria-label="物品栏分区标签">
           <button
-            type="button"
-            role="tab"
-            class="creative-tab"
-            :class="{'creative-tab--active': activeSection === 'all'}"
-            :aria-selected="activeSection === 'all'"
-            @click="emit('update:activeSection', 'all')"
+              type="button"
+              role="tab"
+              class="creative-tab"
+              :class="{'creative-tab--active': activeSection === 'all'}"
+              :aria-selected="activeSection === 'all'"
+              @click="emit('update:activeSection', 'all')"
           >
             全部
           </button>
           <button
-            v-for="section in sections"
-            :key="section.id"
-            type="button"
-            role="tab"
-            class="creative-tab"
-            :class="{'creative-tab--active': activeSection === section.id}"
-            :aria-selected="activeSection === section.id"
-            @click="emit('update:activeSection', section.id)"
+              v-for="section in sections"
+              :key="section.id"
+              type="button"
+              role="tab"
+              class="creative-tab"
+              :class="{'creative-tab--active': activeSection === section.id}"
+              :aria-selected="activeSection === section.id"
+              @click="emit('update:activeSection', section.id)"
           >
             {{ section.title }}
           </button>
         </div>
 
         <McPanel variant="inventory" :scale="scale" class="creative-window">
-        <div class="creative-window__toolbar">
-          <div class="creative-window__title-group">
-            <span class="creative-window__title">{{ activeTabLabel }}</span>
-            <span class="creative-window__count">{{ entries.length }}</span>
+          <div class="creative-window__toolbar">
+            <div class="creative-window__title-group">
+              <span class="creative-window__title">{{ activeTabLabel }}</span>
+              <span class="creative-window__count">{{ entries.length }}</span>
+            </div>
+            <div class="creative-window__search">
+              <McSearchInput
+                  ref="searchRef"
+                  :model-value="searchQuery"
+                  @update:model-value="emit('update:searchQuery', $event)"
+              />
+            </div>
           </div>
-          <div class="creative-window__search">
-            <McSearchInput
-              ref="searchRef"
-              :model-value="searchQuery"
-              @update:model-value="emit('update:searchQuery', $event)"
-            />
-          </div>
-        </div>
-        <div class="creative-window__body">
-          <div id="creative-inventory-scroll" ref="gridWrap" class="creative-window__scroll">
-            <div v-if="groups.length" class="creative-grid-stack" :style="{width: `${gridCssWidth}px`}">
-              <div v-for="group in groups" :key="group.section.id" class="creative-group">
-                <McSectionBanner
-                  :title="group.section.title"
-                  :scale="scale"
-                  :width="columns * 18"
-                  :height="18"
-                  :fill="group.section.banner.fill"
-                  :sprite="group.section.banner.sprite"
-                  :color="group.section.banner.color"
-                  :secondary-color="group.section.banner.secondaryColor"
-                  :background="group.section.banner.background"
-                  :shadow-color="group.section.banner.shadowColor"
-                />
-                <div
-                  class="creative-group__slots"
-                  :style="{gridTemplateColumns: `repeat(${columns}, ${slotPx}px)`}"
-                >
-                  <McSlot
-                    v-for="entry in group.entries"
-                    :key="entry.key"
-                    :item="entry.item"
-                    :scale="scale"
-                    :pin-on-click="false"
-                    :selected="selectedEntry?.key === entry.key"
-                    @activate="emit('selectEntry', entry)"
-                  >
-                    <template #item>
-                      <McModelIcon :request="{id: entry.id, kind: 'item'}" />
-                    </template>
-                  </McSlot>
-                  <span
-                    v-for="idx in fillerCount(group.entries.length)"
-                    :key="`fill-${idx}`"
-                    class="mc-slot-filler"
-                    :style="{width: `${slotPx}px`, height: `${slotPx}px`, '--slot-scale': scale}"
-                    aria-hidden="true"
+          <div class="creative-window__body">
+            <div id="creative-inventory-scroll" ref="gridWrap" class="creative-window__scroll">
+              <div v-if="groups.length" class="creative-grid-stack" :style="{width: `${gridCssWidth}px`}">
+                <div v-for="group in groups" :key="group.section.id" class="creative-group">
+                  <McSectionBanner
+                      :title="group.section.title"
+                      :scale="scale"
+                      :width="columns * 18"
+                      :height="18"
+                      :fill="group.section.banner.fill"
+                      :sprite="group.section.banner.sprite"
+                      :color="group.section.banner.color"
+                      :secondary-color="group.section.banner.secondaryColor"
+                      :background="group.section.banner.background"
+                      :shadow-color="group.section.banner.shadowColor"
                   />
+                  <div
+                      class="creative-group__slots"
+                      :style="{gridTemplateColumns: `repeat(${columns}, ${slotPx}px)`}"
+                  >
+                    <McSlot
+                        v-for="entry in group.entries"
+                        :key="entry.key"
+                        :item="entry.item"
+                        :scale="scale"
+                        :pin-on-click="false"
+                        :selected="selectedEntry?.key === entry.key"
+                        @activate="emit('selectEntry', entry)"
+                    >
+                      <template #item>
+                        <McModelIcon :request="{id: entry.id, kind: 'item'}"/>
+                      </template>
+                    </McSlot>
+                    <span
+                        v-for="idx in fillerCount(group.entries.length)"
+                        :key="`fill-${idx}`"
+                        class="mc-slot-filler"
+                        :style="{width: `${slotPx}px`, height: `${slotPx}px`, '--slot-scale': scale}"
+                        aria-hidden="true"
+                    />
+                  </div>
                 </div>
+              </div>
+
+              <div v-else class="creative-empty">
+                <p>没有找到与当前筛选条件匹配的物品或方块。</p>
+                <McButton variant="stone" @click="emit('clearSearch')">清空搜索</McButton>
               </div>
             </div>
 
-            <div v-else class="creative-empty">
-              <p>没有找到与当前筛选条件匹配的物品或方块。</p>
-              <McButton variant="stone" @click="emit('clearSearch')">清空搜索</McButton>
-            </div>
+            <McScrollbar
+                :scroll-el="gridWrap ?? null"
+                :scale="scrollbarScale"
+                controls-id="creative-inventory-scroll"
+                :content-key="scrollContentKey"
+            />
           </div>
-
-          <McScrollbar
-            :scroll-el="gridWrap ?? null"
-            :scale="scrollbarScale"
-            controls-id="creative-inventory-scroll"
-            :content-key="scrollContentKey"
-          />
-        </div>
-      </McPanel>
+        </McPanel>
       </div>
 
       <ItemInspector
-        :entry="selectedEntry"
-        :section="selectedSection"
-        :scale="scale"
-        :reset-tick="resetTick"
+          :entry="selectedEntry"
+          :section="selectedSection"
+          :scale="scale"
+          :reset-tick="resetTick"
       />
     </div>
   </section>
@@ -420,9 +421,8 @@ onBeforeUnmount(() => {
   display: block;
   position: relative;
   background: #8b8b8b;
-  box-shadow:
-    inset calc(var(--slot-scale, 3) * 1px) calc(var(--slot-scale, 3) * 1px) 0 #373737,
-    inset calc(var(--slot-scale, 3) * -1px) calc(var(--slot-scale, 3) * -1px) 0 #fff;
+  box-shadow: inset calc(var(--slot-scale, 3) * 1px) calc(var(--slot-scale, 3) * 1px) 0 #373737,
+  inset calc(var(--slot-scale, 3) * -1px) calc(var(--slot-scale, 3) * -1px) 0 #fff;
 }
 
 .mc-slot-filler::before {

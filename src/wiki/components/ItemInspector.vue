@@ -42,14 +42,14 @@ let copyTimer = 0
 const states = computed(() => (props.entry ? buildBlockStates(props.entry) : []))
 const currentState = computed(() => states.value[stateIndex.value] ?? states.value[0])
 const rockerySize = computed(() =>
-  props.entry?.item.decorators?.find(d => d.type === 'rockery-size'),
+    props.entry?.item.decorators?.find(d => d.type === 'rockery-size'),
 )
 const isWindChime = computed(() => props.entry?.id === 'shadowsandpetals:wind_chime')
 const ribbonColorLabel = computed(() =>
-  WIND_CHIME_COLORS.find(c => c.id === ribbonColor.value)?.label ?? '粉红色',
+    WIND_CHIME_COLORS.find(c => c.id === ribbonColor.value)?.label ?? '粉红色',
 )
 const vaneColorLabel = computed(() =>
-  WIND_CHIME_COLORS.find(c => c.id === vaneColor.value)?.label ?? '粉红色',
+    WIND_CHIME_COLORS.find(c => c.id === vaneColor.value)?.label ?? '粉红色',
 )
 
 watch(() => props.resetTick, () => {
@@ -57,21 +57,21 @@ watch(() => props.resetTick, () => {
 })
 
 watch(
-  () => props.entry,
-  entry => {
-    stateIndex.value = entry ? findDefaultStateIndex(entry, states.value) : 0
-    ribbonColor.value = DEFAULT_WIND_CHIME_COLOR
-    vaneColor.value = DEFAULT_WIND_CHIME_COLOR
-    copied.value = false
-  },
-  {immediate: true},
+    () => props.entry,
+    entry => {
+      stateIndex.value = entry ? findDefaultStateIndex(entry, states.value) : 0
+      ribbonColor.value = DEFAULT_WIND_CHIME_COLOR
+      vaneColor.value = DEFAULT_WIND_CHIME_COLOR
+      copied.value = false
+    },
+    {immediate: true},
 )
 
 const iconRequest = computed<PreviewRequest | undefined>(() => {
   if (!props.entry) return undefined
   if (
-    isWindChime.value &&
-    (ribbonColor.value !== DEFAULT_WIND_CHIME_COLOR || vaneColor.value !== DEFAULT_WIND_CHIME_COLOR)
+      isWindChime.value &&
+      (ribbonColor.value !== DEFAULT_WIND_CHIME_COLOR || vaneColor.value !== DEFAULT_WIND_CHIME_COLOR)
   ) {
     return {
       id: props.entry.id,
@@ -96,8 +96,8 @@ const request = computed<PreviewRequest | undefined>(() => {
     id: props.entry.id,
     kind: props.entry.kind,
     properties: props.entry.kind === 'block'
-      ? (currentState.value?.properties ?? props.entry.defaultProperties)
-      : undefined,
+        ? (currentState.value?.properties ?? props.entry.defaultProperties)
+        : undefined,
     seed: 42,
   }
 })
@@ -108,7 +108,9 @@ async function copyId() {
     await navigator.clipboard.writeText(props.entry.id)
     copied.value = true
     window.clearTimeout(copyTimer)
-    copyTimer = window.setTimeout(() => { copied.value = false }, 1600)
+    copyTimer = window.setTimeout(() => {
+      copied.value = false
+    }, 1600)
   } catch {
     copied.value = false
   }
@@ -121,8 +123,8 @@ async function copyId() {
       <header class="inspector__head">
         <div class="inspector__icon-box" aria-hidden="true">
           <div class="inspector__icon-stack">
-            <McModelIcon v-if="iconRequest" :request="iconRequest" />
-            <McItemDecorators v-if="entry.item.decorators?.length" :decorators="entry.item.decorators" />
+            <McModelIcon v-if="iconRequest" :request="iconRequest"/>
+            <McItemDecorators v-if="entry.item.decorators?.length" :decorators="entry.item.decorators"/>
           </div>
         </div>
         <div class="inspector__titles">
@@ -132,7 +134,9 @@ async function copyId() {
               {{ section.title }}
             </span>
             <span v-if="rockerySize" class="inspector__size-badge">
-              <span class="inspector__axis inspector__axis--w">{{ rockerySize.width }}</span>×<span class="inspector__axis inspector__axis--h">{{ rockerySize.height }}</span>×<span class="inspector__axis inspector__axis--d">{{ rockerySize.depth }}</span>
+              <span class="inspector__axis inspector__axis--w">{{ rockerySize.width }}</span>×<span
+                class="inspector__axis inspector__axis--h">{{ rockerySize.height }}</span>×<span
+                class="inspector__axis inspector__axis--d">{{ rockerySize.depth }}</span>
             </span>
           </div>
           <p class="inspector__en">{{ entry.englishName }}</p>
@@ -146,11 +150,11 @@ async function copyId() {
 
       <McPanel variant="inset" class="inspector__viewer-box">
         <McBlockViewer
-          v-if="request"
-          ref="viewer"
-          :request="request"
-          :auto-rotate="true"
-          :show-grid="false"
+            v-if="request"
+            ref="viewer"
+            :request="request"
+            :auto-rotate="true"
+            :show-grid="false"
         />
       </McPanel>
 
@@ -162,16 +166,16 @@ async function copyId() {
           </div>
           <div class="dye-picker__swatches">
             <button
-              v-for="color in WIND_CHIME_COLORS"
-              :key="`ribbon-${color.id}`"
-              type="button"
-              class="dye-swatch"
-              :class="{'dye-swatch--active': ribbonColor === color.id}"
-              :style="{backgroundColor: color.hex}"
-              :title="`悬绳：${color.label}`"
-              :aria-label="`悬绳：${color.label}`"
-              :aria-pressed="ribbonColor === color.id"
-              @click="ribbonColor = color.id"
+                v-for="color in WIND_CHIME_COLORS"
+                :key="`ribbon-${color.id}`"
+                type="button"
+                class="dye-swatch"
+                :class="{'dye-swatch--active': ribbonColor === color.id}"
+                :style="{backgroundColor: color.hex}"
+                :title="`悬绳：${color.label}`"
+                :aria-label="`悬绳：${color.label}`"
+                :aria-pressed="ribbonColor === color.id"
+                @click="ribbonColor = color.id"
             />
           </div>
         </div>
@@ -182,16 +186,16 @@ async function copyId() {
           </div>
           <div class="dye-picker__swatches">
             <button
-              v-for="color in WIND_CHIME_COLORS"
-              :key="`vane-${color.id}`"
-              type="button"
-              class="dye-swatch"
-              :class="{'dye-swatch--active': vaneColor === color.id}"
-              :style="{backgroundColor: color.hex}"
-              :title="`短册：${color.label}`"
-              :aria-label="`短册：${color.label}`"
-              :aria-pressed="vaneColor === color.id"
-              @click="vaneColor = color.id"
+                v-for="color in WIND_CHIME_COLORS"
+                :key="`vane-${color.id}`"
+                type="button"
+                class="dye-swatch"
+                :class="{'dye-swatch--active': vaneColor === color.id}"
+                :style="{backgroundColor: color.hex}"
+                :title="`短册：${color.label}`"
+                :aria-label="`短册：${color.label}`"
+                :aria-pressed="vaneColor === color.id"
+                @click="vaneColor = color.id"
             />
           </div>
         </div>
@@ -203,14 +207,14 @@ async function copyId() {
           <span class="state-slider__count">{{ stateIndex + 1 }} / {{ states.length }}</span>
         </div>
         <input
-          id="inspector-blockstate-slider"
-          v-model.number="stateIndex"
-          class="state-slider__input"
-          type="range"
-          :min="0"
-          :max="states.length - 1"
-          :step="1"
-          :aria-valuetext="currentState?.label"
+            id="inspector-blockstate-slider"
+            v-model.number="stateIndex"
+            class="state-slider__input"
+            type="range"
+            :min="0"
+            :max="states.length - 1"
+            :step="1"
+            :aria-valuetext="currentState?.label"
         >
       </div>
 

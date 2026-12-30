@@ -8,7 +8,11 @@ export interface TooltipStyle {
     font?: string
 }
 
-export interface TooltipRun { text: string; style: TooltipStyle }
+export interface TooltipRun {
+    text: string;
+    style: TooltipStyle
+}
+
 export type TooltipElement =
     | { kind: 'text'; runs: TooltipRun[] }
     | { kind: 'custom'; type: string; data: unknown; alt: string }
@@ -31,13 +35,20 @@ export interface ItemTooltipData {
     control?: TooltipElement[]
 }
 
-export interface TooltipContext { advanced: boolean; shift: boolean; control: boolean }
+export interface TooltipContext {
+    advanced: boolean;
+    shift: boolean;
+    control: boolean
+}
+
 export interface TooltipComponent {
     width: number
     height: number
     alt: string
     animated?: boolean
+
     renderText(ctx: CanvasRenderingContext2D, x: number, y: number, time: number): void
+
     renderImage(ctx: CanvasRenderingContext2D, x: number, y: number): void
 }
 

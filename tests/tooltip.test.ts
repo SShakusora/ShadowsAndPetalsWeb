@@ -7,12 +7,18 @@ import {paintBackground} from '../src/minecraft/tooltip/paint.ts'
 import {parseTooltipData} from '../src/minecraft/tooltip/import.ts'
 import type {TooltipComponent} from '../src/minecraft/tooltip/types.ts'
 
-const font = {advance: (char: string, style: {bold?: boolean}) => (char === ' ' ? 4 : 6) + (style.bold ? 1 : 0)}
-const component = (height = 10): TooltipComponent => ({width: 30, height, alt: '', renderText() {}, renderImage() {}})
+const font = {advance: (char: string, style: { bold?: boolean }) => (char === ' ' ? 4 : 6) + (style.bold ? 1 : 0)}
+const component = (height = 10): TooltipComponent => ({
+    width: 30, height, alt: '', renderText() {
+    }, renderImage() {
+    }
+})
 
 test('Component translations preserve inherited styles and explicit false', () => {
-    const runs = componentRuns({translate: 'test', bold: true, color: 'aqua',
-        with: [{text: '中文', bold: false}, 'two'], extra: [{text: '!', italic: true}]}, {test: '%2$s / %1$s %% %s'})
+    const runs = componentRuns({
+        translate: 'test', bold: true, color: 'aqua',
+        with: [{text: '中文', bold: false}, 'two'], extra: [{text: '!', italic: true}]
+    }, {test: '%2$s / %1$s %% %s'})
     assert.equal(runs.map(r => r.text).join(''), 'two / 中文 % 中文!')
     assert.equal(runs.find(r => r.text === '中文')?.style.bold, false)
     assert.equal(runs[0]?.style.color, '#55ffff')
@@ -28,12 +34,17 @@ test('explicit hidden tooltips do not expose advanced/shift fallback content', (
 })
 
 test('client export validation preserves styles and rejects invalid payloads', () => {
-    const data = parseTooltipData({schemaVersion: 1, locale: 'zh_cn', source: 'client-export',
+    const data = parseTooltipData({
+        schemaVersion: 1, locale: 'zh_cn', source: 'client-export',
         elements: [{kind: 'text', runs: [{text: '真实名称', style: {color: '#55ffff', bold: false, italic: true}}]}],
-        metadata: {item: 'example:item'}, theme: {backgroundStart: -267386864}})
+        metadata: {item: 'example:item'}, theme: {backgroundStart: -267386864}
+    })
     assert.equal(data.elements[0]?.kind, 'text')
     assert.equal(data.theme?.backgroundStart, 0xf0100010)
-    assert.throws(() => parseTooltipData({...data, elements: [{kind: 'text', runs: [{text: 'bad', style: {bold: 'yes'}}]}]}))
+    assert.throws(() => parseTooltipData({
+        ...data,
+        elements: [{kind: 'text', runs: [{text: 'bad', style: {bold: 'yes'}}]}]
+    }))
     assert.throws(() => parseTooltipData({schemaVersion: 2}))
 })
 
@@ -42,7 +53,10 @@ test('wrapping handles spaces, long words, styled Unicode and explicit blank lin
     assert.deepEqual(lines.map(l => l.map(r => r.text).join('')), ['AB', 'CD', '', '中文😀', 'XYZ'])
     assert.equal(lines[3]?.[0]?.style.color, '#aaaaaa')
     assert.deepEqual(wrapRuns([{text: '', style: {}}], font, 1), [[]])
-    assert.deepEqual(wrapRuns([{text: 'ABCD', style: {bold: true}}], font, 14).map(l => l.map(r => r.text).join('')), ['AB', 'CD'])
+    assert.deepEqual(wrapRuns([{
+        text: 'ABCD',
+        style: {bold: true}
+    }], font, 14).map(l => l.map(r => r.text).join('')), ['AB', 'CD'])
 })
 
 test('Minecraft height differs from row offsets and handles custom components', () => {
@@ -69,12 +83,17 @@ test('positioning keeps exact vanilla behavior separate from browser-safe bounds
 
 test('background geometry leaves outside corners empty and composites frame over fill', () => {
     const rects: number[][] = []
-    const ctx = {fillStyle: '', fillRect: (...r: number[]) => rects.push(r),
-        createLinearGradient: () => ({addColorStop() {}})} as unknown as CanvasRenderingContext2D
+    const ctx = {
+        fillStyle: '', fillRect: (...r: number[]) => rects.push(r),
+        createLinearGradient: () => ({
+            addColorStop() {
+            }
+        })
+    } as unknown as CanvasRenderingContext2D
     paintBackground(ctx, 4, 4, 30, 8)
     assert.deepEqual(rects[0], [1, 0, 36, 1])
     assert.deepEqual(rects[2], [1, 1, 36, 14])
     assert.deepEqual(rects[3], [0, 1, 1, 14])
     assert.equal(rects.length, 9)
-    assert.equal(rects.some(([x,y,w,h]) => x! <= 0 && y! <= 0 && x!+w! > 0 && y!+h! > 0), false)
+    assert.equal(rects.some(([x, y, w, h]) => x! <= 0 && y! <= 0 && x! + w! > 0 && y! + h! > 0), false)
 })
