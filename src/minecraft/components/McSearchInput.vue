@@ -88,9 +88,9 @@ defineExpose({focus, blur})
   height: 32px;
   padding: 0 8px;
   background: #000;
-  border: 2px solid #373737;
-  border-right-color: #fff;
-  border-bottom-color: #fff;
+  border: 2px solid var(--mc-search-border-tl, #373737);
+  border-right-color: var(--mc-search-border-br, #fff);
+  border-bottom-color: var(--mc-search-border-br, #fff);
   box-shadow: inset 1px 1px 0 #1c1c1c, inset -1px -1px 0 #2b2b2b;
   color: #a0a0a0;
   cursor: text;
@@ -98,8 +98,8 @@ defineExpose({focus, blur})
 
 .mc-search--focused {
   background: #000;
-  border-color: #fff;
-  outline: 2px solid #1e1e1e;
+  border-color: var(--mc-search-focus-border, #fff);
+  outline: 2px solid var(--mc-search-focus-outline, #1e1e1e);
   outline-offset: 0;
   color: #fff;
 }

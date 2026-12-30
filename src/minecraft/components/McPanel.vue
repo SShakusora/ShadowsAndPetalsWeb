@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {MC_PANEL_DARK_FRAME, MC_PANEL_INVENTORY_FRAME} from '../pixelFrame'
+import {MC_PANEL_DARK_FRAME, MC_PANEL_INVENTORY_DARK_FRAME, MC_PANEL_INVENTORY_FRAME} from '../pixelFrame'
 
 const props = withDefaults(defineProps<{
   variant?: 'inventory' | 'dark' | 'inset'
@@ -19,7 +19,8 @@ const frameUnitPx = computed(() => {
 
 const panelStyle = computed(() => ({
   '--mc-frame-px': frameUnitPx.value,
-  '--mc-inventory-frame': MC_PANEL_INVENTORY_FRAME,
+  '--mc-inventory-frame-light': MC_PANEL_INVENTORY_FRAME,
+  '--mc-inventory-frame-dark': MC_PANEL_INVENTORY_DARK_FRAME,
   '--mc-dark-frame': MC_PANEL_DARK_FRAME,
 }))
 </script>
@@ -45,11 +46,11 @@ const panelStyle = computed(() => ({
 /* Classic bright-gray Minecraft GUI container (#c6c6c6) with stepped pixel corners */
 .mc-panel--inventory {
   background: transparent;
-  color: #3f3f3f;
+  color: var(--mc-panel-ink, #3f3f3f);
   border-style: solid;
   border-color: transparent;
   border-width: calc(var(--mc-frame-px) * 4);
-  border-image-source: var(--mc-inventory-frame);
+  border-image-source: var(--mc-inventory-frame-light);
   border-image-slice: 4 fill;
   border-image-repeat: stretch;
   image-rendering: pixelated;
@@ -70,10 +71,16 @@ const panelStyle = computed(() => ({
 
 /* Vanilla Minecraft recessed gray-white preview well on #c6c6c6 inventory panels */
 .mc-panel--inset {
-  background: #8b8b8b;
+  background: var(--mc-inset-bg, #8b8b8b);
   color: #fff;
   border: 0;
-  box-shadow: inset 2px 2px 0 #373737,
-  inset -2px -2px 0 #fff;
+  box-shadow: inset 2px 2px 0 var(--mc-inset-shadow, #373737),
+  inset -2px -2px 0 var(--mc-inset-hi, #fff);
+}
+</style>
+
+<style>
+:root[data-theme="dark"] .mc-panel.mc-panel--inventory {
+  border-image-source: var(--mc-inventory-frame-dark);
 }
 </style>

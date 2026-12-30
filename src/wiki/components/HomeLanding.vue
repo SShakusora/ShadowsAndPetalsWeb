@@ -96,9 +96,9 @@ withDefaults(defineProps<{
   align-items: center;
   justify-content: center;
   padding: 6px;
-  background: #8b8b8b;
-  box-shadow: inset 2px 2px 0 #373737,
-  inset -2px -2px 0 #fff;
+  background: var(--mc-inset-bg, #8b8b8b);
+  box-shadow: inset 2px 2px 0 var(--mc-inset-shadow, #373737),
+  inset -2px -2px 0 var(--mc-inset-hi, #fff);
 }
 
 .home-card__logo {
@@ -118,8 +118,8 @@ withDefaults(defineProps<{
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: 0.06em;
-  color: #2b2b2b;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.72);
+  color: var(--mc-panel-title, #2b2b2b);
+  text-shadow: 1px 1px 0 var(--mc-panel-title-shadow, rgba(255, 255, 255, 0.72));
 }
 
 .home-card__subtitle {
@@ -127,20 +127,20 @@ withDefaults(defineProps<{
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #5a5a5a;
+  color: var(--mc-panel-sub, #5a5a5a);
 }
 
 .home-card__divider {
   margin: 18px 0;
-  border-top: 2px solid #8b8b8b;
-  border-bottom: 2px solid #fff;
+  border-top: 2px solid var(--mc-panel-divider-top, #8b8b8b);
+  border-bottom: 2px solid var(--mc-panel-divider-bottom, #fff);
 }
 
 .home-card__desc {
   margin: 0;
   font-size: 15px;
   line-height: 1.7;
-  color: #3f3f3f;
+  color: var(--mc-panel-ink, #3f3f3f);
 }
 
 .home-card__actions {

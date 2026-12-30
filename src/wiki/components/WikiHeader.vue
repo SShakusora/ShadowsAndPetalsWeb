@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {canopyFillPath, canopyStrokePath, computeCanopyDimensions, generateCanopyLeaves} from '../canopy'
+import type {ColorScheme} from '../colorMode'
 import {PAGE_HASH} from '../routes'
 import type {WikiPage} from '../routes'
 import {getPetalSpritesForPlank} from '../theme'
@@ -11,12 +12,15 @@ import type {PetalSpriteSheet} from '../petalSprites'
 const props = withDefaults(defineProps<{
   plankId: WikiPlankBg['id']
   activePage?: WikiPage
+  colorScheme?: ColorScheme
 }>(), {
   activePage: 'home',
+  colorScheme: 'light',
 })
 
 const emit = defineEmits<{
   layoutChange: [baseHeight: number]
+  toggleColorScheme: []
 }>()
 
 const headerRef = ref<HTMLElement>()
@@ -67,7 +71,7 @@ function drawCanopy() {
     ctx.save()
     ctx.globalAlpha = stamp.alpha
     if (stamp.overhang) {
-      ctx.shadowColor = 'rgba(58, 35, 40, 0.18)'
+      ctx.shadowColor = props.colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.45)' : 'rgba(58, 35, 40, 0.18)'
       ctx.shadowBlur = 3
       ctx.shadowOffsetY = 2
     }
@@ -108,7 +112,7 @@ function measureLayout() {
   drawCanopy()
 }
 
-watch(() => props.plankId, () => {
+watch(() => [props.plankId, props.colorScheme], () => {
   drawCanopy()
 })
 
@@ -158,6 +162,58 @@ onBeforeUnmount(() => {
           <h1 class="wiki-brand__title">织影落花</h1>
         </span>
       </a>
+
+      <button
+          type="button"
+          class="wiki-theme-toggle"
+          :aria-pressed="colorScheme === 'dark'"
+          :aria-label="colorScheme === 'dark' ? '切换到浅色模式' : '切换到暗色模式'"
+          :title="colorScheme === 'dark' ? '切换到浅色模式' : '切换到暗色模式'"
+          @click="emit('toggleColorScheme')"
+      >
+        <svg
+            v-if="colorScheme === 'dark'"
+            class="wiki-theme-toggle__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+        >
+          <rect x="7" y="1" width="2" height="2" fill="currentColor"/>
+          <rect x="7" y="13" width="2" height="2" fill="currentColor"/>
+          <rect x="1" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="13" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+          <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+          <rect x="3" y="11" width="2" height="2" fill="currentColor"/>
+          <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+          <rect x="6" y="5" width="4" height="6" fill="currentColor"/>
+          <rect x="5" y="6" width="6" height="4" fill="currentColor"/>
+        </svg>
+        <svg
+            v-else
+            class="wiki-theme-toggle__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+        >
+          <rect x="7" y="2" width="4" height="1" fill="currentColor"/>
+          <rect x="5" y="3" width="4" height="1" fill="currentColor"/>
+          <rect x="4" y="4" width="3" height="1" fill="currentColor"/>
+          <rect x="3" y="5" width="3" height="2" fill="currentColor"/>
+          <rect x="2" y="7" width="4" height="2" fill="currentColor"/>
+          <rect x="3" y="9" width="4" height="2" fill="currentColor"/>
+          <rect x="4" y="11" width="5" height="1" fill="currentColor"/>
+          <rect x="5" y="12" width="6" height="1" fill="currentColor"/>
+          <rect x="7" y="13" width="4" height="1" fill="currentColor"/>
+          <rect x="9" y="11" width="3" height="1" fill="currentColor"/>
+          <rect x="11" y="10" width="2" height="1" fill="currentColor"/>
+        </svg>
+        <span class="wiki-theme-toggle__label">{{ colorScheme === 'dark' ? '浅色' : '暗色' }}</span>
+      </button>
     </div>
   </header>
 </template>
@@ -276,6 +332,46 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
+.wiki-theme-toggle {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--theme-ink, #3a2328);
+  background: color-mix(in srgb, var(--theme-surface, #fbf3f5) 86%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--theme-border-soft, #cfaeb5);
+  box-shadow: 0 2px 8px var(--theme-header-shadow, rgba(74, 46, 52, 0.14));
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.wiki-theme-toggle:hover {
+  background: var(--theme-surface-focus, #fff9fa);
+  border-color: var(--theme-border-strong, #9e6a76);
+}
+
+.wiki-theme-toggle:focus-visible {
+  outline: 2px solid var(--theme-focus, #d88c9e);
+  outline-offset: 2px;
+}
+
+.wiki-theme-toggle__icon {
+  flex: none;
+  image-rendering: pixelated;
+}
+
 @media (max-width: 980px) {
   .wiki-brand__badge {
     display: none;
@@ -285,6 +381,19 @@ onBeforeUnmount(() => {
 @media (max-width: 780px) {
   .wiki-header__inner {
     padding: 10px 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wiki-theme-toggle {
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .wiki-theme-toggle__label {
+    display: none;
   }
 }
 

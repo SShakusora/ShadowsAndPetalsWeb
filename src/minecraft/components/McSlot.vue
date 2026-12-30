@@ -183,8 +183,8 @@ watch(() => props.item?.icon, src => {
   height: 18px;
   transform: scale(var(--slot-scale));
   transform-origin: top left;
-  background: #8b8b8b;
-  box-shadow: inset 1px 1px #373737, inset -1px -1px #fff;
+  background: var(--mc-slot-bg, #8b8b8b);
+  box-shadow: inset 1px 1px var(--mc-slot-shadow, #373737), inset -1px -1px var(--mc-slot-hi, #fff);
   image-rendering: pixelated;
 }
 
@@ -195,8 +195,8 @@ watch(() => props.item?.icon, src => {
   bottom: 0;
   width: 1px;
   height: 1px;
-  background: #8b8b8b;
-  box-shadow: 17px -17px #8b8b8b;
+  background: var(--mc-slot-bg, #8b8b8b);
+  box-shadow: 17px -17px var(--mc-slot-bg, #8b8b8b);
 }
 
 .mc-slot__content {
@@ -264,7 +264,7 @@ watch(() => props.item?.icon, src => {
 }
 
 .mc-slot:not(:disabled):hover .mc-slot__highlight, .mc-slot:focus-visible .mc-slot__highlight {
-  background: rgb(255 255 255 / 50%);
+  background: var(--mc-slot-hover, rgb(255 255 255 / 50%));
 }
 
 .mc-slot--selected .mc-slot__pixels {

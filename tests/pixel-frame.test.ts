@@ -3,9 +3,13 @@ import {test} from 'node:test'
 import {
     buildPixelFrameSvg,
     MC_PANEL_DARK_FRAME,
+    MC_PANEL_INVENTORY_DARK_FRAME,
     MC_PANEL_INVENTORY_FRAME,
+    MC_TAB_ACTIVE_DARK_FRAME,
     MC_TAB_ACTIVE_FRAME,
+    MC_TAB_HOVER_DARK_FRAME,
     MC_TAB_HOVER_FRAME,
+    MC_TAB_IDLE_DARK_FRAME,
     MC_TAB_IDLE_FRAME,
     MC_WINDOW_PATTERN,
 } from '../src/minecraft/pixelFrame.ts'
@@ -30,10 +34,14 @@ test('buildPixelFrameSvg renders crisp 9x9 window SVG with transparent stepped c
 test('all exported Minecraft panel and tab frames are valid SVG data URI url() strings', () => {
     for (const frame of [
         MC_PANEL_INVENTORY_FRAME,
+        MC_PANEL_INVENTORY_DARK_FRAME,
         MC_PANEL_DARK_FRAME,
         MC_TAB_IDLE_FRAME,
+        MC_TAB_IDLE_DARK_FRAME,
         MC_TAB_HOVER_FRAME,
+        MC_TAB_HOVER_DARK_FRAME,
         MC_TAB_ACTIVE_FRAME,
+        MC_TAB_ACTIVE_DARK_FRAME,
     ]) {
         assert.ok(frame.startsWith('url("data:image/svg+xml,'))
         assert.ok(frame.endsWith('")'))

@@ -106,3 +106,31 @@ export const MC_TAB_ACTIVE_FRAME = buildPixelFrameDataUri(MC_TAB_TOP_PATTERN, {
     S: '#555555',
     C: '#c6c6c6',
 })
+
+export const MC_PANEL_INVENTORY_DARK_FRAME = buildPixelFrameDataUri(MC_WINDOW_PATTERN, {
+    B: '#0a0a0a',
+    W: '#555555',
+    S: '#1d1d1d',
+    C: '#313131',
+})
+
+export const MC_TAB_IDLE_DARK_FRAME = buildPixelFrameDataUri(MC_TAB_TOP_PATTERN, {
+    B: '#0a0a0a',
+    W: '#3b3b3b',
+    S: '#161616',
+    C: '#242424',
+})
+
+export const MC_TAB_HOVER_DARK_FRAME = buildPixelFrameDataUri(MC_TAB_TOP_PATTERN, {
+    B: '#0a0a0a',
+    W: '#4d4d4d',
+    S: '#1e1e1e',
+    C: '#2e2e2e',
+})
+
+export const MC_TAB_ACTIVE_DARK_FRAME = buildPixelFrameDataUri(MC_TAB_TOP_PATTERN, {
+    B: '#0a0a0a',
+    W: '#555555',
+    S: '#1d1d1d',
+    C: '#313131',
+})

@@ -86,26 +86,26 @@ function onClick(event: MouseEvent) {
 
 /* Classic Minecraft stone button */
 .mc-btn--stone {
-  background: #8b8b8b;
-  color: #fff;
-  text-shadow: 1px 1px 0 #3a3a3a;
-  border: 2px solid #1e1e1e;
-  box-shadow: inset 2px 2px 0 #c6c6c6,
-  inset -2px -2px 0 #555;
+  background: var(--mc-stone-bg, #8b8b8b);
+  color: var(--mc-stone-ink, #fff);
+  text-shadow: 1px 1px 0 var(--mc-stone-shadow-text, #3a3a3a);
+  border: 2px solid var(--mc-stone-border, #1e1e1e);
+  box-shadow: inset 2px 2px 0 var(--mc-stone-hi, #c6c6c6),
+  inset -2px -2px 0 var(--mc-stone-lo, #555);
 }
 
 .mc-btn--stone:hover:not(:disabled):not(.mc-btn--disabled) {
-  background: #7888b2;
-  border-color: #fff;
-  box-shadow: inset 2px 2px 0 #a3b3dc,
-  inset -2px -2px 0 #4d5a7c;
+  background: var(--mc-stone-hover-bg, #7888b2);
+  border-color: var(--mc-stone-hover-border, #fff);
+  box-shadow: inset 2px 2px 0 var(--mc-stone-hover-hi, #a3b3dc),
+  inset -2px -2px 0 var(--mc-stone-hover-lo, #4d5a7c);
 }
 
 .mc-btn--stone.mc-btn--active,
 .mc-btn--stone:active:not(:disabled) {
-  background: #6c6c6c;
-  box-shadow: inset 2px 2px 0 #4a4a4a,
-  inset -2px -2px 0 #a5a5a5;
+  background: var(--mc-stone-active-bg, #6c6c6c);
+  box-shadow: inset 2px 2px 0 var(--mc-stone-active-hi, #4a4a4a),
+  inset -2px -2px 0 var(--mc-stone-active-lo, #a5a5a5);
 }
 
 /* Adaptive pastel primary button matching the active plank theme */
@@ -140,12 +140,12 @@ function onClick(event: MouseEvent) {
   background: var(--theme-surface, rgba(251, 243, 245, 0.92));
   color: var(--theme-muted, #5c3a43);
   border: 2px solid var(--theme-border, #c5a3aa);
-  box-shadow: inset 1px 1px 0 #fff,
+  box-shadow: inset 1px 1px 0 var(--mc-ghost-hi, #fff),
   inset -1px -1px 0 var(--theme-bevel-in, #dfc7cc);
 }
 
 .mc-btn--ghost:hover:not(:disabled):not(.mc-btn--disabled) {
-  background: #fff;
+  background: var(--mc-ghost-hover-bg, #fff);
   color: var(--theme-ink, #3a2328);
   border-color: var(--theme-border-strong, #a67682);
 }

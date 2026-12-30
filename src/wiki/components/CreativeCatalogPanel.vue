@@ -8,8 +8,11 @@ import McSearchInput from '../../minecraft/components/McSearchInput.vue'
 import McSectionBanner from '../../minecraft/components/McSectionBanner.vue'
 import McSlot from '../../minecraft/components/McSlot.vue'
 import {
+  MC_TAB_ACTIVE_DARK_FRAME,
   MC_TAB_ACTIVE_FRAME,
+  MC_TAB_HOVER_DARK_FRAME,
   MC_TAB_HOVER_FRAME,
+  MC_TAB_IDLE_DARK_FRAME,
   MC_TAB_IDLE_FRAME,
 } from '../../minecraft/pixelFrame'
 import {groupEntriesBySection} from '../catalog'
@@ -67,9 +70,12 @@ const columns = computed(() => {
 })
 const gridCssWidth = computed(() => columns.value * slotPx.value)
 const tabFrameStyle = {
-  '--mc-tab-idle': MC_TAB_IDLE_FRAME,
-  '--mc-tab-hover': MC_TAB_HOVER_FRAME,
-  '--mc-tab-active': MC_TAB_ACTIVE_FRAME,
+  '--mc-tab-idle-light': MC_TAB_IDLE_FRAME,
+  '--mc-tab-hover-light': MC_TAB_HOVER_FRAME,
+  '--mc-tab-active-light': MC_TAB_ACTIVE_FRAME,
+  '--mc-tab-idle-dark': MC_TAB_IDLE_DARK_FRAME,
+  '--mc-tab-hover-dark': MC_TAB_HOVER_DARK_FRAME,
+  '--mc-tab-active-dark': MC_TAB_ACTIVE_DARK_FRAME,
 }
 
 const scrollContentKey = computed(() => `${props.activeSection}|${props.searchQuery}|${props.entries.length}|${columns.value}`)
@@ -251,7 +257,7 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: clamp(22px, 2.8vw, 28px);
   color: var(--theme-heading, #4a2c34);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 0 var(--theme-title-shadow, rgba(255, 255, 255, 0.7));
 }
 
 .catalog-section__sub {
@@ -277,6 +283,9 @@ onBeforeUnmount(() => {
   margin-bottom: 0;
   position: relative;
   z-index: 2;
+  --mc-tab-idle: var(--mc-tab-idle-light);
+  --mc-tab-hover: var(--mc-tab-hover-light);
+  --mc-tab-active: var(--mc-tab-active-light);
 }
 
 .creative-tab {
@@ -289,7 +298,7 @@ onBeforeUnmount(() => {
   font: inherit;
   font-size: 16px;
   font-weight: 700;
-  color: #f1e6db;
+  color: var(--mc-tab-idle-ink, #f1e6db);
   background: transparent;
   border-style: solid;
   border-color: transparent;
@@ -304,7 +313,7 @@ onBeforeUnmount(() => {
 
 .creative-tab:hover {
   border-image-source: var(--mc-tab-hover);
-  color: #fff;
+  color: var(--mc-tab-hover-ink, #fff);
 }
 
 .creative-tab:focus-visible {
@@ -314,7 +323,7 @@ onBeforeUnmount(() => {
 
 .creative-tab--active {
   border-image-source: var(--mc-tab-active);
-  color: #2c2c2c;
+  color: var(--mc-tab-active-ink, #2c2c2c);
   margin-bottom: -6px;
   padding-bottom: 13px;
   position: relative;
@@ -366,13 +375,13 @@ onBeforeUnmount(() => {
 .creative-window__title {
   font-size: 14px;
   font-weight: 700;
-  color: #3f3f3f;
+  color: var(--mc-panel-ink, #3f3f3f);
 }
 
 .creative-window__count {
   font-size: 12px;
   font-weight: 700;
-  color: #555;
+  color: var(--mc-panel-muted, #555);
   font-variant-numeric: tabular-nums;
 }
 
@@ -386,8 +395,8 @@ onBeforeUnmount(() => {
   flex: 1;
   min-width: 0;
   padding: 6px;
-  background: #7c7c7c;
-  box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+  background: var(--mc-scroll-bg, #7c7c7c);
+  box-shadow: inset 2px 2px 0 var(--mc-inset-shadow, #373737), inset -2px -2px 0 var(--mc-inset-hi, #fff);
   overflow-x: hidden;
   overflow-y: auto;
   max-height: 680px;
@@ -420,9 +429,9 @@ onBeforeUnmount(() => {
 .mc-slot-filler {
   display: block;
   position: relative;
-  background: #8b8b8b;
-  box-shadow: inset calc(var(--slot-scale, 3) * 1px) calc(var(--slot-scale, 3) * 1px) 0 #373737,
-  inset calc(var(--slot-scale, 3) * -1px) calc(var(--slot-scale, 3) * -1px) 0 #fff;
+  background: var(--mc-slot-bg, #8b8b8b);
+  box-shadow: inset calc(var(--slot-scale, 3) * 1px) calc(var(--slot-scale, 3) * 1px) 0 var(--mc-slot-shadow, #373737),
+  inset calc(var(--slot-scale, 3) * -1px) calc(var(--slot-scale, 3) * -1px) 0 var(--mc-slot-hi, #fff);
 }
 
 .mc-slot-filler::before {
@@ -432,8 +441,8 @@ onBeforeUnmount(() => {
   bottom: 0;
   width: calc(var(--slot-scale, 3) * 1px);
   height: calc(var(--slot-scale, 3) * 1px);
-  background: #8b8b8b;
-  box-shadow: calc(var(--slot-scale, 3) * 17px) calc(var(--slot-scale, 3) * -17px) 0 #8b8b8b;
+  background: var(--mc-slot-bg, #8b8b8b);
+  box-shadow: calc(var(--slot-scale, 3) * 17px) calc(var(--slot-scale, 3) * -17px) 0 var(--mc-slot-bg, #8b8b8b);
 }
 
 .creative-empty {
@@ -495,5 +504,13 @@ onBeforeUnmount(() => {
     margin-bottom: -6px;
     padding-bottom: 11px;
   }
+}
+</style>
+
+<style>
+:root[data-theme="dark"] .creative-tabs {
+  --mc-tab-idle: var(--mc-tab-idle-dark);
+  --mc-tab-hover: var(--mc-tab-hover-dark);
+  --mc-tab-active: var(--mc-tab-active-dark);
 }
 </style>

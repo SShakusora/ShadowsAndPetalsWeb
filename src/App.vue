@@ -4,6 +4,14 @@ import FallingPetalsCanvas from './wiki/components/FallingPetalsCanvas.vue'
 import HomeLanding from './wiki/components/HomeLanding.vue'
 import WikiFooter from './wiki/components/WikiFooter.vue'
 import WikiHeader from './wiki/components/WikiHeader.vue'
+import {
+  applyColorScheme,
+  getInitialColorScheme,
+  readStoredColorScheme,
+  toggleColorScheme,
+  writeStoredColorScheme,
+} from './wiki/colorMode'
+import type {ColorScheme} from './wiki/colorMode'
 import {pageTitleFor, parsePageFromHash} from './wiki/routes'
 import type {WikiPage} from './wiki/routes'
 import {pickRandomPlank} from './wiki/theme'
@@ -22,6 +30,23 @@ const activePlank = pickRandomPlank()
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.plank = activePlank.id
 }
+
+const colorScheme = ref<ColorScheme>(getInitialColorScheme())
+applyColorScheme(colorScheme.value)
+
+function handleToggleColorScheme() {
+  const next = toggleColorScheme(colorScheme.value)
+  colorScheme.value = next
+  writeStoredColorScheme(next, typeof localStorage !== 'undefined' ? localStorage : null)
+}
+
+watch(
+    colorScheme,
+    scheme => {
+      applyColorScheme(scheme)
+    },
+    {immediate: true},
+)
 
 const activePage = ref<WikiPage>(
     typeof window !== 'undefined' ? parsePageFromHash(window.location.hash) : 'home',
@@ -52,12 +77,26 @@ watch(
     {immediate: true},
 )
 
+let systemSchemeQuery: MediaQueryList | undefined
+
+function onSystemSchemeChange(event: MediaQueryListEvent) {
+  const stored = readStoredColorScheme(typeof localStorage !== 'undefined' ? localStorage : null)
+  if (stored === null) {
+    colorScheme.value = event.matches ? 'dark' : 'light'
+  }
+}
+
 onMounted(() => {
   window.addEventListener('hashchange', syncPageFromHash)
+  if (typeof window.matchMedia === 'function') {
+    systemSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    systemSchemeQuery.addEventListener('change', onSystemSchemeChange)
+  }
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', syncPageFromHash)
+  systemSchemeQuery?.removeEventListener('change', onSystemSchemeChange)
 })
 </script>
 
@@ -65,6 +104,7 @@ onBeforeUnmount(() => {
   <div
       class="wiki-shell"
       :data-plank="activePlank.id"
+      :data-theme="colorScheme"
       :style="{'--wiki-plank-bg': `url('${activePlank.src}')`}"
   >
     <div class="wiki-backdrop" aria-hidden="true">
@@ -81,7 +121,9 @@ onBeforeUnmount(() => {
     <WikiHeader
         :plank-id="activePlank.id"
         :active-page="activePage"
+        :color-scheme="colorScheme"
         @layout-change="canopyBaseHeight = $event"
+        @toggle-color-scheme="handleToggleColorScheme"
     />
 
     <main>
@@ -89,6 +131,6 @@ onBeforeUnmount(() => {
       <WikiCatalogView v-else :scale="scale"/>
     </main>
 
-    <WikiFooter ref="footerRef" :plank-id="activePlank.id"/>
+    <WikiFooter ref="footerRef" :plank-id="activePlank.id" :color-scheme="colorScheme"/>
   </div>
 </template>

@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {computeCanopyDimensions, footerFillPath, footerStrokePath, generateFooterLeaves} from '../canopy'
+import type {ColorScheme} from '../colorMode'
 import {getPetalSpritesForPlank} from '../theme'
 import type {WikiPlankBg} from '../theme'
 import {loadPetalSpriteSheet} from '../petalSprites'
 import type {PetalSpriteSheet} from '../petalSprites'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   plankId: WikiPlankBg['id']
-}>()
+  colorScheme?: ColorScheme
+}>(), {
+  colorScheme: 'light',
+})
 
 const footerRef = ref<HTMLElement>()
 const innerRef = ref<HTMLElement>()
@@ -59,7 +63,7 @@ function drawLeaves() {
     ctx.save()
     ctx.globalAlpha = stamp.alpha
     if (stamp.overhang) {
-      ctx.shadowColor = 'rgba(58, 35, 40, 0.18)'
+      ctx.shadowColor = props.colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.45)' : 'rgba(58, 35, 40, 0.18)'
       ctx.shadowBlur = 3
       ctx.shadowOffsetY = 2
     }
@@ -92,7 +96,7 @@ function measureLayout() {
   drawLeaves()
 }
 
-watch(() => props.plankId, () => {
+watch(() => [props.plankId, props.colorScheme], () => {
   drawLeaves()
 })
 

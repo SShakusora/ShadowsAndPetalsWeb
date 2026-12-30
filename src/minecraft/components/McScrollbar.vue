@@ -221,9 +221,9 @@ onBeforeUnmount(() => {
   position: relative;
   flex: none;
   width: calc(var(--sb-unit) * 14px);
-  background: #8b8b8b;
-  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #373737,
-  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #fff;
+  background: var(--mc-sb-track-bg, #8b8b8b);
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 var(--mc-sb-track-shadow, #373737),
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 var(--mc-sb-track-hi, #fff);
   touch-action: none;
   user-select: none;
   cursor: pointer;
@@ -236,7 +236,7 @@ onBeforeUnmount(() => {
   bottom: 0;
   width: calc(var(--sb-unit) * 1px);
   height: calc(var(--sb-unit) * 1px);
-  background: #8b8b8b;
+  background: var(--mc-sb-track-bg, #8b8b8b);
   pointer-events: none;
 }
 
@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
   top: 0;
   width: calc(var(--sb-unit) * 1px);
   height: calc(var(--sb-unit) * 1px);
-  background: #8b8b8b;
+  background: var(--mc-sb-track-bg, #8b8b8b);
   pointer-events: none;
 }
 
@@ -266,9 +266,9 @@ onBeforeUnmount(() => {
   top: calc(var(--sb-unit) * 1px);
   width: calc(var(--sb-unit) * 12px);
   height: calc(var(--sb-unit) * 15px);
-  background: #c6c6c6;
-  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #fff,
-  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
+  background: var(--mc-sb-thumb-bg, #c6c6c6);
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 var(--mc-sb-thumb-hi, #fff),
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 var(--mc-sb-thumb-shadow, #555);
   pointer-events: none;
   display: block;
 }
@@ -280,8 +280,8 @@ onBeforeUnmount(() => {
   bottom: 0;
   width: calc(var(--sb-unit) * 1px);
   height: calc(var(--sb-unit) * 1px);
-  background: #c6c6c6;
-  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #c6c6c6;
+  background: var(--mc-sb-thumb-bg, #c6c6c6);
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 var(--mc-sb-thumb-bg, #c6c6c6);
 }
 
 .mc-scrollbar__thumb::after {
@@ -290,38 +290,38 @@ onBeforeUnmount(() => {
   inset: calc(var(--sb-unit) * 2px);
   background-image: repeating-linear-gradient(
       to bottom,
-      #7f7f7f 0,
-      #7f7f7f calc(var(--sb-unit) * 1px),
+      var(--mc-sb-thumb-grip, #7f7f7f) 0,
+      var(--mc-sb-thumb-grip, #7f7f7f) calc(var(--sb-unit) * 1px),
       transparent calc(var(--sb-unit) * 1px),
       transparent calc(var(--sb-unit) * 2px)
   );
 }
 
 .mc-scrollbar--dragging .mc-scrollbar__thumb {
-  background: #d0d0d0;
+  background: var(--mc-sb-thumb-drag, #d0d0d0);
 }
 
 .mc-scrollbar--dragging .mc-scrollbar__thumb::before {
-  background: #d0d0d0;
-  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #d0d0d0;
+  background: var(--mc-sb-thumb-drag, #d0d0d0);
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 var(--mc-sb-thumb-drag, #d0d0d0);
 }
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb {
-  background: #8b8b8b;
-  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 #a6a6a6,
-  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 #555;
+  background: var(--mc-sb-disabled-bg, #8b8b8b);
+  box-shadow: inset calc(var(--sb-unit) * 1px) calc(var(--sb-unit) * 1px) 0 var(--mc-sb-disabled-hi, #a6a6a6),
+  inset calc(var(--sb-unit) * -1px) calc(var(--sb-unit) * -1px) 0 var(--mc-sb-disabled-shadow, #555);
 }
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb::before {
-  background: #8b8b8b;
-  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 #8b8b8b;
+  background: var(--mc-sb-disabled-bg, #8b8b8b);
+  box-shadow: calc(var(--sb-unit) * 11px) calc(var(--sb-unit) * -14px) 0 var(--mc-sb-disabled-bg, #8b8b8b);
 }
 
 .mc-scrollbar--disabled .mc-scrollbar__thumb::after {
   background-image: repeating-linear-gradient(
       to bottom,
-      #636363 0,
-      #636363 calc(var(--sb-unit) * 1px),
+      var(--mc-sb-disabled-grip, #636363) 0,
+      var(--mc-sb-disabled-grip, #636363) calc(var(--sb-unit) * 1px),
       transparent calc(var(--sb-unit) * 1px),
       transparent calc(var(--sb-unit) * 2px)
   );

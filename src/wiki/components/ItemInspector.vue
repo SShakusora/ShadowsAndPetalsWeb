@@ -264,8 +264,8 @@ async function copyId() {
   flex: none;
   display: grid;
   place-items: center;
-  background: #8b8b8b;
-  box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+  background: var(--mc-inset-bg, #8b8b8b);
+  box-shadow: inset 2px 2px 0 var(--mc-inset-shadow, #373737), inset -2px -2px 0 var(--mc-inset-hi, #fff);
 }
 
 .inspector__icon-stack {
@@ -324,7 +324,7 @@ async function copyId() {
   margin: 0;
   font-size: 18px;
   font-weight: 800;
-  color: #202020;
+  color: var(--mc-panel-heading, #202020);
   line-height: 1.2;
 }
 
@@ -335,16 +335,16 @@ async function copyId() {
   padding: 1px 6px;
   font-size: 11px;
   font-weight: 700;
-  color: #222;
-  background: #e4e4e4;
-  border: 1px solid #555;
+  color: var(--mc-section-pill-ink, #222);
+  background: var(--mc-section-pill-bg, #e4e4e4);
+  border: 1px solid var(--mc-section-pill-border, #555);
   box-shadow: inset 3px 0 0 var(--sec-color, #666);
 }
 
 .inspector__en {
   margin: 2px 0 0;
   font-size: 12px;
-  color: #555;
+  color: var(--mc-panel-muted, #555);
 }
 
 .inspector__id {
@@ -354,18 +354,18 @@ async function copyId() {
   gap: 8px;
   width: 100%;
   padding: 5px 8px;
-  background: #dcdcdc;
-  border: 2px solid #555;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #a8a8a8;
-  color: #2b2b2b;
+  background: var(--mc-chip-bg, #dcdcdc);
+  border: 2px solid var(--mc-chip-border, #555);
+  box-shadow: inset 1px 1px 0 var(--mc-chip-hi, #fff), inset -1px -1px 0 var(--mc-chip-lo, #a8a8a8);
+  color: var(--mc-panel-title, #2b2b2b);
   font-size: 11px;
   cursor: pointer;
   text-align: left;
 }
 
 .inspector__id:hover {
-  border-color: #2b2b2b;
-  background: #e9e9e9;
+  border-color: var(--mc-chip-hover-border, #2b2b2b);
+  background: var(--mc-chip-hover-bg, #e9e9e9);
 }
 
 .inspector__id code {
@@ -377,12 +377,12 @@ async function copyId() {
 
 .inspector__id span {
   flex: none;
-  color: #555;
+  color: var(--mc-panel-muted, #555);
   font-weight: 600;
 }
 
 .inspector__id:hover span {
-  color: #222;
+  color: var(--mc-panel-heading, #222);
 }
 
 .inspector__viewer-box {
@@ -390,7 +390,7 @@ async function copyId() {
   height: 230px;
   padding: 2px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #9a9a9a 0%, #7d7d7d 100%);
+  background: radial-gradient(circle at 50% 45%, var(--mc-viewer-bg-inner, #9a9a9a) 0%, var(--mc-viewer-bg-outer, #7d7d7d) 100%);
 }
 
 .inspector__viewer-box :deep(.model-viewer) {
@@ -414,8 +414,8 @@ async function copyId() {
   flex-direction: column;
   gap: 8px;
   padding: 9px 10px;
-  background: #b1b1b1;
-  box-shadow: inset 2px 2px 0 #707070, inset -2px -2px 0 #efefef;
+  background: var(--mc-subpanel-bg, #b1b1b1);
+  box-shadow: inset 2px 2px 0 var(--mc-subpanel-shadow, #707070), inset -2px -2px 0 var(--mc-subpanel-hi, #efefef);
 }
 
 .dye-picker__row {
@@ -434,13 +434,13 @@ async function copyId() {
 .dye-picker__label {
   font-size: 12px;
   font-weight: 700;
-  color: #2c2c2c;
+  color: var(--mc-panel-title, #2c2c2c);
 }
 
 .dye-picker__value {
   font-size: 11px;
   font-weight: 700;
-  color: #3f3f3f;
+  color: var(--mc-panel-ink, #3f3f3f);
 }
 
 .dye-picker__swatches {
@@ -477,8 +477,8 @@ async function copyId() {
   flex-direction: column;
   gap: 6px;
   padding: 9px 10px;
-  background: #b1b1b1;
-  box-shadow: inset 2px 2px 0 #707070, inset -2px -2px 0 #efefef;
+  background: var(--mc-subpanel-bg, #b1b1b1);
+  box-shadow: inset 2px 2px 0 var(--mc-subpanel-shadow, #707070), inset -2px -2px 0 var(--mc-subpanel-hi, #efefef);
 }
 
 .state-slider__head {
@@ -491,14 +491,14 @@ async function copyId() {
 .state-slider__label {
   font-size: 12px;
   font-weight: 700;
-  color: #2c2c2c;
+  color: var(--mc-panel-title, #2c2c2c);
 }
 
 .state-slider__count {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 700;
-  color: #3f3f3f;
+  color: var(--mc-panel-ink, #3f3f3f);
   font-variant-numeric: tabular-nums;
 }
 
@@ -508,9 +508,9 @@ async function copyId() {
   width: 100%;
   height: 16px;
   margin: 0;
-  background: #6b6b6b;
-  border: 2px solid #2b2b2b;
-  box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #9f9f9f;
+  background: var(--mc-slider-track-bg, #6b6b6b);
+  border: 2px solid var(--mc-slider-track-border, #2b2b2b);
+  box-shadow: inset 2px 2px 0 var(--mc-slider-track-shadow, #373737), inset -2px -2px 0 var(--mc-slider-track-hi, #9f9f9f);
   cursor: pointer;
 }
 
@@ -524,28 +524,28 @@ async function copyId() {
   appearance: none;
   width: 14px;
   height: 22px;
-  background: #c6c6c6;
-  border: 2px solid #1e1e1e;
-  box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+  background: var(--mc-slider-thumb-bg, #c6c6c6);
+  border: 2px solid var(--mc-slider-thumb-border, #1e1e1e);
+  box-shadow: inset 2px 2px 0 var(--mc-slider-thumb-hi, #fff), inset -2px -2px 0 var(--mc-slider-thumb-lo, #555);
   cursor: pointer;
 }
 
 .state-slider__input::-webkit-slider-thumb:hover {
-  background: #dcdcdc;
+  background: var(--mc-slider-thumb-hover, #dcdcdc);
 }
 
 .state-slider__input::-moz-range-thumb {
   width: 14px;
   height: 22px;
   border-radius: 0;
-  background: #c6c6c6;
-  border: 2px solid #1e1e1e;
-  box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+  background: var(--mc-slider-thumb-bg, #c6c6c6);
+  border: 2px solid var(--mc-slider-thumb-border, #1e1e1e);
+  box-shadow: inset 2px 2px 0 var(--mc-slider-thumb-hi, #fff), inset -2px -2px 0 var(--mc-slider-thumb-lo, #555);
   cursor: pointer;
 }
 
 .state-slider__input::-moz-range-thumb:hover {
-  background: #dcdcdc;
+  background: var(--mc-slider-thumb-hover, #dcdcdc);
 }
 
 .inspector__body {
@@ -554,7 +554,7 @@ async function copyId() {
   gap: 8px;
   font-size: 13px;
   line-height: 1.6;
-  color: #292929;
+  color: var(--mc-panel-body, #292929);
 }
 
 .inspector__summary {
@@ -563,20 +563,20 @@ async function copyId() {
 
 .inspector__meta-block {
   padding: 7px 9px;
-  background: #b6b6b6;
-  box-shadow: inset 2px 2px 0 #7a7a7a, inset -2px -2px 0 #e6e6e6;
+  background: var(--mc-meta-bg, #b6b6b6);
+  box-shadow: inset 2px 2px 0 var(--mc-meta-shadow, #7a7a7a), inset -2px -2px 0 var(--mc-meta-hi, #e6e6e6);
 }
 
 .inspector__meta-block p {
   margin: 2px 0 0;
   font-size: 12px;
-  color: #2b2b2b;
+  color: var(--mc-panel-title, #2b2b2b);
 }
 
 .inspector__label {
   font-size: 11px;
   font-weight: 700;
-  color: #4f4f4f;
+  color: var(--mc-panel-muted, #4f4f4f);
 }
 
 .inspector__note {
@@ -596,9 +596,9 @@ async function copyId() {
 
 .inspector__tag {
   font-size: 11px;
-  color: #3f3f3f;
-  background: #dcdcdc;
-  border: 1px solid #7f7f7f;
+  color: var(--mc-tag-ink, #3f3f3f);
+  background: var(--mc-tag-bg, #dcdcdc);
+  border: 1px solid var(--mc-tag-border, #7f7f7f);
   padding: 1px 6px;
 }
 
@@ -630,7 +630,7 @@ async function copyId() {
 .inspector__empty {
   padding: 40px 16px;
   text-align: center;
-  color: #444;
+  color: var(--mc-panel-muted, #444);
   font-size: 13px;
 }
 </style>
